@@ -14,7 +14,7 @@
 // Sortie : { id, result } — result_json schema_version 2.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCatalogue, type CatalogueEntry } from "../_shared/catalogue.ts";
+import { buildCatalogue, peutFusionnerPour, type CatalogueEntry } from "../_shared/catalogue.ts";
 import { sameBrand } from "../_shared/brandAliases.ts";
 import { lookupDefectSheet, type SheetResult } from "../_shared/defectSheets.ts";
 import { programmesPourFamille, vehiculeEligible, type WarrantyProgram } from "../_shared/warrantyPrograms.ts";
@@ -1457,6 +1457,13 @@ serve(async (req: Request) => {
           source_statut: garde.source_statut === "base_inspexo" || autre.source_statut === "base_inspexo"
             ? "base_inspexo"
             : garde.source_statut,
+        }),
+        // Barème 11.20 : une panne de fiche ne fusionne qu'avec une entrée du MÊME moteur.
+        peutFusionnerPour({
+          famille_moteur: String(familleResolue.famille ?? ""),
+          designation: [vehiculePublic.modele, vehiculePublic.generation, vehiculePublic.motorisation].filter(Boolean).join(" "),
+          motorisation: String(vehiculePublic.motorisation ?? moteur.label ?? ""),
+          cylindree: moteur.cylindree,
         }),
       );
       if (fusions > 0) {
