@@ -728,3 +728,34 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
 - Feu vert d'Utku : merge de `sprint24-session`, redéploiement, main =
   production, Vercel ; puis session de jeton (simulation montrée avant
   `--ecrire`).
+
+## 26 nov. 2026 — session de jeton (feu vert d'Utku)
+- Script `scripts/session-jeton-sprint24b.mjs` corrigé avant écriture : date
+  de vérification = celle de la revérification (14 nov.) ; une décision ne
+  vise QUE la prise à revérifier (la page ADAC porte 3 prises N47, 2 étaient
+  à jour) ; recherche dans TOUTES les fiches d'une famille (OM654 a deux
+  fiches : « Mercedes » et « Mercedes-Benz » — à fusionner, noté pour plus
+  tard). Le garde-fou (compte exact) a arrêté la première simulation sans
+  rien écrire.
+- **Panne H4M NON écrite** (décision d'Utku) : la page fiches-auto.fr qui la
+  portait est une page d'AVIS de propriétaires (compteurs par organe et
+  témoignages), pas un article rédactionnel. ⚠️ Constat pour plus tard :
+  `rangSource` classe fiches-auto.fr en « éditorial », or le site mêle
+  articles et pages d'avis.
+- **Écrit** (toutes les réponses en 200, sauvegarde
+  `~/inspexo-backups/fiches-session-sprint24b-2026-11-26T11-16-26-135Z.json`) :
+  116 dates de vérification sur 19 fiches (113 à jour, 3 à revérifier) ;
+  5 corrections (N47 réchauffeur, Mini N18, OM651 KBA masquées ; DV6 EGR
+  source L'Argus ajoutée ; DW10 restreinte au Xsara Picasso) ; panne H4D
+  (chaîne, L'Argus). Jeton retiré de `.env.local`, absent du dépôt (vérifié).
+- **4 références** (0,367 €) : S7 rouge 39, 308 orange 55, Mercedes vert 73
+  INCHANGÉES ; ⚠️ **Clio II orange 55 au lieu de 51**. Diagnostic (0 €) : le
+  14 nov., la panne de fiche « grippage pompe Delphi » était FUSIONNÉE avec
+  l'entrée d'atlas « Injecteurs Delphi » (casse) sous la référence de
+  l'ATLAS ; une entrée d'atlas n'est pas garantie (elle dépend de la citation
+  par le modèle) ; ce passage, le modèle ne l'a pas citée ⇒ la panne a
+  disparu (même des questions), axe risques 5 → 9. Défaut LATENT de la
+  fusion (une entrée de fiche perd sa garantie en fusionnant), révélé par la
+  variance du modèle — ni la session ni le déplacement du catalogue n'y
+  sont pour rien. Correction possible (garder la garantie quand une entrée
+  de fiche est fusionnée) : touche le score, décision d'Utku.
