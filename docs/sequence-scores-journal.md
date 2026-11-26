@@ -759,3 +759,23 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   variance du modèle — ni la session ni le déplacement du catalogue n'y
   sont pour rien. Correction possible (garder la garantie quand une entrée
   de fiche est fusionnée) : touche le score, décision d'Utku.
+
+## 26 nov. 2026 — barème 11.18 : une panne de fiche fusionnée garde sa garantie
+- Décision d'Utku (correction de la Clio II). Une entrée fusionnée qui
+  contient une panne de FICHE porte `garantie_fiche` : `entreeApplicable` et
+  `panneCompteDansScore` la traitent comme une entrée de fiche (toujours au
+  dossier, une seule fois). Même règle dans le stock.
+- Test hors ligne sur TOUTES les fusions des 48 fiches réelles
+  (`tests/garantie-fusion.test.mjs`, fixture des 14 fiches concernées) :
+  14 entrées fusionnées (15 pannes de fiche absorbées). **6 retrouvent la
+  garantie** : K9K (Injecteurs Delphi), EP6, EB2DTS, EB2DT, EB2ADTS, EB2F.
+  EB2 (fiche générique) : version non précisée ⇒ question (règle des
+  versions). ⚠️ **7 fusions ENTRE MOTEURS DIFFÉRENTS restent perdues** (non
+  traitées ici) : CRBC ← « Chaîne 1.4 TSI », DW12 et DV5 (2 pannes) ←
+  « Distribution 1.6 THP (EP6) », DW10 et DV6 ← « Courroie 1.2 PureTech »,
+  B47 et N13 ← « Chaîne N47 ». L'entrée fusionnée nomme un autre moteur ou
+  une autre cylindrée et les filtres en aval l'écartent : la panne de la
+  fiche disparaît avec elle. À soumettre à Utku.
+- Déploiement annoncé (feu vert d'Utku) : merge, fonctions important les
+  modules touchés ; puis Clio II × 3 (51 attendu), les 3 autres × 1, mur
+  0,80 €. Si une autre référence bouge : retour arrière.

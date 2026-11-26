@@ -268,6 +268,7 @@ articles 3 ou 4, après notification écrite.
 | `11.15` | un **rappel dont toutes les sources sont d'un autre pays** devient une information de contexte (jamais rappel officiel, jamais de poids sur le score) ; un **rappel dont les millésimes ou la période publiés excluent l'année du véhicule** n'est plus restitué | **oui, les scores peuvent changer** à texte identique pour les véhicules concernés |
 | `11.16` | une **pièce fournie par le vendeur** (facture, attestation de rappel) **justifiée** — même VIN ou immatriculation que l'annonce, date et kilométrage cohérents, aucune incohérence — peut lever trois plafonds : rappel à confirmer (48), opération critique déclarée non faite (55), aucune information d'entretien (65). Une simple déclaration ne lève rien | **non à texte identique** : seul un dossier où une pièce a été déposée peut changer |
 | `11.17` | une **panne qui nomme une cylindrée ou une puissance différente** de celle du véhicule n'est plus retenue (ni score, ni dossier) ; si la version du véhicule est inconnue, elle devient une question au vendeur | **oui, les scores peuvent changer** à texte identique pour les véhicules concernés |
+| `11.18` | une **panne de la fiche moteur fusionnée avec une entrée d'atlas** garde la garantie de la fiche : elle figure toujours au dossier, une seule fois (avant, elle pouvait disparaître si le modèle ne citait pas l'entrée fusionnée) | **oui** pour les moteurs concernés (K9K, PureTech EB2) |
 
 
 La version `11.2` a existé brièvement et n'a jamais été servie à un client.
