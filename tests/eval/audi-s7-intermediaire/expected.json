@@ -16,14 +16,6 @@
       "21h7",
       "rappel constructeur officiel"
     ],
-    [
-      "31 990",
-      "31990"
-    ],
-    [
-      "33 885",
-      "33885"
-    ],
     "mandat"
   ],
   "must_not_include": [
@@ -38,5 +30,13 @@
   ],
   "incoherences_must_not_include": [
     "moteur a chaine"
-  ]
+  ],
+  "champs": {
+    "vehicule.prix_reel": 33885,
+    "vehicule.prix_affiche": [
+      31990,
+      33490
+    ]
+  },
+  "_note_champs": "Prix lus dans les CHAMPS (26 nov. 2026) : total réellement dû 33 885 € ; prix d'en-tête lu 31 990 € ou 33 490 € (les deux figurent dans l'annonce, la lecture varie)."
 }

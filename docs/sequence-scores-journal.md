@@ -826,3 +826,23 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   étrangers. Effet attendu : les pannes qui nomment le code du véhicule
   deviennent réellement garanties — la Clio se stabilise à 51, mais d'autres
   moteurs (y compris peut-être S7, 308, Mercedes) peuvent bouger.
+
+## 26 nov. 2026 — barème 11.21 (filet sur le véhicule résolu) + 11.20 réappliquée
+- Décision d'Utku. Le filet décrit le véhicule RÉSOLU (famille, génération,
+  motorisation) ; entre le filtre de version et le filet, le catalogue n'est
+  que filtré : mêmes filtres que le dossier (version, codes étrangers,
+  rappels hors période). Une panne d'une autre version n'est jamais garantie.
+- **Preuve hors ligne (0 €)** — `tests/filet-vehicule.test.mjs` : rejeu du
+  passage Clio II à 55 à partir de ce qu'il a ENREGISTRÉ (pannes retenues,
+  faits du barème ; la réponse brute du modèle n'est pas conservée). Ancien
+  filet : Delphi (K9K) non réinjectée ; 11.21 : réinjectée, gravité
+  « casse » (1 600 € > 30 % de 2 450 €) ⇒ **51**.
+- **Inventaire** : 10 pannes de fiche nommant le code de leur moteur
+  redeviennent garanties — OM607 (1), OM651 (1), N18 (1), EA288 (2), EA189
+  (1), EB2F (1), DW10 (1), DV6 (2). Aucune sur les moteurs des 4 références.
+- 11.20 réappliquée (fusions entre moteurs interdites), barème unique 11.21.
+- Éval S7 : les prix sont lus dans les CHAMPS (`vehicule.prix_reel` = 33 885 ;
+  prix d'en-tête 31 990 ou 33 490, les deux figurent dans l'annonce — la
+  lecture varie), plus dans la phrase. Assertion générique `champs`.
+- Déploiement annoncé : merge, fonctions dépendantes ; puis Clio II × 3,
+  les 3 autres × 1, mur 0,70 €.
