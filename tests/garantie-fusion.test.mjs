@@ -52,4 +52,12 @@ ok(!entreeApplicable({ ...k9k, garantie_fiche: false }, { kilometrage: null, boi
 // La fusion de score et celle du module partagé posent la marque identiquement.
 const sc = fs.readFileSync('supabase/functions/score/index.ts', 'utf8')
 ok(/garantie_fiche: garde\.garantie_fiche === true \|\| autre\.garantie_fiche === true \|\| \/\^F\/i\.test\(garde\.ref\) \|\| \/\^F\/i\.test\(autre\.ref\),/.test(sc), 'score pose la marque dans sa fusion')
+// Barème 11.19 : le POIDS au score relit aussi la garantie (oubli de la 11.18,
+// révélé par la Clio II : 51 / 55 / 51 sur trois passages).
+ok(/garantie_fiche: catalogueByRef\.get\(String\(p\.source_ref \?\? ""\)\.toUpperCase\(\)\)\?\.garantie_fiche === true \}/.test(sc), 'score : le poids au score reçoit la garantie de fiche (panneCompteDansScore)')
+{
+  // Toute construction d'entrée passée à panneCompteDansScore / entreeApplicable dans score transmet la garantie.
+  const appels = [...sc.matchAll(/panneCompteDansScore\(\s*\{([^}]*)\}/g)].map((m) => m[1])
+  ok(appels.length > 0 && appels.every((a) => /garantie_fiche/.test(a)), `chaque appel à panneCompteDansScore dans score transmet garantie_fiche (${appels.length})`)
+}
 if (ko) { console.log(`\n${ko} échec(s)`); process.exit(1) } else console.log(`\nTous les tests passent (${ok_})`)
