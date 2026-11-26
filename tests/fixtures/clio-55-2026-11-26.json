@@ -1,0 +1,70 @@
+{
+ "source": "dossier d’éval /a/9888787f-8b3d-4aee-b5ae-29762a989f29 (26 nov. 2026, barème 11.20, score 55)",
+ "vehicule": {
+  "marque": "Renault",
+  "modele": "Clio II",
+  "generation": null,
+  "motorisation": "1.5 dCi 65",
+  "famille_moteur": "K9K",
+  "kilometrage": 182500,
+  "cylindree": null
+ },
+ "pannes_retenues": [
+  "Casse de la courroie de distribution",
+  "Casse moteur par blocage du clapet de la pompe à huile",
+  "Suintement d'huile au niveau de l'échangeur de suralimentation"
+ ],
+ "score": 55,
+ "faits": {
+  "annee": 2004,
+  "pannes": [
+   {
+    "gravite": "majeure",
+    "rappel_code": null,
+    "rappel_officiel": false,
+    "couverte_garantie": false,
+    "rappel_confirme_effectue": false
+   },
+   {
+    "gravite": "majeure",
+    "rappel_code": null,
+    "rappel_officiel": false,
+    "couverte_garantie": false,
+    "rappel_confirme_effectue": false
+   },
+   {
+    "gravite": "mineure",
+    "rappel_code": null,
+    "rappel_officiel": false,
+    "couverte_garantie": false,
+    "rappel_confirme_effectue": false
+   }
+  ],
+  "fourchette": {
+   "p25": 2375,
+   "p75": 2875,
+   "mediane": 2625
+  },
+  "kilometrage": 182500,
+  "fourchette_n": 7,
+  "incoherences": 0,
+  "prix_affiche": 2450,
+  "annee_courante": 2026,
+  "catalogue_vide": false,
+  "statut_vendeur": "particulier",
+  "juridique_grave": false,
+  "fraude_suspectee": false,
+  "comparables_count": 10,
+  "rappel_stop_drive": false,
+  "signaux_entretien": 3,
+  "compteur_contredit": false,
+  "condition_garantie": null,
+  "famille_identifiee": true,
+  "entretien_renseigne": true,
+  "fourchette_decalage_km": 0,
+  "pannes_non_verifiables": 4,
+  "contradictions_entretien": 0,
+  "operations_critiques_non_faites": 1,
+  "pannes_non_verifiables_max_gravite": "majeure"
+ }
+}
