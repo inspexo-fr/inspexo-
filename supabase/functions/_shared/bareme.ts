@@ -103,7 +103,7 @@
 // différente de celle du véhicule ne s'applique pas (catalogue filtré avant le
 // modèle, `_shared/variantes.ts`) ; version inconnue ⇒ question au vendeur.
 // Le calcul du barème ne change pas ; ce qui entre dans le catalogue change.
-export const BAREME_VERSION = "11.19";
+export const BAREME_VERSION = "11.20";
 
 export type FaitsAxes = {
   annee_courante: number;

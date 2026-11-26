@@ -805,3 +805,25 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
     (s-2526, 1.5 BlueHDi), atlas Peugeot « Distribution 1.6 THP (EP6) »
     (s-2280).
   Rien n'est écrit : décision d'Utku attendue.
+- **3 autres références** (mur porté à 1 € par Utku) : S7 rouge 39, 308
+  orange 55, Mercedes vert 73 — identiques (0,290 €). Chantier : 0,83 € / 1 €.
+
+## 26 nov. 2026 — barème 11.20 : fusion seulement entre entrées du MÊME moteur
+- Décision d'Utku. `peutFusionnerPour(véhicule)` (catalogue.ts), passé à
+  `dedupliquerCatalogue` dans `score` et le stock : une panne de FICHE ne
+  fusionne avec une entrée d'atlas que si celle-ci vise ce moteur (aucun
+  code moteur/caisse étranger) et cette version ; sinon elle reste à part,
+  garantie. Entrées de même nature : comme avant.
+- Test sur les 48 fiches (`tests/fusion-meme-moteur.test.mjs`) : aucune
+  fusion entre moteurs ou versions différents. Pannes qui reviennent :
+  CRBC F3, DW12 F1, DW10 F5, DV6 F6, B47 F2, N13 F1, DV5 F1 (+ EB2 générique
+  F1, version non précisée). **Catalogue des 4 références identique octet
+  pour octet avant/après.**
+- ⚠️ DV5 F2 « poulie de pompe à eau » fusionne alors avec DV5 F1 par la
+  déduplication INTERNE de la fiche (mots communs « chaîne », « distribution »)
+  — faux positif d'une règle antérieure. Interdire toute fusion fiche/fiche
+  a été essayé puis ÉCARTÉ : 15 pannes se seraient séparées, dont de vrais
+  doublons (R9M « fissure du carter » / « OTS pour fissure du carter »). À
+  soumettre à Utku.
+- Déploiement annoncé (feu vert) : merge, fonctions dépendantes, 4 références
+  × 1, mur 0,45 €.

@@ -300,7 +300,7 @@ const verifiePrix = (titre, cond, detail = '') => {
   // faisait dès 15 : un dossier dont l'axe prix était « non évalué », donc
   // exclu du score, est désormais noté. Le barème lui-même n'a pas changé,
   // mais ce qu'il reçoit oui — et les clients d'API suivent ce numéro.
-  affirme('BAREME_VERSION passée à 11.19 (une panne de fiche fusionnée garde sa garantie, jusque dans le poids au score)', BAREME_VERSION === '11.19', BAREME_VERSION)
+  affirme('BAREME_VERSION passée à 11.20 (une panne de fiche ne fusionne qu’avec une entrée du même moteur)', BAREME_VERSION === '11.20', BAREME_VERSION)
 }
 {
   // ⚠️ L'INVARIANT DU SPRINT 20 : le barème est AVEUGLE à la source de la
