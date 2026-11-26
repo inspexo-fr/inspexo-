@@ -339,6 +339,17 @@ export function estConstructeurEtranger(url: unknown): boolean {
   }
 }
 
+/** Pages fiches-auto.fr dont une phrase de la RÉDACTION affirme la panne,
+ *  confirmée par le juge (2 votes, +1 en désaccord ; silence ≠ vote) —
+ *  docs/fiches-auto-rejugement.json. Chemin en minuscules. Ajouter une page ici
+ *  exige ce même jugement. */
+export const FICHES_AUTO_REDACTION: Set<string> = new Set([
+  // 26 nov. 2026 — 1.0 TCe (H4D T) : soupape de décharge du turbo, soutenue 2/2.
+  "/articles-auto/fiabilite-moteurs-essence/s-2501-fiabilite-du-10-tce-dacia-renault-nissan.php",
+  // 26 nov. 2026 — 1.5 BlueHDi (DV5) : poulie de pompe à eau, soutenue 2/2.
+  "/articles-auto/fiabilite-moteurs-diesel/s-2526-fiabilite-15-bluehdi.php",
+]);
+
 export function rangSource(url: unknown): RangSource {
   let hote = "";
   let chemin = "";
@@ -369,6 +380,14 @@ export function rangSource(url: unknown): RangSource {
   if (correspond(HOTES_INCONNU_ASSUME)) return "inconnu";
   if (correspond(HOTES_VENDEUR)) return "vendeur";
   if (MOTIFS_VENDEUR.some((re) => re.test(hote))) return "vendeur";
+  // Décision d'Utku du 26 nov. 2026 — fiches-auto.fr mêle des articles de la
+  // rédaction et des pages de témoignages (avis, « Tous les problèmes… »).
+  // Une de ses pages ne PORTE une panne que si le juge y a trouvé une phrase
+  // de la RÉDACTION affirmant la panne (liste ci-dessous, jugée et datée).
+  // Toute autre page du site vaut « compilation » : appui seulement.
+  if (hote === "fiches-auto.fr" || hote.endsWith(".fiches-auto.fr")) {
+    return FICHES_AUTO_REDACTION.has(chemin) ? "editorial" : "compilation";
+  }
   if (correspond(HOTES_EDITORIAL)) return "editorial";
   if (correspond(HOTES_COMPILATION)) return "compilation";
   // ⚠️ « inconnu », et NON « vendeur » : écrire « vendeur » serait AFFIRMER

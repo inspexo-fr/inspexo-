@@ -851,3 +851,26 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   champs), 308 orange 55, Mercedes vert 73 — **les 4 références identiques**.
   Coût : 0,537 € / 0,70 €. ⚠️ Compteur d'éval de la session : 4,25 € / 5 € —
   le prochain passage de références demandera `--reset-cout` (accord d'Utku).
+
+## 26 nov. 2026 — point 3 : fiches-auto.fr (barème 11.22, branche `fiches-auto-regle`, NON mergée)
+- Accord d'Utku : compteur d'éval remis à zéro au prochain passage de
+  références.
+- Re-jugement des 3 pages d'allure rédactionnelle, critère « une phrase de la
+  RÉDACTION affirme la panne » (sans cache, 0,151 €) : H4DT s-2501 soutenue
+  2/2 ; DV5 s-2526 (poulie de pompe à eau) soutenue 2/2 ; EP6 s-2280 non
+  soutenue 2/2 (la rédaction parle de la chaîne, jamais des déphaseurs).
+  Source de presse pour EP6 : aucune (`atlas-builder`, 0,182 € / 1 €).
+  Total point 3 : 0,333 €. Détail : `docs/fiches-auto-rejugement.json`.
+- Règle DURABLE codée dans `rangSource` : une page fiches-auto.fr n'est
+  « éditoriale » que si elle figure dans `FICHES_AUTO_REDACTION` (pages
+  jugées : s-2501, s-2526) ; toute autre page du site vaut « compilation »
+  (appui seulement). Effet mesuré sur 48 fiches + atlas
+  (`tests/fiches-auto.test.mjs`) : **exactement 6 pannes** perdent leur
+  confirmation — BMW N13 rappel crémaillère (⇒ question du VIN), Fiat TwinAir
+  × 4 (⇒ questions au vendeur), atlas EP6 (et son coût) — aucune panne des
+  moteurs des 4 références.
+- DV5 : poulie confirmée ⇒ exception `NE_FUSIONNENT_PAS` (chaîne interne /
+  poulie de pompe à eau), la déduplication générale intacte. Les 2 pannes
+  DV5 reviennent (9 pannes de fiche au total avec la 11.20).
+- ⚠️ Aucune écriture en base n'est nécessaire : la dégradation découle de la
+  règle. Pas de session de jeton pour ce point.

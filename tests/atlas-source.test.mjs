@@ -256,7 +256,9 @@ for (const [u, attendu] of [
   ['https://www.thedrive.com/news/x', 'presse'],
   ['https://www.bmwblog.com/x', 'presse'],
   ['https://www.larevueautomobile.com/x', 'presse'],
-  ['https://www.fiches-auto.fr/articles-auto/x.php', 'editorial'],
+  // 11.22 : fiches-auto.fr ne porte qu'une page dont la rédaction a été jugée.
+  ['https://www.fiches-auto.fr/articles-auto/x.php', 'compilation'],
+  ['https://www.fiches-auto.fr/articles-auto/fiabilite-moteurs-diesel/s-2526-fiabilite-15-bluehdi.php', 'editorial'],
   ['https://www.pistonheads.com/news/x', 'editorial'],
   ['https://www.planeterenault.com/essais/x', 'editorial'],
   ['https://drivisual.tv/x', 'editorial'],
@@ -269,7 +271,7 @@ console.log('\n▶ ⚠️ Les motifs de vente n’attrapent AUCUN hôte portant'
     'renault.fr', 'peugeot.fr', 'citroen.fr', 'volkswagen.fr', 'largus.fr',
     'thedrive.com', 'slashgear.com', 'bmwblog.com', 'larevueautomobile.com',
     'quechoisir.org', 'adac.de', 'honestjohn.co.uk', 'carbuzz.com',
-    'drive.com.au', 'fiches-auto.fr', 'pistonheads.com', 'planeterenault.com',
+    'drive.com.au', 'pistonheads.com', 'planeterenault.com',
     'drivisual.tv',
   ]
   const mauvais = portants.filter((h) => !['officiel', 'presse', 'editorial'].includes(rangSource(`https://${h}/x`)))
