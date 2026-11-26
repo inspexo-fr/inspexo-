@@ -63,14 +63,16 @@ for (const u of unites) {
 }
 // 3. Les 2 pannes de la campagne 3.
 const journal = JSON.parse(readFileSync('docs/resourcage-fiches-journal.json', 'utf8'))
-const pannes = (Array.isArray(journal) ? journal : []).filter((j) => j.porte && (j.sources_trouvees ?? []).length && /^Renault (H4M|H4D)$/.test(j.fiche))
+const pannes = (Array.isArray(journal) ? journal : []).filter((j) => j.porte && (j.sources_trouvees ?? []).length && /^Renault H4D$/.test(j.fiche))
+// H4M retirée le 26 nov. (décision d'Utku) : la page fiches-auto.fr qui la
+// portait est une page d'AVIS de propriétaires, pas un article rédactionnel.
 
 const nb = (k) => [...parFiche.values()].reduce((s, e) => s + e[k].length, 0)
 console.log(`Fiches touchées : ${parFiche.size} · vérifications : ${nb('verifs')} (${[...parFiche.values()].flatMap((e) => e.verifs).filter((v) => v.statut === 'a_reverifier').length} à revérifier) · corrections : ${nb('corrections')} · pannes campagne 3 : ${pannes.length}`)
 for (const e of parFiche.values()) for (const c of e.corrections) console.log(`  ${c.action.padEnd(15)} ${e.nom} · ${c.texte.slice(0, 70)}`)
 for (const j of pannes) console.log(`  source portante ${j.fiche} · ${j.titre.slice(0, 60)} · ${j.sources_trouvees[0].url}`)
 if (introuvables.length) console.log(`  ⚠️ ${introuvables.length} prise(s) introuvable(s) en base :\n   - ${introuvables.join('\n   - ')}`)
-if (nb('corrections') !== 5 || pannes.length !== 2) fin(1, 'ARRÊT : 5 corrections et 2 pannes attendues exactement. Rien n’est écrit.')
+if (nb('corrections') !== 5 || pannes.length !== 1) fin(1, 'ARRÊT : 5 corrections et 1 panne (H4D) attendues exactement. Rien n’est écrit.')
 if (!ECRIRE) fin(0, '\nSimulation seulement. Relancer avec --ecrire.')
 
 const dossier = join(homedir(), 'inspexo-backups'); mkdirSync(dossier, { recursive: true })
