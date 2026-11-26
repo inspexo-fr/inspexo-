@@ -2954,7 +2954,11 @@ serve(async (req: Request) => {
       for (const p of pannesJoined) {
         const d = panneCompteDansScore(
           { ref: p.source_ref, titre: p.titre, organe: p.organe, symptome: p.symptome,
-            km_typique: p.km_typique, gravite: p.gravite, rappel_code: p.rappel_code },
+            km_typique: p.km_typique, gravite: p.gravite, rappel_code: p.rappel_code,
+            // Barème 11.19 : la garantie de fiche d'une entrée fusionnée est
+            // relue dans le catalogue (oubliée en 11.18 : la Clio II restait
+            // à 55 un passage sur trois).
+            garantie_fiche: catalogueByRef.get(String(p.source_ref ?? "").toUpperCase())?.garantie_fiche === true },
           // Le texte de l'annonce TEL QUE FOURNI : c'est lui qui confirme ou
           // non ce que vise une entrée d'atlas.
           text,

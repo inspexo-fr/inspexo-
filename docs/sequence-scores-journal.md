@@ -779,3 +779,12 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
 - Déploiement annoncé (feu vert d'Utku) : merge, fonctions important les
   modules touchés ; puis Clio II × 3 (51 attendu), les 3 autres × 1, mur
   0,80 €. Si une autre référence bouge : retour arrière.
+- **Clio II × 3 avec la 11.18** : 51 / **55** / 51 (0,295 €). Diagnostic
+  (0 €) : l'appel à `panneCompteDansScore` reconstruisait l'entrée SANS
+  `garantie_fiche` — quand le modèle cite lui-même l'entrée Delphi et que
+  l'annonce ne mentionne pas ce que vise l'entrée d'atlas, elle redevenait
+  « atlas non confirmé ». Corrigé (**barème 11.19** : la 11.18 n'a servi qu'à
+  l'éval, mais un numéro désigne un comportement) ; test : chaque appel à
+  `panneCompteDansScore` dans `score` transmet la garantie.
+- Déploiement annoncé : merge, `score` (et dépendantes), puis Clio II × 3.
+  Les 3 autres références dépasseraient le mur de 0,80 € : demande à Utku.
