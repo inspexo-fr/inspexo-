@@ -53,7 +53,8 @@ for (const u of unites) {
   if (/G4KD/.test(u.fiche) && u.en_ligne !== 200) { statut = 'a_jour'; motif = `contrôle de présence bloqué (${u.en_ligne}) ; lue et soutenue par le juge — à réessayer au prochain passage` }
   if (d?.action === 'ajouter_source') { statut = 'a_jour'; motif = 'nouvelle source portante (L\'Argus) ajoutée' }
   if (d?.action === 'restreindre') { statut = 'a_jour'; motif = 'restreinte au Xsara Picasso (la page ne nomme pas la 307)' }
-  e.verifs.push({ texte: p.texte, statut, le, motif })
+  // La date est celle de la REVÉRIFICATION (campagne 2), pas celle de l'écriture.
+  e.verifs.push({ texte: p.texte, statut, le: u.verifie_le ?? le, motif })
   if (d) e.corrections.push({ texte: p.texte, action: d.action, motif: d.motif, url: d.url, vehicules: d.vehicules })
   parFiche.set(f.id, e)
 }
