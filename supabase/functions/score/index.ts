@@ -14,7 +14,7 @@
 // Sortie : { id, result } — result_json schema_version 2.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCatalogue, type CatalogueEntry } from "../_shared/catalogue.ts";
+import { buildCatalogue, peutFusionnerPour, type CatalogueEntry } from "../_shared/catalogue.ts";
 import { sameBrand } from "../_shared/brandAliases.ts";
 import { lookupDefectSheet, type SheetResult } from "../_shared/defectSheets.ts";
 import { programmesPourFamille, vehiculeEligible, type WarrantyProgram } from "../_shared/warrantyPrograms.ts";
@@ -1458,6 +1458,13 @@ serve(async (req: Request) => {
             ? "base_inspexo"
             : garde.source_statut,
         }),
+        // Barème 11.20 : une panne de fiche ne fusionne qu'avec une entrée du MÊME moteur.
+        peutFusionnerPour({
+          famille_moteur: String(familleResolue.famille ?? ""),
+          designation: [vehiculePublic.modele, vehiculePublic.generation, vehiculePublic.motorisation].filter(Boolean).join(" "),
+          motorisation: String(vehiculePublic.motorisation ?? moteur.label ?? ""),
+          cylindree: moteur.cylindree,
+        }),
       );
       if (fusions > 0) {
         catalogue = gardees;
@@ -2440,8 +2447,14 @@ serve(async (req: Request) => {
           boite_automatique: /auto|dsg|s.?tronic|eat|bva|edc|tct|mct/i.test(
             `${v.boite ?? ""} ${v.boite_code ?? ""}`,
           ),
-          famille_moteur: typeof v.famille_moteur === "string" ? v.famille_moteur : "",
-          designation: [v.modele, v.generation, v.motorisation].filter(Boolean).join(" "),
+          // Barème 11.21 (décision d'Utku du 26 nov. 2026) : le véhicule du filet
+          // est celui que le SERVEUR a résolu. Avant, ces deux champs lisaient
+          // l'identification brute (`ident.vehicule`), qui n'a ni
+          // `famille_moteur` ni `motorisation` : la famille valait toujours
+          // "", et toute panne nommant le code du moteur (« … (K9K) ») était
+          // écartée du filet — elle ne comptait que si le modèle la citait.
+          famille_moteur: String(familleResolue.famille ?? ""),
+          designation: [vehiculePublic.modele, vehiculePublic.generation, vehiculePublic.motorisation].filter(Boolean).join(" "),
         };
         const { applicables, ecartees } = pannesApplicables(catalogue, vApp);
         const manquantes = refsManquantes(applicables, pannesJoined.map((pj) => pj.source_ref));

@@ -160,6 +160,15 @@ async function runCase(name) {
   if (expectedStatus !== 200) return { failures, ms: Date.now() - t0 }
 
   const r = json.result
+
+  // « champs » : lecture d'un CHAMP du résultat, pas d'une phrase (décision
+  // d'Utku du 26 nov. 2026 — l'éval de la S7 échouait sur la rédaction). Valeur
+  // attendue unique ou liste de valeurs admises ; chemin pointé (« vehicule.prix_reel »).
+  for (const [chemin, attendu] of Object.entries(expected.champs ?? {})) {
+    const valeur = chemin.split('.').reduce((o, k) => (o == null ? o : o[k]), r)
+    const admis = Array.isArray(attendu) ? attendu : [attendu]
+    if (!admis.some((a) => a === valeur)) failures.push(`champ ${chemin} = ${JSON.stringify(valeur)} ≠ attendu ${JSON.stringify(attendu)}`)
+  }
   let haystack = JSON.stringify(r)
 
   // Rappels (inclus dans le texte vérifié + assertion rappels_min)
