@@ -159,8 +159,8 @@ export const defectAtlas = {
       {
         "id": "psa-1.6-thp-chaine",
         "severity": "MAJEUR",
-        "title": "Distribution 1.6 THP (EP6) — chaîne et VVT",
-        "description": "Moteur 1.6 THP (coopération BMW-PSA) : chaîne de distribution qui s'étire prématurément + déphaseurs d'arbre à cames bruyants. Consommation d'huile importante également. Réparation 1 500-2 500€.",
+        "title": "Chaîne de distribution 1.6 THP (EP6) : décalages et casses",
+        "description": "Moteur 1.6 THP (coopération BMW-PSA) : la chaîne de distribution ne tient pas la durée — décalages ou casses de la distribution, liés parfois au tendeur hydraulique dont le joint fuit. Si elle n'est pas traitée : risque de casse moteur.",
         "models": "207, 208, 308 GT/GTI, 3008, 5008, RCZ, DS3, DS4",
         "years": "2007-2017",
         "gravite": "majeure",
@@ -168,14 +168,29 @@ export const defectAtlas = {
           {
             "url": "https://www.fiches-auto.fr/articles-auto/fiabilite-moteurs-essence/s-2280-fiabilite-des-16-thp.php",
             "title": "Fiabilité des 1.6 THP Peugeot / Citroën / DS / Mini"
+          },
+          {
+            "url": "https://www.largus.fr/actualite-automobile/fiabilite-peugeotcitroends-tous-les-defauts-des-moteurs-vti-et-thp-6677384.html",
+            "title": "Fiabilité Peugeot/Citroën/DS : tous les défauts des moteurs VTi et THP"
           }
         ],
         "url_source": [
-          "https://www.fiches-auto.fr/articles-auto/fiabilite-moteurs-essence/s-2280-fiabilite-des-16-thp.php"
+          "https://www.fiches-auto.fr/articles-auto/fiabilite-moteurs-essence/s-2280-fiabilite-des-16-thp.php",
+          "https://www.largus.fr/actualite-automobile/fiabilite-peugeotcitroends-tous-les-defauts-des-moteurs-vti-et-thp-6677384.html"
         ],
-        "cout_min_eur": 991,
-        "cout_max_eur": 2500,
         "remede": "Remplacement de la chaîne de distribution et de son tendeur hydraulique (parfois guides/patins associés) sur le bloc 1.6 THP concerné."
+      },
+      {
+        "id": "psa-1.6-thp-dephaseurs",
+        "severity": "MINEUR",
+        "title": "Déphaseurs d'arbre à cames bruyants et consommation d'huile (1.6 THP)",
+        "description": "Signalés sans source indépendante confirmée (re-jugement du 26 nov. 2026) : à vérifier avec le vendeur, jamais affirmés.",
+        "models": "207, 208, 308 GT/GTI, 3008, 5008, RCZ, DS3, DS4",
+        "years": "2007-2017",
+        "gravite": "mineure",
+        "sources": [],
+        "url_source": [],
+        "degradee_le": "2026-11-26"
       }
     ]
   },

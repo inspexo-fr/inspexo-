@@ -102,9 +102,14 @@ ok(affirmationSansCout('T', 'x'.repeat(900)).length <= 500, 'l’affirmation est
     'la copie serveur de l’atlas est IDENTIQUE au fichier client')
 
   const toutes = Object.values(cote).flatMap((b) => b.defects ?? [])
+  // Exception ÉTROITE (26 nov. 2026) : une entrée DÉGRADÉE en question au
+  // vendeur, marquée et datée, n'a pas d'URL — c'est ce qui la rend question.
+  const degradees = toutes.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d.degradee_le ?? '')))
   const sourcees = toutes.filter((d) => Array.isArray(d.url_source) && d.url_source.length > 0)
-  eq(sourcees.length, toutes.length,
-    'toute entrée encore présente dans l’atlas porte au moins une URL')
+  eq(sourcees.length + degradees.length, toutes.length,
+    'toute entrée encore présente dans l’atlas porte au moins une URL, ou est dégradée et datée')
+  ok(degradees.every((d) => (d.url_source ?? []).length === 0 && d.gravite === 'mineure'),
+    'une entrée dégradée ne porte aucune URL (sinon elle redeviendrait affirmée)')
   ok(toutes.every((d) => (d.url_source ?? []).every((u) => /^https:\/\//.test(u))),
     'toutes les URL sont en https')
   ok(toutes.every((d) => ['securite', 'casse', 'majeure', 'mineure'].includes(d.gravite)),
@@ -256,7 +261,9 @@ for (const [u, attendu] of [
   ['https://www.thedrive.com/news/x', 'presse'],
   ['https://www.bmwblog.com/x', 'presse'],
   ['https://www.larevueautomobile.com/x', 'presse'],
-  ['https://www.fiches-auto.fr/articles-auto/x.php', 'editorial'],
+  // 11.22 : fiches-auto.fr ne porte qu'une page dont la rédaction a été jugée.
+  ['https://www.fiches-auto.fr/articles-auto/x.php', 'compilation'],
+  ['https://www.fiches-auto.fr/articles-auto/fiabilite-moteurs-diesel/s-2526-fiabilite-15-bluehdi.php', 'editorial'],
   ['https://www.pistonheads.com/news/x', 'editorial'],
   ['https://www.planeterenault.com/essais/x', 'editorial'],
   ['https://drivisual.tv/x', 'editorial'],
@@ -269,7 +276,7 @@ console.log('\n▶ ⚠️ Les motifs de vente n’attrapent AUCUN hôte portant'
     'renault.fr', 'peugeot.fr', 'citroen.fr', 'volkswagen.fr', 'largus.fr',
     'thedrive.com', 'slashgear.com', 'bmwblog.com', 'larevueautomobile.com',
     'quechoisir.org', 'adac.de', 'honestjohn.co.uk', 'carbuzz.com',
-    'drive.com.au', 'fiches-auto.fr', 'pistonheads.com', 'planeterenault.com',
+    'drive.com.au', 'pistonheads.com', 'planeterenault.com',
     'drivisual.tv',
   ]
   const mauvais = portants.filter((h) => !['officiel', 'presse', 'editorial'].includes(rangSource(`https://${h}/x`)))
