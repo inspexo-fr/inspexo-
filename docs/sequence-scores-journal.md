@@ -846,3 +846,8 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   lecture varie), plus dans la phrase. Assertion générique `champs`.
 - Déploiement annoncé : merge, fonctions dépendantes ; puis Clio II × 3,
   les 3 autres × 1, mur 0,70 €.
+- **Fait** : merge 8d99dfa, 10 fonctions déployées, main = production
+  (vérifié). **Clio II 51 / 51 / 51** ; S7 rouge 39 (passe, prix lus dans les
+  champs), 308 orange 55, Mercedes vert 73 — **les 4 références identiques**.
+  Coût : 0,537 € / 0,70 €. ⚠️ Compteur d'éval de la session : 4,25 € / 5 € —
+  le prochain passage de références demandera `--reset-cout` (accord d'Utku).
