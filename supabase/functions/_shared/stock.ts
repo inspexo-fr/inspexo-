@@ -28,7 +28,7 @@ import { organesDe } from "./negociation.ts";
 import { memeDefaut } from "./dedupPannes.ts";
 import { seuilKmPanne } from "./bareme.ts";
 import type { FactureAPrevoir, LigneFacture } from "./factureAPrevoir.ts";
-import { buildCatalogue, fusionnerEntrees, peutFusionnerPour } from "./catalogue.ts";
+import { buildCatalogue, fusionnerEntrees } from "./catalogue.ts";
 import { priseVisible, sanitizePrisesEnCharge } from "./prisesEnCharge.ts";
 import { dedupliquerCatalogue } from "./dedupPannes.ts";
 import { atlasConfirme, codeEtranger, questionSansSource, sansSourcePublique } from "./pannesApplicables.ts";
@@ -240,10 +240,7 @@ export function entreesStock(
   v: { famille: string | null; modele: string; motorisation: string },
 ): { pannes: unknown[]; questions: string[] } {
   let cat = buildCatalogue(marque, fiche ?? null);
-  // Barème 11.20 : une panne de fiche ne fusionne qu'avec une entrée du même moteur.
-  cat = dedupliquerCatalogue(cat, fusionnerEntrees, peutFusionnerPour({
-    famille_moteur: v.famille ?? "", designation: `${v.modele} ${v.motorisation}`.trim(), motorisation: v.motorisation,
-  })).gardees;
+  cat = dedupliquerCatalogue(cat, fusionnerEntrees).gardees;
   const designation = `${v.modele} ${v.motorisation}`.trim();
   cat = cat.filter((e) => !codeEtranger(e.titre, e.symptome, { famille_moteur: v.famille ?? "", designation }));
   const texte = `${v.modele} ${v.motorisation} ${v.famille ?? ""}`;

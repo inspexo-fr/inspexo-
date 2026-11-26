@@ -270,7 +270,6 @@ articles 3 ou 4, après notification écrite.
 | `11.17` | une **panne qui nomme une cylindrée ou une puissance différente** de celle du véhicule n'est plus retenue (ni score, ni dossier) ; si la version du véhicule est inconnue, elle devient une question au vendeur | **oui, les scores peuvent changer** à texte identique pour les véhicules concernés |
 | `11.18` | une **panne de la fiche moteur fusionnée avec une entrée d'atlas** garde la garantie de la fiche : elle figure toujours au dossier, une seule fois (avant, elle pouvait disparaître si le modèle ne citait pas l'entrée fusionnée) | **oui** pour les moteurs concernés (K9K, PureTech EB2) |
 | `11.19` | même règle, appliquée aussi au **poids au score** (la 11.18 l'oubliait à cette étape ; elle n'a servi qu'à l'évaluation interne) | **oui** pour les moteurs concernés |
-| `11.20` | une **panne de la fiche moteur ne fusionne plus avec une entrée d'atlas d'un autre moteur** (ou d'une autre version) : elle reste une entrée à part, garantie | **oui, les scores baissent** pour les moteurs concernés (CRBC, DW12, DV5, DW10, DV6, B47, N13) : une panne confirmée manquait |
 
 
 La version `11.2` a existé brièvement et n'a jamais été servie à un client.

@@ -73,20 +73,16 @@ export function plusGrave<T extends EntreeFusionnable>(a: T, b: T): T {
 export function dedupliquerCatalogue<T extends EntreeFusionnable>(
   entrees: T[],
   fusionner: (garde: T, autre: T) => T,
-  /** Barème 11.20 (décision d'Utku du 26 nov. 2026) : deux entrées ne
-   *  fusionnent que si ce prédicat l'accepte — une panne de FICHE ne fusionne
-   *  qu'avec une entrée du MÊME moteur. Absent : comportement d'avant. */
-  peutFusionner: (existante: T, nouvelle: T) => boolean = () => true,
 ): { gardees: T[]; fusions: number } {
   const gardees: T[] = [];
   const signatures: Array<Set<string>> = [];
   let fusions = 0;
   for (const e of entrees) {
     const sig = motsSpecifiques(`${e.titre} ${e.organe ?? ""}`);
-    const idx = signatures.findIndex((s, i) => {
+    const idx = signatures.findIndex((s) => {
       let communs = 0;
       for (const m of sig) if (s.has(m)) communs += 1;
-      return communs >= 2 && peutFusionner(gardees[i], e);
+      return communs >= 2;
     });
     if (idx === -1) {
       gardees.push(e);

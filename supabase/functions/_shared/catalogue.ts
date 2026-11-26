@@ -9,8 +9,6 @@
 // consigné dans le journal du sprint 24.
 import defectAtlas from "./defectAtlas.json" with { type: "json" };
 import { sameBrand } from "./brandAliases.ts";
-import { codeEtranger, estDeFiche } from "./pannesApplicables.ts";
-import { decisionVariante, varianteVehicule } from "./variantes.ts";
 
 export type CatalogueEntry = {
   ref: string;
@@ -171,28 +169,3 @@ export const fusionnerEntrees = (garde: CatalogueEntry, autre: CatalogueEntry): 
             ? "base_inspexo"
             : garde.source_statut,
         });
-
-/** Barème 11.20 (décision d'Utku du 26 nov. 2026) — UNE PANNE DE FICHE NE
- *  FUSIONNE QU'AVEC UNE ENTRÉE DU MÊME MOTEUR. Mesuré sur les 48 fiches : 7
- *  pannes de fiche (CRBC, DW12, DV5 ×2, DW10, DV6, B47, N13) étaient avalées
- *  par une entrée d'atlas d'un AUTRE moteur (« Chaîne N47 », « Courroie 1.2
- *  PureTech », « Distribution 1.6 THP (EP6) »…), puis écartées avec elle :
- *  la panne confirmée disparaissait du dossier. Désormais, l'entrée d'atlas
- *  doit viser ce moteur (aucun code moteur ou de caisse étranger) et cette
- *  version (cylindrée, puissance) ; sinon la panne de fiche reste une entrée
- *  à part, garantie. Deux entrées de même nature fusionnent comme avant. */
-export function peutFusionnerPour(v: { famille_moteur: string; designation: string; motorisation: string; cylindree?: unknown }) {
-  const version = varianteVehicule({ cylindree: v.cylindree, motorisation: v.motorisation });
-  const atlasDuMoteur = (e: CatalogueEntry) =>
-    !codeEtranger(e.titre, e.symptome, { famille_moteur: v.famille_moteur, designation: v.designation }) &&
-    decisionVariante(`${e.titre} ${e.symptome ?? ""}`, version).statut === "applicable";
-  return (existante: CatalogueEntry, nouvelle: CatalogueEntry): boolean => {
-    const fe = estDeFiche(existante), fn = estDeFiche(nouvelle);
-    // Deux entrées de même nature (fiche/fiche, atlas/atlas) : comme avant.
-    // ⚠️ Pas d'interdiction fiche/fiche : une même fiche porte parfois deux
-    // fois le même défaut (R9M « fissure du carter » et « OTS pour fissure du
-    // carter »). Essayé et écarté le 26 nov. : 15 pannes se seraient séparées.
-    if (fe === fn) return true;
-    return atlasDuMoteur(fe ? nouvelle : existante);
-  };
-}
