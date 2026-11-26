@@ -25,7 +25,8 @@ const g = await fetch(F, { headers: H })
 if (!g.ok) fin(1, `Lecture refusée : HTTP ${g.status} (jeton expiré ?)`)
 const fiches = (await g.json()).sheets ?? []
 const norm = (t) => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
-const ficheDe = (nom) => { const [marque, ...r] = nom.split(' '); const fam = r.join('').toUpperCase().replace(/[^A-Z0-9]/g, ''); return fiches.find((f) => norm(f.marque).startsWith(norm(marque).slice(0, 5)) && f.famille_norm === fam) }
+// Toutes les fiches de la famille (« Mercedes » et « Mercedes-Benz » en ont chacune une).
+const fichesDe = (nom) => { const [marque, ...r] = nom.split(' '); const fam = r.join('').toUpperCase().replace(/[^A-Z0-9]/g, ''); return fiches.filter((f) => norm(f.marque).startsWith(norm(marque).slice(0, 5)) && f.famille_norm === fam) }
 const mots = (t) => new Set(norm(t).split(' ').filter((w) => w.length >= 4))
 const proche = (a, b) => { const A = mots(a); let n = 0; for (const w of mots(b)) if (A.has(w)) n++; return n }
 const priseDe = (f, u) => {
@@ -45,10 +46,12 @@ const decisions = [
 const parFiche = new Map(), introuvables = []
 const le = new Date().toISOString().slice(0, 10)
 for (const u of unites) {
-  const f = ficheDe(u.fiche), p = f && priseDe(f, u)
+  let f = null, p = null
+  for (const c of fichesDe(u.fiche)) { const x = priseDe(c, u); if (x && (!p || proche(x.texte, u.partie) > proche(p.texte, u.partie))) { f = c; p = x } }
   if (!p) { introuvables.push(`${u.fiche} · ${u.partie.slice(0, 60)}`); continue }
   const e = parFiche.get(f.id) ?? { nom: u.fiche, verifs: [], corrections: [] }
-  const d = decisions.find((x) => x.re.test(u.fiche) && x.partie.test(u.partie))
+  // Une décision ne vise QUE la prise à revérifier, jamais ses voisines de page.
+  const d = u.statut === 'a_reverifier' ? decisions.find((x) => x.re.test(u.fiche) && x.partie.test(u.partie)) : null
   let statut = u.statut, motif = u.motif
   if (/G4KD/.test(u.fiche) && u.en_ligne !== 200) { statut = 'a_jour'; motif = `contrôle de présence bloqué (${u.en_ligne}) ; lue et soutenue par le juge — à réessayer au prochain passage` }
   if (d?.action === 'ajouter_source') { statut = 'a_jour'; motif = 'nouvelle source portante (L\'Argus) ajoutée' }
