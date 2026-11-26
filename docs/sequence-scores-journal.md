@@ -805,3 +805,24 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
     (s-2526, 1.5 BlueHDi), atlas Peugeot « Distribution 1.6 THP (EP6) »
     (s-2280).
   Rien n'est écrit : décision d'Utku attendue.
+- **4 références avec la 11.20** (0,340 € ; chantier 11.20 : 0,34 € / 0,45 €) :
+  308 orange 55 et Mercedes vert 73 identiques ; S7 rouge 39 mais ÉCHEC sur
+  un mot attendu (« 31 990 » absent du texte — variance de rédaction, pas de
+  score) ; ⚠️ **Clio II 55**. Règle d'Utku appliquée : **retour arrière**
+  immédiat (`git revert`, production redéployée en 11.19, vérifiée = main).
+- **Cause de la Clio (diagnostic 0 €), ANTÉRIEURE à 11.18-11.20** : le filet
+  de garantie (`pannesApplicables`, sprint 13) construit le véhicule depuis
+  `ident.vehicule`, l'identification BRUTE du modèle — qui n'a ni champ
+  `famille_moteur` (le code est dans `moteur.code_famille`) ni `motorisation`.
+  `vApp.famille_moteur` vaut donc TOUJOURS "" : toute entrée qui NOMME un
+  code moteur (« Injecteurs Delphi 1.5 dCi (K9K) ») est écartée du filet
+  comme « moteur incompatible », et ne compte que si le modèle la cite. D'où
+  51/55 en alternance depuis le début ; les 51/51/51 en 11.19 relevaient de
+  la chance. Vérifié hors ligne : la 11.20 garde bien la fusion Delphi
+  (`A2+fiche`) pour toutes les cylindrées transmises.
+- Correction proposée (barème 11.21, décision d'Utku) : construire le
+  véhicule du filet depuis `vehiculePublic` (famille résolue par le serveur,
+  génération, motorisation), comme le fait déjà le filtre des codes
+  étrangers. Effet attendu : les pannes qui nomment le code du véhicule
+  deviennent réellement garanties — la Clio se stabilise à 51, mais d'autres
+  moteurs (y compris peut-être S7, 308, Mercedes) peuvent bouger.
