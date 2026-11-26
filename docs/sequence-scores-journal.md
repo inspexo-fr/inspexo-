@@ -851,3 +851,19 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   champs), 308 orange 55, Mercedes vert 73 — **les 4 références identiques**.
   Coût : 0,537 € / 0,70 €. ⚠️ Compteur d'éval de la session : 4,25 € / 5 € —
   le prochain passage de références demandera `--reset-cout` (accord d'Utku).
+- **11.22 déployée puis ANNULÉE (règle d'Utku : une référence bouge ⇒ on
+  annule)** : Clio 51, 308 55, Mercedes 73 identiques, **S7 rouge 38** au lieu
+  de 39 (0,345 €, compteur remis à zéro avec l'accord d'Utku). Merge annulé
+  (301b271), 15 fonctions redéployées en 11.21, main = production vérifié.
+  ⚠️ Ma première commande d'annulation a échoué (option invalide) et j'ai
+  redéployé 11.22 une seconde fois avant de corriger : quelques minutes de
+  plus en 11.22.
+- **Diagnostic gratuit (comparaison des deux dossiers)** : pannes identiques,
+  un seul fait diffère — `prix_affiche` lu **31 990** (passage à 38) contre
+  **33 490** (passages à 39). Lu 31 990, le modèle relève l'écart avec le
+  total dû 33 885 € ⇒ 2ᵉ incohérence, axe vendeur 7 → 6. L'annonce affiche
+  bien **31 990 € en en-tête** et « PRIX DE VENTE : 33 490 € » dans le corps :
+  le double prix est RÉEL, la lecture à 38 est la juste, celles à 39
+  manquent l'incohérence. Variance d'extraction antérieure à la 11.22 (que
+  l'éval admettait déjà en acceptant les deux prix) ; la 11.22 ne touche
+  aucune panne de l'EA824. Décision d'Utku attendue.
