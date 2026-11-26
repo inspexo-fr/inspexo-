@@ -22,6 +22,10 @@ import { panneDansHorizon, seuilKmPanne } from "./bareme.ts";
 
 export type EntreeCatalogue = {
   ref: string;
+  /** Décision d'Utku du 26 nov. 2026 (barème 11.18) : une entrée FUSIONNÉE qui
+   *  contient une panne de FICHE garde la garantie de la fiche, même si la
+   *  fusion a gardé la référence de l'atlas. */
+  garantie_fiche?: boolean;
   titre: string;
   organe: string | null;
   symptome: string | null;
@@ -129,6 +133,11 @@ function codeConcorde(cites: string[], miens: string[]): boolean {
  *   2. boîte incompatible : une panne qui nomme un code de boîte ne vaut que
  *      pour ce code ; une panne de boîte à double embrayage sans code exige une
  *      boîte automatique identifiée. */
+/** Entrée de FICHE (réf « F… ») ou entrée fusionnée qui en contient une. */
+export function estDeFiche(e: { ref: string; garantie_fiche?: boolean }): boolean {
+  return /^F/i.test(String(e.ref ?? "")) || e.garantie_fiche === true;
+}
+
 export function entreeApplicable(
   e: EntreeCatalogue,
   v: VehiculeApplicabilite,
@@ -145,7 +154,7 @@ export function entreeApplicable(
   // restent au jugement du modèle — c'est un travail qu'il fait réellement, et
   // la première version de ce filet, en le supprimant, a attribué à une
   // Mercedes de 2025 des défauts de W203 et de V6 essence.
-  if (!/^F/i.test(e.ref)) return { ok: false, motif: "atlas_de_marque" };
+  if (!estDeFiche(e)) return { ok: false, motif: "atlas_de_marque" };
 
   const texte = `${e.titre} ${e.symptome ?? ""}`;
 
@@ -308,7 +317,7 @@ export function panneCompteDansScore(
   e: EntreeCatalogue,
   texteAnnonce: string,
 ): { compte: boolean; motif: "fiche" | "atlas_confirme" | "atlas_non_confirme" } {
-  if (/^F/i.test(e.ref)) return { compte: true, motif: "fiche" };
+  if (estDeFiche(e)) return { compte: true, motif: "fiche" };
   return atlasConfirme(e, texteAnnonce)
     ? { compte: true, motif: "atlas_confirme" }
     : { compte: false, motif: "atlas_non_confirme" };

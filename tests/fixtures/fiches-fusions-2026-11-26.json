@@ -1,0 +1,1099 @@
+[
+ {
+  "marque": "Volkswagen",
+  "famille_moteur": "CRBC",
+  "famille_norm": "CRBC",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Surpressions et pertes de liquide de refroidissement (vase d'expansion)",
+    "organe": "Circuit de refroidissement",
+    "symptomes": "Surpressions aléatoires dans le vase d'expansion, projections de liquide de refroidissement dans le passage de roue et côté distribution, niveau de liquide qui chute brutalement notamment après une régénération de FAP ; diagnostics orientant parfois vers le radiateur, le collecteur d'admission ou un mélange avec les gaz d'échappement sans cause unique clairement identifiée par les ateliers.",
+    "km_typique": "120 000 - 205 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://forums.audipassion.com/topic/235394-surpressions-ldr-sur-tdi-150-2013/",
+     "https://www.forum-audi.com/topic-2852-probleme-perte-de-liquide-de-refroidissement.html"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Défaillance du capteur de pression différentielle du FAP",
+    "organe": "Filtre à particules / capteur de pression différentielle",
+    "symptomes": "Perte de puissance sur autoroute et allumage du témoin moteur suite à un défaut remonté sur le capteur de pression différentielle du FAP ; cas de capteur fondu et méconnaissable nécessitant un remplacement, le moteur CRBC figurant explicitement dans la liste des codes moteur concernés par ce capteur à deux entrées selon les versions.",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.forumgolf7.fr/forum/viewtopic.php?style=6&t=24055",
+     "https://www.auto-doc.fr/info/problemes-du-moteur-20-tdi-150-ch"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Bruits moteur à froid et incidents de distribution (chaîne/calage, sifflement échappement-turbo)",
+    "organe": "Distribution / ligne d'échappement-turbo",
+    "symptomes": "Bruit de claquement ou de grippement à froid côté distribution disparaissant après quelques minutes ou en montée en régime ; sur un cas documenté, rupture de la courroie d'accessoires ayant fait sauter des dents de la chaîne de distribution avec déréglage du calage et impact pistons/soupapes nécessitant une culasse reconditionnée ; également sifflement intermittent à l'accélération évoquant un joint de collecteur d'échappement ou le turbo, nécessitant une dépose complète (FAP/EGR/turbo) pour inv",
+    "km_typique": "18 000 - 137 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.vwaudiforum.co.uk/forum/showthread.php/201607-A3-2-0-TDi-CRBC-timing-amongst-other-issues",
+     "https://www.tlemcen-electronic.com/forum/m-canique-g-n-rale/99458-question-moteur-crbc-2-0-tdi-150-a.html",
+     "https://www.forumgolf7.fr/forum/viewtopic.php?t=15940"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "Peugeot",
+  "famille_moteur": "EP6",
+  "famille_norm": "EP6",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Allongement puis casse de la chaîne de distribution",
+    "organe": "Chaîne de distribution / tendeur hydraulique / patins plastique",
+    "symptomes": "Cliquetis métallique type \"crécelle\" au démarrage à froid pendant quelques secondes, à-coups en accélération, voyant moteur. Si le défaut n'est pas traité à temps : décalage de calage puis contact soupapes/pistons pouvant entraîner la casse complète du moteur.",
+    "km_typique": "60 000 à 120 000 km, parfois dès 40 000-60 000 km sur les premières séries 2006-2010",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 900,
+    "cout_indicatif_eur_max": 2500,
+    "url_source": [
+     "https://autocopilot.fr/motorisations/1-6-thp-ep6",
+     "https://www.megaturbo.fr/blog/105-fiabilite-1-6-thp",
+     "https://www.odopass.fr/blog/programme-entretien-peugeot-207-carnet-programme-guide-complet",
+     "https://www.occasion-moteur.com/post/moteur-1-6-thp-ep6-prince-d-occasion-fiabilit%C3%A9-et-pi%C3%A8ges"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Consommation d'huile excessive",
+    "organe": "Segmentation des pistons / circuit de retour d'huile du turbo",
+    "symptomes": "Niveau d'huile qui chute rapidement entre deux vidanges, fumée bleutée à l'échappement au démarrage à froid ou en reprise, parfois sans alerte au tableau de bord dans les cas avancés (jusqu'à 1L/1000km). Aggrave l'usure de la chaîne de distribution par lubrification dégradée.",
+    "km_typique": "dès les premières années d'usage, plus marqué sur les séries 2006-2011",
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://autocopilot.fr/motorisations/1-6-thp-ep6",
+     "https://mytracks.fr/blog/moteur-1-6-thp-fiabilite"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Encrassement des soupapes d'admission (calamine)",
+    "organe": "Soupapes d'admission / circuit de ventilation carter",
+    "symptomes": "Ralenti instable, perte de puissance, moteur qui \"s'étouffe\", dépôts de calamine sur les soupapes d'admission dus à l'injection directe qui n'arrose que les pistons et non les soupapes.",
+    "km_typique": "80 000 à 100 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 400,
+    "cout_indicatif_eur_max": 800,
+    "url_source": [
+     "https://www.occasion-moteur.com/post/moteur-1-6-thp-ep6-prince-d-occasion-fiabilit%C3%A9-et-pi%C3%A8ges",
+     "https://www.megaturbo.fr/blog/105-fiabilite-1-6-thp",
+     "https://essaisduclub.fr/moteur-1-6-thp-fiabilite-avis-et-problemes-frequents/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Défaillance de la pompe haute pression (HPFP)",
+    "organe": "Pompe à carburant haute pression",
+    "symptomes": "Perte de puissance notable, voyant moteur allumé, fragilité de la membrane de la pompe haute pression.",
+    "km_typique": "environ 80 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 800,
+    "cout_indicatif_eur_max": 1200,
+    "url_source": [
+     "https://mytracks.fr/blog/moteur-1-6-thp-fiabilite",
+     "https://essaisduclub.fr/moteur-1-6-thp-fiabilite-avis-et-problemes-frequents/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Turbo à géométrie variable grippé/encrassé",
+    "organe": "Turbocompresseur à géométrie variable",
+    "symptomes": "Perte de puissance, fumées à l'échappement, grippage de la géométrie variable.",
+    "km_typique": "environ 80 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 1200,
+    "cout_indicatif_eur_max": 2000,
+    "url_source": [
+     "https://journal-auto-moto.fr/moteur-1-6-thp-fiabilite-et-problemes-courants/",
+     "https://essaisduclub.fr/moteur-1-6-thp-fiabilite-avis-et-problemes-frequents/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Fuite de pompe à eau / boîtier d'eau",
+    "organe": "Pompe à eau / boîtier d'eau (thermostat)",
+    "symptomes": "Fuite de liquide de refroidissement, pompe à eau et boîtier d'eau plastique fragiles, problème documenté jusqu'en octobre 2012 sur certaines séries.",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://carverif.fr/blogs/fiabilite-voitures/peugeot-208-gti-1-6-thp-caracteristiques"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "Peugeot",
+  "famille_moteur": "DW12",
+  "famille_norm": "DW12",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Usure et rupture de la chaîne de distribution interne (entre arbres à cames)",
+    "organe": "Distribution - chaîne reliant les arbres à cames",
+    "symptomes": "Bruits métalliques, ratés moteur ; sur les toutes premières productions la chaîne entre arbres à cames s'est parfois rompue, avec désynchronisation de la distribution. Les pignons d'arbre à cames peuvent aussi tourner lors d'un démarrage poussé ou par grand froid. Si la chaîne n'est pas contrôlée/remplacée à temps : risque de casse moteur par désynchronisation.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://docteurmoteurs.com/moteur-peugeot-citroen-2-2-hdi-dw12/",
+     "https://docteurmoteurs.com/moteur-citroen-peugeot-dw12ted4-dw12ated4-2-2-hdi/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Grippage / acidification des injecteurs dans la culasse",
+    "organe": "Injection - injecteurs diesel",
+    "symptomes": "Les injecteurs s'acidifient et se collent progressivement dans la culasse ; leur dépose en atelier nécessite parfois l'usage d'un outillage hydraulique et peut endommager la culasse elle-même. Sur la version bi-turbo DW12BTED4, les injecteurs figurent aussi parmi les points de fragilité identifiés.",
+    "km_typique": "au-delà de 100 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://docteurmoteurs.com/moteur-citroen-peugeot-dw12ted4-dw12ated4-2-2-hdi/",
+     "https://www.auto-platinium.com/blogs/398-fiabilite-2-2-hdi"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Défaillance du turbocompresseur et de son actuateur",
+    "organe": "Suralimentation - turbocompresseur et doseur d'air",
+    "symptomes": "Perte de puissance, surconsommation, parfois fonctionnement erratique ; les actuateurs de turbo (doseurs d'air) tombent souvent en panne, de même que les turbos eux-mêmes par manque de lubrification. Sur le DW12BTED4 bi-turbo, le système séquentiel est signalé comme fragile.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.auto-platinium.com/blogs/398-fiabilite-2-2-hdi",
+     "https://moteurgarage.com/moteur-peugeot-dw12uted-2-2-hdi-problemes-et-statistiques/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Volets d'admission \"Swirl\" défaillants (boîtier/diaphragme)",
+    "organe": "Admission - volets de turbulence (swirl) et collecteur d'admission",
+    "symptomes": "Le boîtier de commande en plastique ou le diaphragme en caoutchouc du système swirl s'use ou se casse, entraînant perte de puissance, fonctionnement erratique et voyant moteur. Point faible particulièrement cité sur la version bi-turbo DW12BTED4 (170 ch).",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 500,
+    "cout_indicatif_eur_max": 800,
+    "url_source": [
+     "https://www.auto-platinium.com/blogs/398-fiabilite-2-2-hdi",
+     "https://docteurmoteurs.com/moteur-citroen-peugeot-dw12ted4-dw12ated4-2-2-hdi/",
+     "https://gebrauchtwagenberater.de/psa-hdi-probleme/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Colmatage du filtre à particules et système additif Cérine (DW12TED4)",
+    "organe": "Dépollution - FAP et réservoir d'additif Cérine",
+    "symptomes": "Message \"niveau additif faible\", colmatage progressif du FAP surtout en usage urbain/trajets courts, nécessitant une recharge d'additif ou, à terme, un remplacement du filtre.",
+    "km_typique": "autour de 160 000 km pour le remplacement du FAP",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 150,
+    "cout_indicatif_eur_max": 1000,
+    "url_source": [
+     "https://www.auto-platinium.com/blogs/398-fiabilite-2-2-hdi",
+     "https://gebrauchtwagenberater.de/psa-hdi-probleme/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Encrassement de la vanne EGR",
+    "organe": "Dépollution - vanne EGR",
+    "symptomes": "Encrassement par les suies, perte de puissance, voyant moteur allumé ; phénomène accentué par les trajets courts et l'usage urbain, décrit comme un peu plus marqué sur le DW-12 que sur d'autres diesels selon les retours de forums.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 300,
+    "cout_indicatif_eur_max": 500,
+    "url_source": [
+     "https://www.auto-platinium.com/blogs/398-fiabilite-2-2-hdi",
+     "https://gebrauchtwagenberater.de/psa-hdi-probleme/"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "Renault",
+  "famille_moteur": "K9K",
+  "famille_norm": "K9K",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Coussinets de bielle fragiles (bas moteur)",
+    "organe": "Coussinets de bielle / vilebrequin",
+    "symptomes": "Bruit métallique de bas moteur augmentant avec le régime (claquement), pouvant évoluer jusqu'à la casse moteur ; revêtement des coussinets modifié (retrait du plomb) sur les premières générations, maintien insuffisant provoquant une rotation des coussinets dans leur logement",
+    "km_typique": "avant 180 000 km, surtout sur véhicules antérieurs à 2006",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://carverif.fr/blogs/fiabilite-voitures/fiabilite-renault-clio-1-5-dci",
+     "https://www.icarcheck.net/achat/renault-clio-2-1-5-dci-fiabilite-pannes-frequentes-et-achat-en-occasion-2026/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Grippage de la pompe d'injection Delphi et contamination des injecteurs",
+    "organe": "Système d'injection (pompe haute pression Delphi, injecteurs)",
+    "symptomes": "Dégradation interne de la pompe haute pression produisant de la limaille métallique, contamination de la rampe commune, des tuyauteries et du réservoir, destruction des injecteurs",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.largus.fr/actualite-automobile/diesels-psarenault-la-liste-des-pannes-recurrentes-depuis-2010-9554392.html",
+     "https://www.icarcheck.net/achat/renault-clio-2-1-5-dci-fiabilite-pannes-frequentes-et-achat-en-occasion-2026/",
+     "https://www.planeterenault.com/forum/discussion-fiabilite-du-1-5-dci-k9k-t16328.html"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Casse de la courroie de distribution",
+    "organe": "Distribution (courroie)",
+    "symptomes": "Rupture de la courroie de distribution entraînant un arrêt moteur brutal et des dommages internes",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.largus.fr/actualite-automobile/diesels-psarenault-la-liste-des-pannes-recurrentes-depuis-2010-9554392.html"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Suintement d'huile au niveau de l'échangeur de suralimentation",
+    "organe": "Échangeur de suralimentation (intercooler)",
+    "symptomes": "Suintement d'huile au niveau de l'échangeur de suralimentation, nécessitant son remplacement",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.largus.fr/actualite-automobile/diesels-psarenault-la-liste-des-pannes-recurrentes-depuis-2010-9554392.html"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Casse moteur par blocage du clapet de la pompe à huile",
+    "organe": "Pompe à huile / filtre à huile",
+    "symptomes": "Fuite d'huile à l'origine, blocage du clapet de la pompe à huile créant une surpression qui déforme le filtre à huile, pouvant conduire à la casse du moteur",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.largus.fr/actualite-automobile/diesels-psarenault-la-liste-des-pannes-recurrentes-depuis-2010-9554392.html"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Encrassement de la vanne EGR",
+    "organe": "Vanne EGR",
+    "symptomes": "Perte de puissance, fumée à l'échappement, passage en mode dégradé ; code défaut P0401 (débit EGR insuffisant)",
+    "km_typique": "surtout avant 2007, aggravé en usage urbain",
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.icarcheck.net/achat/renault-clio-2-1-5-dci-fiabilite-pannes-frequentes-et-achat-en-occasion-2026/",
+     "https://carverif.fr/blogs/fiabilite-voitures/fiabilite-renault-clio-1-5-dci-2017-analyse-complete"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Défaillance du turbocompresseur",
+    "organe": "Turbocompresseur",
+    "symptomes": "Perte de puissance, panne du turbo",
+    "km_typique": "entre 90 000 et 180 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.icarcheck.net/achat/renault-clio-2-1-5-dci-fiabilite-pannes-frequentes-et-achat-en-occasion-2026/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Défaillance du capteur PMH (position vilebrequin)",
+    "organe": "Capteur PMH",
+    "symptomes": "Démarrages difficiles à chaud, calages moteur, code défaut P0335",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.icarcheck.net/achat/renault-clio-2-1-5-dci-fiabilite-pannes-frequentes-et-achat-en-occasion-2026/"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "Peugeot",
+  "famille_moteur": "EB2DTS",
+  "famille_norm": "EB2DTS",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Courroie de distribution « humide » : dégradation, contamination du circuit d'huile et risque de casse moteur",
+    "organe": "Distribution (courroie + crépine d'huile)",
+    "symptomes": "La courroie de distribution, immergée dans l'huile moteur pour réduire bruit et frottements, se désagrège prématurément. Les débris colmatent la crépine d'huile, ce qui réduit la lubrification de l'arbre à cames, du turbo et parfois de la pompe à vide d'assistance au freinage. Les symptômes rapportés incluent un voyant/code défaut de pression d'huile (ex. code P011 constaté sur un cas forum), une baisse brutale du niveau d'huile, puis, en cas de poursuite de l'usage, un risque de casse moteur (c Remède : remplacement de la courroie (et de la crépine si elle est colmatée). Si elle n'est pas remplacée à l'échéance : risque de casse moteur.",
+    "km_typique": "dès 60 000 km sur véhicules à usage urbain/petits trajets mal entretenus, risque élevé jusqu'à 100 0",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 400,
+    "cout_indicatif_eur_max": 750,
+    "url_source": [
+     "https://www.forum-peugeot.com/Forum/threads/probl%C3%A8me-de-courroie-distribution-1-2-puretech-130.128063/page-2",
+     "https://docteurmoteurs.com/citroen-peugeot-eb2dts-1-2-puretech-130/",
+     "https://www.ntn-snr.com/sites/default/files/2023-03/TECHinfo%201.2%20PureTech%20Turbo.pdf"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Surconsommation d'huile moteur",
+    "organe": "Segmentation pistons / circuit de lubrification",
+    "symptomes": "Appoints d'huile fréquents, huile très noire, parfois message d'alerte niveau bas. Lié à l'usure du groupe pistons/segments, le phénomène s'aggrave avec le kilométrage et fragilise d'autant plus la courroie de distribution immergée dans l'huile.",
+    "km_typique": "100 000 - 120 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://docteurmoteurs.com/citroen-peugeot-eb2dts-1-2-puretech-130/",
+     "https://carverif.fr/blogs/fiabilite-voitures/peugeot-308-ii-1-2-puretech-130-eb2dts"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Encrassement des soupapes d'admission (dépôts de calamine)",
+    "organe": "Admission / soupapes",
+    "symptomes": "Accumulation de suie sur les soupapes d'admission, typique des moteurs à injection directe où le carburant ne lave plus les soupapes. Entraîne une baisse de performance, un ralenti instable et une hausse de consommation avec le temps.",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://docteurmoteurs.com/citroen-peugeot-eb2dts-1-2-puretech-130/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Jeu axial du vilebrequin (premiers moteurs turbo)",
+    "organe": "Vilebrequin",
+    "symptomes": "Sur les premiers moteurs turbocompressés EB2DTS, un jeu axial excessif du vilebrequin a été signalé, pouvant entraîner une usure accélérée des composants internes ; des campagnes de reprise en atelier ont été évoquées pour corriger ce point sur les premières productions.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://docteurmoteurs.com/citroen-peugeot-eb2dts-1-2-puretech-130/"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "Peugeot",
+  "famille_moteur": "EB2DT",
+  "famille_norm": "EB2DT",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Courroie de distribution humide : dégradation prématurée et risque de casse",
+    "organe": "Distribution (courroie immergée dans l'huile moteur)",
+    "symptomes": "Courroie qui se désagrège, se détend ou s'effrite au contact prolongé de l'huile ; bruit de cliquetis au démarrage ou à l'accélération ; moteur qui cale à froid sans raison apparente et redémarrage parfois impossible ; voyant pression d'huile qui s'allume brièvement ; codes défaut OBD P0341, P0011, P0014 ou P0521 ; dans les cas avancés, perte de puissance liée au tendeur de distribution ou casse complète de la distribution. Remède : remplacement de la courroie (et de la crépine si elle est colmatée). Si elle n'est pas remplacée à l'échéance : risque de casse moteur.",
+    "km_typique": "60 000 à 150 000 km (premiers symptômes fréquents entre 60 000 et 100 000 km)",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 400,
+    "cout_indicatif_eur_max": 750,
+    "url_source": [
+     "https://docteurmoteurs.com/citroen-peugeot-eb2dt-1-2-puretech-110/",
+     "https://chaine-courroie.com/puretech/peugeot-208-i-1-2-puretech",
+     "https://chaine-courroie.com/puretech/quand-changer-courroie-puretech"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Encrassement de la crépine d'huile par débris de courroie et baisse de pression d'huile",
+    "organe": "Circuit de lubrification (crépine / pompe à huile)",
+    "symptomes": "Débris issus de la dégradation de la courroie de distribution qui colmatent la crépine de la pompe à huile, provoquant une baisse de pression d'huile et une lubrification insuffisante de l'arbre à cames et des éléments mobiles ; code défaut pression d'huile au diagnostic.",
+    "km_typique": "60 000 à 100 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://docteurmoteurs.com/citroen-peugeot-eb2dt-1-2-puretech-110/",
+     "https://carverif.fr/blogs/fiabilite-voitures/peugeot-2008-i-1-2-puretech-110-eb2dt",
+     "https://chaine-courroie.com/puretech/peugeot-208-i-1-2-puretech"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Surconsommation d'huile moteur avec le kilométrage",
+    "organe": "Bloc moteur (segments de piston)",
+    "symptomes": "Augmentation progressive de la consommation d'huile moteur liée à l'usure des segments de piston ; niveau d'huile à surveiller entre deux vidanges, risque de lubrification insuffisante si non surveillé.",
+    "km_typique": "à partir de 100 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://docteurmoteurs.com/citroen-peugeot-eb2dt-1-2-puretech-110/",
+     "https://www.citymotoclub.fr/moteur-puretech-fiabilite-problemes-conseils/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Encrassement des soupapes d'admission (dépôts de calamine)",
+    "organe": "Culasse / soupapes d'admission",
+    "symptomes": "Accumulation de suie/calamine sur les soupapes d'admission du fait de l'injection directe (absence de rinçage par le carburant), entraînant une réduction progressive de la puissance et des performances du moteur.",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://docteurmoteurs.com/citroen-peugeot-eb2dt-1-2-puretech-110/"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "Peugeot",
+  "famille_moteur": "EB2ADTS",
+  "famille_norm": "EB2ADTS",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Usure prématurée de la courroie de distribution immergée dans l'huile, colmatage de la crépine/pompe à huile",
+    "organe": "Courroie de distribution (bain d'huile) / crépine et pompe à huile",
+    "symptomes": "Voyant orange 'clé mécanicien' avec message 'défaut moteur, dirigez-vous vers le garage Peugeot le plus proche', perte de pression d'huile, perte de puissance, ratés, et dans certains témoignages risque de perte d'assistance de freinage lorsque le circuit d'huile se colmate ; dans les cas extrêmes remplacement moteur complet. Remède : remplacement de la courroie (et de la crépine si elle est colmatée). Si elle n'est pas remplacée à l'échéance : risque de casse moteur.",
+    "km_typique": "43 500 à 107 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 400,
+    "cout_indicatif_eur_max": 750,
+    "url_source": [
+     "https://www.forum-peugeot.com/Forum/threads/v%C3%A9racit%C3%A9-des-probl%C3%A8mes-de-courroie-eb2adt-s.27996/page-3",
+     "https://www.forum-peugeot.com/Forum/threads/v%C3%A9racit%C3%A9-des-probl%C3%A8mes-de-courroie-eb2adt-s.27996/page-7",
+     "https://www.forum-peugeot.com/Forum/threads/v%C3%A9racit%C3%A9-des-probl%C3%A8mes-de-courroie-eb2adt-s.27996/page-2",
+     "https://www.forum-peugeot.com/Forum/threads/v%C3%A9racit%C3%A9-des-probl%C3%A8mes-de-courroie-eb2adt-s.27996/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Défaut canister / circuit de mise à l'air du réservoir carburant entraînant à-coups moteur",
+    "organe": "Canister (filtre à charbon actif) / réservoir carburant",
+    "symptomes": "À-coups moteur et perte de puissance, ralenti instable, voyant moteur allumé avec message 'faire réparer votre véhicule', diagnostic orientant vers un défaut de conception du réservoir/canister qualifié de vice caché par les intervenants du forum.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.forum-peugeot.com/Forum/threads/v%C3%A9racit%C3%A9-des-probl%C3%A8mes-de-courroie-eb2adt-s.27996/page-8"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Usure prématurée des bougies d'allumage / ratés moteur associés",
+    "organe": "Bougies d'allumage",
+    "symptomes": "Ralenti instable, moteur qui broute, à-coups et perte de puissance récurrents après remplacement des bougies, voyant moteur allumé.",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.forum-peugeot.com/Forum/threads/v%C3%A9racit%C3%A9-des-probl%C3%A8mes-de-courroie-eb2adt-s.27996/page-8",
+     "https://www.forum-peugeot.com/Forum/threads/choix-moteur.117413/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Sur-remplissage du carter d'huile constaté après vidange en réseau Peugeot",
+    "organe": "Niveau d'huile moteur / procédure de vidange",
+    "symptomes": "Niveau d'huile supérieur au maximum de jauge juste après une vidange effectuée en concession, observé sur plusieurs exemplaires avant et après 2017 ; nécessite une vérification et une purge de l'excédent.",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.forum-peugeot.com/Forum/threads/v%C3%A9racit%C3%A9-des-probl%C3%A8mes-de-courroie-eb2adt-s.27996/page-8"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "Peugeot",
+  "famille_moteur": "EB2",
+  "famille_norm": "EB2",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Courroie de distribution en bain d'huile (wet belt) qui se désagrège",
+    "organe": "Distribution / courroie de distribution immergée dans l'huile",
+    "symptomes": "La courroie, immergée dans l'huile moteur, se dégrade au contact d'une huile vieillie ou diluée (trajets courts, petits rouleurs) : elle gonfle, se craquelle et libère des particules de caoutchouc dans le circuit d'huile. Cela colmate la crépine et la pompe à huile, peut faire chuter la pression d'huile (voyant allumé, défaut moteur) et dans les cas les plus graves conduire à la casse du moteur. Une modification de la courroie a été appliquée en mars 2017 puis en juin 2022. Remède : remplacement de la courroie (et de la crépine si elle est colmatée). Si elle n'est pas remplacée à l'échéance : risque de casse moteur.",
+    "km_typique": "50 000 - 120 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 400,
+    "cout_indicatif_eur_max": 750,
+    "url_source": [
+     "https://www.largus.fr/actualite-automobile/peugeot-citroen-ds-nouveau-rappel-de-grande-ampleur-pour-le-moteur-1-2-puretech-30024702.html",
+     "https://club.auto-doc.fr/forum/topic/rappel-peugeot-2008-probleme-recurrent-de-courroie-de-distribution/",
+     "https://www.forum-peugeot.com/Forum/threads/vidange-courroie-puretech-110.128030/",
+     "https://carverif.fr/blogs/fiabilite-voitures/peugeot-208-i-1-2-puretech-110-eb2dt"
+    ],
+    "rappel_code": "KGH"
+   }
+  ]
+ },
+ {
+  "marque": "Peugeot",
+  "famille_moteur": "EB2F",
+  "famille_norm": "EB2F",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Dégradation de la courroie de distribution en bain d'huile (Belt in Oil)",
+    "organe": "Distribution / courroie bain d'huile",
+    "symptomes": "La courroie de distribution, immergée en permanence dans l'huile moteur, se désagrège progressivement sous l'effet des additifs du lubrifiant. Les résidus de caoutchouc viennent colmater la crépine d'aspiration de la pompe à huile et, selon certaines sources généralistes sur la famille EB2, peuvent également obstruer la pompe à vide d'assistance au freinage. Cela provoque une chute de pression d'huile (voyant allumé), un encrassement des arbres à cames et, si la panne n'est pas traitée à temps, ",
+    "km_typique": "40 000-100 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 800,
+    "cout_indicatif_eur_max": 2100,
+    "url_source": [
+     "https://www.autotonic.org/peugeot-208-puretech-fiabilite/",
+     "https://club.auto-doc.fr/forum/topic/probleme-de-moteur-12-puretech-82/",
+     "https://www.mastercovering.fr/fiabilite-moteur-1-2-puretech-82-avis-conseils/",
+     "https://www.ntn-snr.com/sites/default/files/2023-03/TECHinfo%201.2%20PureTech%20Atmo.pdf"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Surconsommation d'huile moteur (usure des segments)",
+    "organe": "Segmentation / pistons",
+    "symptomes": "Consommation d'huile anormalement élevée, pouvant nécessiter des appoints fréquents entre vidanges, liée à l'usure des segments de pistons ; aggravée par la contamination de l'huile issue de la dégradation de la courroie de distribution. Nécessite une surveillance régulière du niveau d'huile.",
+    "km_typique": "50 000-120 000 km",
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": 200,
+    "cout_indicatif_eur_max": 300,
+    "url_source": [
+     "https://www.autotonic.org/peugeot-208-puretech-fiabilite/",
+     "https://www.mastercovering.fr/fiabilite-moteur-1-2-puretech-82-avis-conseils/",
+     "https://www.moninspection.fr/guide-fiabilite-moteur/avis-fiabilite-moteur-1-2-puretech-82-cv",
+     "https://www.garagegine.fr/essais/peugeot-208-1-2-puretech-82-fiabilite/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Capteurs défaillants (sonde lambda, capteur de cliquetis)",
+    "organe": "Capteurs moteur / gestion électronique",
+    "symptomes": "Défaillance de la sonde lambda ou du capteur de cliquetis pouvant entraîner des à-coups ou une gestion moteur erratique.",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.autotonic.org/peugeot-208-puretech-fiabilite/"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "Peugeot",
+  "famille_moteur": "DW10",
+  "famille_norm": "DW10",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Défaut du réservoir et de la pompe à urée AdBlue (système SCR)",
+    "organe": "Dépollution SCR / réservoir AdBlue",
+    "symptomes": "Allumage du voyant d'urée, message « Défaut antipollution, démarrage interdit dans XXX km », impossibilité de remplir le réservoir d'urée ; la pompe du réservoir se corrode et se grippe ; un défaut logiciel peut aussi empêcher la bonne exécution du diagnostic de consommation d'urée.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.largus.fr/actualite-automobile/fiabilite-bluehdi-occasion-tout-savoir-sur-les-defauts-du-reservoir-d-uree-30028913.html",
+     "https://carverif.fr/blogs/fiabilite-voitures/fiabilite-moteur-2-0-hdi-180-eat8",
+     "https://rappel.conso.gouv.fr/fiche-rappel/47679/rapex",
+     "https://www.largus.fr/actualite-automobile/rappel-adblue-peugeot-plus-de-13-000-vehicules-concernes-par-un-defaut-de-conformite-40001617.html"
+    ],
+    "rappel_code": "MXX"
+   },
+   {
+    "titre": "Encrassement / défaillance de la vanne EGR",
+    "organe": "Vanne EGR",
+    "symptomes": "Ralenti irrégulier, à-coups à l'accélération légère, message antipollution au tableau de bord, surconsommation ; dépôts de calamine accumulés notamment en usage urbain avec trajets courts.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 150,
+    "cout_indicatif_eur_max": 900,
+    "url_source": [
+     "https://www.carchecker.pro/reports/peugeot_508_2.0_bluehdi.html",
+     "https://www.carchecker.pro/reports/peugeot_308_t9_2.0_bluehdi.html"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Usure prématurée du volant moteur bi-masse",
+    "organe": "Volant moteur bi-masse / embrayage",
+    "symptomes": "Cliquetis métallique au ralenti qui varie à la pression de la pédale d'embrayage, à-coups au passage de la première ; le couple important du 2.0 BlueHDi accélère la fatigue du volant bi-masse.",
+    "km_typique": "130 000-180 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.carchecker.pro/reports/peugeot_508_2.0_bluehdi.html",
+     "https://www.carchecker.pro/reports/peugeot_308_t9_2.0_bluehdi.html"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Rupture de la poulie amortisseur de vibrations (« damper ») de vilebrequin",
+    "organe": "Poulie damper / vilebrequin",
+    "symptomes": "Lâchage soudain de la poulie damper pouvant survenir en roulant, remplacement décrit comme onéreux par les propriétaires sur forum.",
+    "km_typique": "120 000-174 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://forum-auto.caradisiac.com/topic/120770-probl%C3%A8mes-sur-20-hdi-dw10td-only/",
+     "https://forum-auto.caradisiac.com/marques/Peugeot/sujet90063-35.htm"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Courroie de distribution (risque de casse moteur si rupture non anticipée)",
+    "organe": "Distribution / courroie",
+    "symptomes": "La courroie de distribution doit être surveillée et remplacée à l'échéance ; en cas de rupture, les culbuteurs se brisent. Une campagne a aussi porté sur le remplacement pompe à eau + courroie sur certains 3008 produits entre juillet 2017 et août 2021.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://docteurmoteurs.com/moteur-citroen-peugeot-2-0-dw10fcted4-dw10fc-bluehdi-180/",
+     "https://carverif.fr/blogs/fiabilite-voitures/fiabilite-moteur-2-0-hdi-180-eat8"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Casse de l'axe de la pompe haute pression",
+    "organe": "Pompe d'injection haute pression",
+    "symptomes": "Casse de l'axe de la pompe haute pression sur les DW10 produits jusqu'au 13 mars 2020, pouvant entraîner un calage moteur en roulant ; prise en charge variable selon le réseau.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://carverif.fr/blogs/fiabilite-voitures/fiabilite-moteur-2-0-hdi-180-eat8"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Joint de culasse / surchauffe du circuit de refroidissement",
+    "organe": "Culasse / circuit de refroidissement",
+    "symptomes": "Surchauffe, perte de liquide de refroidissement, « mayonnaise », pression anormale dans le circuit, fumée ; un problème de refroidissement non traité (fuite, thermostat, radiateur, pompe) peut finir en joint de culasse ou voilage de culasse.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.circuitkarting.fr/moteur-dw10-2-0-hdi-pannes-courantes-joint-de-culasse-demarrage-supports-moteur-et-solutions/"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "BMW",
+  "famille_moteur": "B47",
+  "famille_norm": "B47",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Encrassement et fissuration du refroidisseur/vanne EGR (risque de fuite de liquide de refroidissement, rappel sécurité incendie)",
+    "organe": "Vanne et refroidisseur EGR",
+    "symptomes": "Voyant moteur allumé, perte de puissance, mode dégradé (limp mode), ralenti instable, surconsommation, baisse du niveau de liquide de refroidissement, fumée excessive ; dans les cas documentés par rappel, risque d'incendie lié à une fuite de liquide de refroidissement sur le refroidisseur EGR",
+    "km_typique": "40 000 à 150 000 km",
+    "gravite": "securite",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.bimmergarage.co.uk/bmw-b47-common-issues/",
+     "https://www.bimmergarage.co.uk/bmw-b47-engine-problems/",
+     "https://www.euroracingparts.fr/en/blogs/guide-dachat-pour-bmw/guide-dachat-moteur-bmw-b47-quelle-fiabilite",
+     "https://bimmer.ai/bmw-engines/b47/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Usure / étirement de la chaîne de distribution",
+    "organe": "Chaîne de distribution, tendeur et patins",
+    "symptomes": "Cliquetis au démarrage à froid, bruit métallique à l'arrière du moteur, ratés d'allumage, codes défaut liés au calage ; dans les cas extrêmes non traités, casse moteur",
+    "km_typique": "80 000 à 150 000 km (surtout sur les premiers blocs B47 2014-2016)",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.bimmergarage.co.uk/bmw-b47-common-issues/",
+     "https://quickenginesolution.co.uk/blogs/b47-engine-reliability-longevity-known-issues/",
+     "https://bimmer.ai/bmw-engines/b47/",
+     "https://www.bimmer-mag.com/issues-with-n47-and-b47-engines/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Colmatage du filtre à particules (FAP/DPF) en usage urbain",
+    "organe": "Filtre à particules diesel",
+    "symptomes": "Voyant FAP allumé, régénérations fréquentes ou incomplètes, perte de puissance, surconsommation, passage en mode dégradé",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.bimmergarage.co.uk/bmw-b47-common-issues/",
+     "https://www.bimmergarage.co.uk/bmw-b47-engine-problems/",
+     "https://quarrymotors.co.uk/a-breakdown-of-the-bmw-b47-engine/",
+     "https://www.bmwblog.com/2025/08/21/bmw-b47-engine-reliability-efficiency-tuning-guide/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Usure prématurée du turbocompresseur en cas de vidanges espacées",
+    "organe": "Turbocompresseur",
+    "symptomes": "Perte de puissance, baisse du rendement, consommation d'huile accrue ; apparaît surtout si les intervalles de vidange ne sont pas respectés",
+    "km_typique": "au-delà de 200 000 km dans les cas rapportés comme marginaux",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.bmwblog.com/2025/08/21/bmw-b47-engine-reliability-efficiency-tuning-guide/",
+     "https://quickenginesolution.co.uk/blogs/b47-engine-reliability-longevity-known-issues/",
+     "https://www.bimmergarage.co.uk/bmw-b47-common-issues/"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "BMW",
+  "famille_moteur": "N13",
+  "famille_norm": "N13",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Usure prématurée de la chaîne de distribution",
+    "organe": "Distribution (chaîne, tendeur hydraulique, guides plastiques)",
+    "symptomes": "Claquement métallique au démarrage à froid, bruit de chaîne qui s'amplifie avec le temps, tendeur hydraulique qui perd en efficacité, guides plastiques pouvant devenir cassants ; si la chaîne n'est pas remplacée à temps, risque de rupture et de casse moteur par impact entre soupapes et pistons.",
+    "km_typique": "50 000 - 60 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 1500,
+    "cout_indicatif_eur_max": 2200,
+    "url_source": [
+     "https://www.wheele.fr/fiabilite-moteur-n13-bmw-serie-1-f21-118i",
+     "https://cars-one.fr/2025/04/02/bmw-serie-1-f21-118i-le-moteur-essence-n13-est-il-vraiment-fiable/",
+     "https://www.vendmonauto.fr/fiabilite-moteur-n13-bmw/",
+     "https://www.pistonheads.com/gassing/topic.asp?h=0&f=72&t=1839389"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Consommation excessive et fuites d'huile",
+    "organe": "Moteur (segments/anneaux de piston, joint de cache-culbuteurs, joint de carter, vanne PCV)",
+    "symptomes": "Consommation d'huile anormalement élevée (ajouts fréquents entre vidanges), parfois liée à une usure des segments de piston, un alésage glacé ou une vanne PCV défaillante ; fuites d'huile visibles au niveau du cache-culbuteurs, du carter ou du carter de distribution.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.pistonheads.com/gassing/topic.asp?h=0&f=72&t=1839389",
+     "https://www.drivisual.tv/en/news/bmw-n13-engine-common-problems-buying-guide-and-what-to-look-for",
+     "https://getusedengine.com/bmw/bmw-n13-engine-problems-insights-and-owner-feedback/",
+     "https://www.citroen-cotedazur.fr/fiabilite-moteur-n13-bmw/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Ratés d'allumage à froid liés à une possible usure des sièges de soupapes",
+    "organe": "Culasse (sièges de soupapes)",
+    "symptomes": "Ratés d'allumage au démarrage à froid après un arrêt prolongé, régime moteur qui fluctue (hunting) ; les réparations économiques tiennent rarement dans la durée et un remplacement complet de la culasse est parfois nécessaire.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.drivisual.tv/en/news/bmw-n13-engine-common-problems-buying-guide-and-what-to-look-for"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Défaillances du circuit de refroidissement (pompe à eau, thermostat, raccords plastiques)",
+    "organe": "Circuit de refroidissement",
+    "symptomes": "Fuite de liquide de refroidissement, message « niveau de liquide de refroidissement bas » au tableau de bord, raccord de sortie de liquide (plastique) à l'arrière de la culasse qui se fissure, thermostat qui se fissure, actionneur électronique de pompe à eau défaillant ; risque de surchauffe si non traité.",
+    "km_typique": "dès 20 000-25 000 km pour certains cas de raccord fissuré, variable pour pompe à eau/thermostat",
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.wheele.fr/fiabilite-moteur-n13-bmw-serie-1-f21-118i",
+     "https://f20.1addicts.com/forums/showthread.php?t=1082820",
+     "https://f20.1addicts.com/forums/showthread.php?t=2009019",
+     "https://www.babybmw.net/threads/what-do-i-need-to-know-about-the-n13b16-engine.108380/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Défaillance du convertisseur de couple (boîte automatique)",
+    "organe": "Boîte de vitesses automatique (convertisseur de couple)",
+    "symptomes": "À vitesse stabilisée (80-90 km/h), le régime moteur fluctue de façon anormale sous charge constante, signe caractéristique d'un convertisseur de couple en fin de vie.",
+    "km_typique": "au-delà de 150 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.drivisual.tv/en/news/bmw-n13-engine-common-problems-buying-guide-and-what-to-look-for"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Ratés d'allumage liés aux bobines, bougies et injecteurs",
+    "organe": "Allumage / injection (bobines, bougies, injecteurs haute pression)",
+    "symptomes": "Ratés d'allumage, moteur tournant sur 3 cylindres, perte de puissance, voyant moteur allumé pouvant empêcher la validation du contrôle technique ; bobines défectueuses ou bougies encrassées fréquemment en cause, parfois dès 80 000 km.",
+    "km_typique": "dès 80 000 km",
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://cars-one.fr/2025/04/02/bmw-serie-1-f21-118i-le-moteur-essence-n13-est-il-vraiment-fiable/",
+     "https://www.vendmonauto.fr/fiabilite-moteur-n13-bmw/",
+     "https://www.babybmw.net/threads/thoughts-on-my-departing-n13-engine.149001/",
+     "https://getusedengine.com/bmw/bmw-n13-engine-problems-insights-and-owner-feedback/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Rappel constructeur : défaut de crémaillère de direction (risque d'incendie)",
+    "organe": "Direction (boîtier électrique de la crémaillère)",
+    "symptomes": "Un propriétaire rapporte une prise en charge en rappel constructeur à 8 ans pour un défaut du boîtier électrique de la crémaillère de direction, avec un risque de départ de feu identifié par le réseau BMW.",
+    "km_typique": null,
+    "gravite": "securite",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.fiches-auto.fr/avis-bmw/avis-unique-340-98625-bmw-serie-1-116i-136-ch-bmw-116i-136-n13-pack-m-04-2012-17-pouces-xenons-harmann-kardon.php"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "Peugeot",
+  "famille_moteur": "DV6",
+  "famille_norm": "DV6",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Rappel logiciel calculateur moteur - campagne JMK (recalibration émissions NOx)",
+    "organe": "Calculateur moteur / logiciel de gestion injection",
+    "symptomes": "Mise à jour logicielle du calculateur pour corriger une calibration pouvant entraîner des émissions de NOx excessives ; intervention en concession d'environ 30 minutes à 1h30, sans remplacement de pièce.",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.peugeotforums.com/threads/safety-recall-jmk-1-6-blue-hdi.342322/",
+     "https://www.peugeotforums.com/threads/safety-recall-jmk-1-6-blue-hdi.342322/page-2"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Crépine d'huile de turbo bouchée / casse turbo par manque de lubrification",
+    "organe": "Turbocompresseur / circuit de lubrification",
+    "symptomes": "Voyant de pression d'huile, sifflement ou perte de puissance du turbo, parfois casse brutale du turbo sans signe avant-coureur si la crépine (filtre) d'arrivée d'huile se bouche progressivement.",
+    "km_typique": "70 000 - 150 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 1800,
+    "cout_indicatif_eur_max": 2300,
+    "url_source": [
+     "https://forums.motorlegend.com/forum/voiture-allemande/forum-mini-nouvelle/49604-fiabilit%C3%A9-1-6-hdi-dv6-psa",
+     "https://www.forum-peugeot.com/Forum/threads/fiabiliter-turbo-1-6-hdi.36100/",
+     "https://chaine-courroie.com/moteurs/psa/psa-dv6-1-6-hdi-caracteristiques-fiabilite-entretien"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Fuite d'huile au niveau de la demi-culasse",
+    "organe": "Culasse / demi-culasse (carter de distribution côté culasse)",
+    "symptomes": "Suintement puis fuite d'huile visible au niveau des injecteurs, coulant entre moteur et boîte jusqu'au démarreur ; réparation lourde car elle impose la dépose du kit de distribution.",
+    "km_typique": "100 000 - 200 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.forum-peugeot.com/Forum/threads/enqu%C3%AAte-fuite-dhuile-joint-demie-culasse-1-6hdi-dv6.118183/",
+     "https://forum-auto.caradisiac.com/topic/80931-fiabilit%C3%A9-16-hdi-112ch/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Défaillance / fuite des injecteurs",
+    "organe": "Injecteurs common rail",
+    "symptomes": "Forte odeur de gazole dans l'habitacle, moteur qui tourne de façon irrégulière (\"sur 3 cylindres\"), perte de puissance ; plusieurs injecteurs peuvent lâcher successivement.",
+    "km_typique": "100 000 - 230 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://forums.motorlegend.com/forum/voiture-allemande/forum-mini-nouvelle/49604-fiabilit%C3%A9-1-6-hdi-dv6-psa",
+     "https://forum-auto.caradisiac.com/topic/80931-fiabilit%C3%A9-16-hdi-112ch/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Usure prématurée du volant moteur bi-masse",
+    "organe": "Volant moteur bi-masse",
+    "symptomes": "Bruit métallique au ralenti ou à l'accélération, vibrations à l'embrayage, signalé comme point de fragilité connu du bloc DV6.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://forums.motorlegend.com/forum/voiture-allemande/forum-mini-nouvelle/49604-fiabilit%C3%A9-1-6-hdi-dv6-psa"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Dégradation de la courroie de distribution (moteur à interférence)",
+    "organe": "Courroie de distribution",
+    "symptomes": "Bruit caractéristique au niveau des courroies, point dur possible lors du remontage/réglage de la distribution ; le DV6 est un moteur à interférence : si la courroie casse ou saute, les pistons heurtent les soupapes et la casse moteur suit. Si elle n'est pas remplacée à l'échéance : risque de casse moteur.",
+    "km_typique": "120 000 - 240 000 km selon version",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://chaine-courroie.com/moteurs/psa/psa-dv6-1-6-hdi-caracteristiques-fiabilite-entretien",
+     "https://forum-auto.caradisiac.com/topic/559715-point-dur-distribution-16-hdi-dv6ted4-9hz/",
+     "https://www.odopass.fr/blog/programme-entretien-peugeot-207-carnet-programme-guide-complet"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Rappel - risque d'arrêt moteur (boîtier d'injection carburant / durites)",
+    "organe": "Circuit d'alimentation carburant / boîtier d'injection",
+    "symptomes": "Rappel décrit par le réseau Peugeot comme \"major engine recall\" / \"safety recall\" : selon le concessionnaire, le défaut concerné pouvait, dans le pire des cas, arrêter le moteur en fonctionnement et nécessiter un remplacement moteur ; véhicules immobilisés/mis en quarantaine avant livraison dans l'attente du correctif.",
+    "km_typique": null,
+    "gravite": "securite",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.peugeotforums.com/threads/dv6-major-engine-recall.302265/",
+     "https://www.peugeotforums.com/threads/total-recall.308009/",
+     "https://www.peugeotforums.com/threads/recall-to-check-engine-components.328406/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Défaillance du réservoir d'AdBlue (module pompe/jauge d'urée oxydé ou grippé)",
+    "organe": "adblue",
+    "symptomes": "Voyant AdBlue/urée, message antipollution avec compte à rebours kilométrique avant interdiction de démarrage, remplissage impossible, sonde de niveau hors service.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": 750,
+    "cout_indicatif_eur_max": 1200,
+    "url_source": [
+     "https://www.largus.fr/actualite-automobile/fiabilite-bluehdi-occasion-tout-savoir-sur-les-defauts-du-reservoir-d-uree-30028913.html"
+    ],
+    "rappel_code": null
+   }
+  ]
+ },
+ {
+  "marque": "Peugeot",
+  "famille_moteur": "DV5",
+  "famille_norm": "DV5",
+  "statut": "generee",
+  "pannes": [
+   {
+    "titre": "Casse de la chaîne interne d'entraînement des arbres à cames",
+    "organe": "Distribution - chaîne interne entre arbres à cames (7 mm)",
+    "symptomes": "Bruit de claquement/cliquetis au niveau de la zone de distribution lié au jeu de la chaîne, puis rupture de la chaîne entraînant un non-démarrage ou une destruction plus ou moins importante du moteur (soupapes tordues, pistons marqués) si la rupture survient en roulant. Remède : remplacement de la chaîne d'entraînement des arbres à cames, pris en charge à 100 % par Stellantis en deçà de 5 ans ou 150 000 km. Si la chaîne casse en roulant, la facture change de nature : environ 5 000 € pour un remplacement de toutes les soupapes et de la distribution, et jusqu'à 10 000 € quand le moteur doit être remplacé.",
+    "km_typique": "60 000 - 184 000 km",
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.largus.fr/actualite-automobile/peugeot-citroen-ds-opel-probleme-de-casse-sur-le-15-diesel-dv5-11079390.html",
+     "https://www.fiches-auto.fr/articles-auto/fiabilite-moteurs-diesel/s-2526-fiabilite-15-bluehdi.php",
+     "https://www.forum-peugeot.com/Forum/threads/distribution-308-1-5-hdi-130.128744/",
+     "https://forum-auto.caradisiac.com/topic/556655-chaine-distribution-5008-15-hdi-130-cv-hs/"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Défaut de la poulie de pompe à eau pouvant décaler la distribution (rappel consécutif sur moteurs déjà équipés de la chaîne renforcée)",
+    "organe": "Poulie de pompe à eau / synchronisation distribution",
+    "symptomes": "Possible décalage de la courroie de distribution lié à un défaut de la poulie de pompe à eau, perturbant la synchronisation moteur : perte de puissance, apparition de voyants, voire casse moteur si non traité. Remède : remplacement du kit de pompe à eau (intervention d'environ 2h30), pris en charge par le constructeur.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.fiches-auto.fr/articles-auto/fiabilite-moteurs-diesel/s-2526-fiabilite-15-bluehdi.php"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Pannes du système de dépollution AdBlue (SCR) : cristallisation d'urée, réservoir/injecteur à remplacer",
+    "organe": "Système SCR / réservoir et injecteur AdBlue",
+    "symptomes": "Cristallisation de l'urée (AdBlue) à l'intérieur du réservoir ou de l'injecteur, entraînant des défaillances du système de dépollution SCR ; le réservoir AdBlue est une pièce monobloc nécessitant son remplacement intégral.",
+    "km_typique": null,
+    "gravite": "majeure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": 1200,
+    "url_source": [
+     "https://www.puissancedgarage.fr/fiabilite-1-5-bluehdi",
+     "https://www.caradisiac.com/commentaires/fiabilite-du-1-5-bluehdi-si-mauvaise-qu-on-le-dit-200704.htm"
+    ],
+    "rappel_code": null
+   },
+   {
+    "titre": "Fuites d'huile au niveau du plan de joint de la demi-culasse",
+    "organe": "Demi-culasse / plan de joint",
+    "symptomes": "Suintement ou fuite d'huile au niveau du plan de joint entre le bloc moteur et la demi-culasse, parfois non signalé par les mécaniciens lors des contrôles ; un clapet anti-retour d'huile (petit tube avec bille) situé à cet endroit peut favoriser le phénomène en cas de défaut d'étanchéité.",
+    "km_typique": null,
+    "gravite": "mineure",
+    "cout_indicatif_eur_min": null,
+    "cout_indicatif_eur_max": null,
+    "url_source": [
+     "https://www.caradisiac.com/commentaires/fiabilite-du-1-5-bluehdi-si-mauvaise-qu-on-le-dit-200704.htm",
+     "https://www.planete-citroen.com/topic/143332-tutoriel-modernisation-du-moteur-15-bluehdi-dv5-%E2%80%93-fiabilit%C3%A9-et-am%C3%A9liorations/"
+    ],
+    "rappel_code": null
+   }
+  ]
+ }
+]

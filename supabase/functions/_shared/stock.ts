@@ -248,7 +248,7 @@ export function entreesStock(
   const questions: string[] = [];
   for (const e of cat) {
     if (sansSourcePublique(e.ref, e.urls)) { questions.push(questionSansSource(e.titre)); continue; }
-    if (/^A/i.test(e.ref) && !atlasConfirme(e, texte)) {
+    if (/^A/i.test(e.ref) && e.garantie_fiche !== true && !atlasConfirme(e, texte)) {
       questions.push(`« ${e.titre.slice(0, 120)} » : ce défaut vise un équipement ou une version que la saisie ne précise pas. Le véhicule est-il concerné ?`);
       continue;
     }

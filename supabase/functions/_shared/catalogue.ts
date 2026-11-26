@@ -12,6 +12,8 @@ import { sameBrand } from "./brandAliases.ts";
 
 export type CatalogueEntry = {
   ref: string;
+  /** Barème 11.18 : entrée fusionnée contenant une panne de fiche. */
+  garantie_fiche?: boolean;
   titre: string;
   organe: string | null;
   symptome: string;
@@ -160,6 +162,8 @@ export const fusionnerEntrees = (garde: CatalogueEntry, autre: CatalogueEntry): 
           rappel_portee: garde.rappel_portee ?? autre.rappel_portee,
           rappel_annee_debut: garde.rappel_annee_debut ?? autre.rappel_annee_debut,
           rappel_annee_fin: garde.rappel_annee_fin ?? autre.rappel_annee_fin,
+          // Barème 11.18 : une panne de FICHE fusionnée garde sa garantie.
+          garantie_fiche: garde.garantie_fiche === true || autre.garantie_fiche === true || /^F/i.test(garde.ref) || /^F/i.test(autre.ref),
           // Une entrée relue à la main reste « base Inspexo ».
           source_statut: garde.source_statut === "base_inspexo" || autre.source_statut === "base_inspexo"
             ? "base_inspexo"
