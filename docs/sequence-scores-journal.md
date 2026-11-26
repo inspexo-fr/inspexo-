@@ -874,3 +874,27 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   DV5 reviennent (9 pannes de fiche au total avec la 11.20).
 - ⚠️ Aucune écriture en base n'est nécessaire : la dégradation découle de la
   règle. Pas de session de jeton pour ce point.
+- **Vérifications d'Utku avant merge (26 nov.)** :
+  1. EP6 : l'entrée d'atlas affirmait DEUX choses (chaîne qui s'étire +
+     déphaseurs bruyants, + consommation d'huile). Re-jugée sur la chaîne
+     seule (critère rédaction) : **soutenue 2/2** (« la chaîne de distribution
+     ne tient pas la durée, avec des casses très nombreuses »). Source de
+     presse trouvée : **L'Argus** (« tous les défauts des moteurs VTi et
+     THP »), vérifiée par le juge indépendant. Entrée scindée : « Chaîne de
+     distribution 1.6 THP » confirmée (fiches-auto s-2280 + L'Argus, sans coût
+     publié — l'ancien 1 500-2 500 € ne figurait pas sur la page) ;
+     « Déphaseurs… et consommation d'huile » sans source, `degradee_le`
+     2026-11-26 ⇒ question au vendeur. s-2280 ajoutée à la liste des pages
+     jugées (seule l'entrée chaîne la cite).
+     ⚠️ **Mur dépassé** : la recherche de presse annoncée à 0,20 € a coûté
+     **0,277 €** (un appel `atlas-builder` unique, non interruptible ; son coût
+     habituel 0,18-0,28 € était connu). Total point 3 : 0,666 €.
+  2. Pages publiques (simulation hors ligne, ancienne règle contre nouvelle,
+     fiches du 26 nov.) — **/moteur** : `fiat-0-9-twinair` (4 pannes ⇒
+     questions), `bmw-1-6-essence-n13` (rappel crémaillère ⇒ question) ;
+     **/modele** : bmw/serie-1-f20 6→5, bmw/serie-3-f30 6→5, bmw/x1-e84 4→3,
+     fiat/500 6→3, fiat/panda-iii 6→3, **fiat/500l 3→0 ⇒ dépubliée** (sous le
+     seuil de 3). Aucune page /moteur ne disparaît (publiée sur la présence de
+     sources, pas sur leur rang). L'atlas n'alimente aucune page publique.
+  3. Test : une page fiches-auto.fr hors de la liste, même sous
+     /articles-auto/, seule ou à plusieurs, n'est jamais confirmée.

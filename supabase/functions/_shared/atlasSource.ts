@@ -348,6 +348,10 @@ export const FICHES_AUTO_REDACTION: Set<string> = new Set([
   "/articles-auto/fiabilite-moteurs-essence/s-2501-fiabilite-du-10-tce-dacia-renault-nissan.php",
   // 26 nov. 2026 — 1.5 BlueHDi (DV5) : poulie de pompe à eau, soutenue 2/2.
   "/articles-auto/fiabilite-moteurs-diesel/s-2526-fiabilite-15-bluehdi.php",
+  // 26 nov. 2026 — 1.6 THP (EP6) : chaîne de distribution (décalages, casses),
+  // soutenue 2/2. ⚠️ Les déphaseurs ne sont PAS affirmés par la rédaction
+  // (non soutenue 2/2) : seule l'entrée « chaîne » cite cette page.
+  "/articles-auto/fiabilite-moteurs-essence/s-2280-fiabilite-des-16-thp.php",
 ]);
 
 export function rangSource(url: unknown): RangSource {

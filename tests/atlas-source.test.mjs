@@ -102,9 +102,14 @@ ok(affirmationSansCout('T', 'x'.repeat(900)).length <= 500, 'l’affirmation est
     'la copie serveur de l’atlas est IDENTIQUE au fichier client')
 
   const toutes = Object.values(cote).flatMap((b) => b.defects ?? [])
+  // Exception ÉTROITE (26 nov. 2026) : une entrée DÉGRADÉE en question au
+  // vendeur, marquée et datée, n'a pas d'URL — c'est ce qui la rend question.
+  const degradees = toutes.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d.degradee_le ?? '')))
   const sourcees = toutes.filter((d) => Array.isArray(d.url_source) && d.url_source.length > 0)
-  eq(sourcees.length, toutes.length,
-    'toute entrée encore présente dans l’atlas porte au moins une URL')
+  eq(sourcees.length + degradees.length, toutes.length,
+    'toute entrée encore présente dans l’atlas porte au moins une URL, ou est dégradée et datée')
+  ok(degradees.every((d) => (d.url_source ?? []).length === 0 && d.gravite === 'mineure'),
+    'une entrée dégradée ne porte aucune URL (sinon elle redeviendrait affirmée)')
   ok(toutes.every((d) => (d.url_source ?? []).every((u) => /^https:\/\//.test(u))),
     'toutes les URL sont en https')
   ok(toutes.every((d) => ['securite', 'casse', 'majeure', 'mineure'].includes(d.gravite)),
