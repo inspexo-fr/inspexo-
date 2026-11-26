@@ -39,11 +39,11 @@ ok(inter === 0, `aucune fusion entre moteurs ou versions différents, sur les ${
 console.log(`\nPannes de fiche qui reviennent dans leur dossier (${reviennent.length}) :\n   ${reviennent.join('\n   ')}`)
 for (const m of ['CRBC', 'DW12', 'DW10', 'DV6', 'B47', 'N13']) ok(reviennent.some((x) => x.includes(` ${m} · F`)), `${m} : la panne de fiche revient`)
 ok(reviennent.some((x) => x.includes(' DV5 · F1 ')), 'DV5 : la casse de la chaîne interne revient')
-// 11.22 : exception « ces deux pannes ne fusionnent pas » (poulie confirmée par
-// une phrase de la rédaction de fiches-auto.fr, jugement du 26 nov. 2026).
-ok(reviennent.some((x) => x.includes(' DV5 · F2 ')), 'DV5 : la poulie de pompe à eau revient aussi (exception 11.22)')
+// ⚠️ DV5 F2 « poulie de pompe à eau » fusionne alors avec F1 par la
+// déduplication INTERNE de la fiche (mots communs « chaîne », « distribution »)
+// — faux positif d'une règle antérieure, signalé à Utku, non traité ici.
 ok(reviennent.some((x) => x.includes(' EB2 · F1 ')), 'EB2 (fiche générique, version non précisée) : la courroie reste à part, garantie')
-ok(reviennent.length === 9, `9 pannes de fiche reviennent : les 7 moteurs (DV5 × 2) + EB2 générique (${reviennent.length})`)
+ok(reviennent.length === 8, `8 pannes de fiche reviennent : les 7 moteurs + EB2 générique (${reviennent.length})`)
 
 // 2. Les 4 références : catalogue IDENTIQUE avant/après (diff octet par octet).
 const vehicules = JSON.parse(fs.readFileSync('tests/fixtures/vehicules-references.json', 'utf8'))

@@ -300,7 +300,7 @@ const verifiePrix = (titre, cond, detail = '') => {
   // faisait dès 15 : un dossier dont l'axe prix était « non évalué », donc
   // exclu du score, est désormais noté. Le barème lui-même n'a pas changé,
   // mais ce qu'il reçoit oui — et les clients d'API suivent ce numéro.
-  affirme('BAREME_VERSION passée à 11.22 (fiches-auto.fr ne porte une panne que par une phrase de la rédaction ; exception DV5)', BAREME_VERSION === '11.22', BAREME_VERSION)
+  affirme('BAREME_VERSION passée à 11.21 (le filet décrit le véhicule résolu par le serveur)', BAREME_VERSION === '11.21', BAREME_VERSION)
 }
 {
   // ⚠️ L'INVARIANT DU SPRINT 20 : le barème est AVEUGLE à la source de la
