@@ -788,3 +788,20 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   `panneCompteDansScore` dans `score` transmet la garantie.
 - Déploiement annoncé : merge, `score` (et dépendantes), puis Clio II × 3.
   Les 3 autres références dépasseraient le mur de 0,80 € : demande à Utku.
+- **Clio II × 3 avec la 11.19 : 51 / 51 / 51** (écart 0, 0,245 €). Coût du
+  chantier : 0,54 € / 0,80 €. Les 3 autres références (≈ 0,27 €) dépassent
+  le mur : en attente de l'accord d'Utku.
+
+## 26 nov. 2026 — audit fiches-auto.fr (gratuit, sans écriture)
+- `rangSource` classe fiches-auto.fr « éditorial ». **8 pannes** n'ont
+  QU'UNE source portante, une page fiches-auto.fr (5 pages) :
+  - page d'AVIS unique (`/avis-bmw/avis-unique-…`) : BMW N13 « rappel
+    crémaillère de direction (risque d'incendie) » ;
+  - page « Tous les problèmes sur Fiat 500 2007 (331 témoignages) » : Fiat
+    TWINAIR × 4 (bobines, fuites de refroidissement, pompe à carburant,
+    turbo) ;
+  - pages `/articles-auto/…` d'allure rédactionnelle (à confirmer) : Renault
+    H4DT wastegate (s-2501, 1.0 TCe), Peugeot DV5 poulie de pompe à eau
+    (s-2526, 1.5 BlueHDi), atlas Peugeot « Distribution 1.6 THP (EP6) »
+    (s-2280).
+  Rien n'est écrit : décision d'Utku attendue.
