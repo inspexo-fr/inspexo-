@@ -172,6 +172,29 @@ d'aller au-delà. Sans exception.**
   ce qu'on ne veut surtout pas perdre si le budget s'épuise.
 - Dépasser est **une décision d'Utku**, jamais un glissement : on s'arrête, on
   dit ce qu'il reste à faire et ce que ça coûtera, on attend.
+- ⚠️ **UN APPEL QU'ON NE PEUT PAS INTERROMPRE S'ANNONCE À SON COÛT MAXIMAL,
+  pas à son coût moyen, et le mur s'applique à ce maximum** (règle d'Utku du
+  28 nov. 2026). Le 26 nov., une recherche de presse annoncée à 0,20 € a coûté
+  0,277 € : un seul appel `atlas-builder`, dont la fourchette habituelle
+  (0,18-0,28 €) était connue. Si le maximum dépasse le mur, on ne lance pas :
+  on demande.
+
+### Annuler un déploiement (procédure, règle du 28 nov. 2026)
+**Vérifier le résultat de CHAQUE commande avant d'en lancer une autre.** Le
+26 nov., un `git revert` en échec (option invalide) a été suivi sans contrôle
+d'un redéploiement : la 11.22 qu'on voulait retirer est repartie en
+production une seconde fois.
+1. `git revert --no-edit -m 1 <merge>` (sans autre option) ; contrôler
+   **`echo $?` = 0**, `git log --oneline -1` (le commit « Revert … ») et la
+   valeur annulée dans le code (ex. `grep BAREME_VERSION`). Échec ⇒ on
+   s'arrête, rien n'est déployé.
+2. Lister les fonctions : `node scripts/fonctions-a-redeployer.mjs <réf avant
+   le merge> --commande` (les `--no-verify-jwt` à part).
+3. Déployer, sortie dans un fichier, **code de sortie vérifié**.
+4. **main = production** : `npx supabase functions download <f> --remote=<ref>
+   --use-api` pour chaque fonction touchée, puis `git status` vide.
+5. Migrations : jamais annulées par édition — une migration inverse, après
+   dump. Journal : ce qui a été annulé, pourquoi, et l'état vérifié.
 
 ### Règle de coût des tests (OBLIGATOIRE)
 - **Pendant le développement** : ne rejouer que les cas concernés par la modification (`npm run eval -- <cas>`). L'éval complète ne tourne **qu'une fois, avant le merge**.
@@ -2289,7 +2312,7 @@ erreur JS. ⚠️ Le site (bloc, `/comparer`) n'est en ligne qu'après le merge.
 
 | Cas | Verdict | Depuis |
 |---|---|---|
-| `audi-s7-intermediaire` | **rouge 39** | 5 nov. 2026 (sprint 17.1) |
+| `audi-s7-intermediaire` | **rouge 38 ou 39** | 28 nov. 2026 (le double prix 31 990 / 33 490 dépend de la lecture du modèle ; **38 seul** dès la détection déterministe du double prix, prévue APRÈS la mise en ligne du chantier A) |
 | `308-puretech-complete` | **orange 55** | 28 oct. 2026 |
 | `mercedes-2025-societe` | **vert 73** | 11 nov. 2026 (sprint 22d : la garantie n'est plus une preuve d'entretien) |
 | `revendeur-clio2-dci` | **orange 51** | 5 nov. 2026 (sprint 20a) |

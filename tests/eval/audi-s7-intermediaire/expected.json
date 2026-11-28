@@ -38,5 +38,8 @@
       33490
     ]
   },
-  "_note_champs": "Prix lus dans les CHAMPS (26 nov. 2026) : total réellement dû 33 885 € ; prix d'en-tête lu 31 990 € ou 33 490 € (les deux figurent dans l'annonce, la lecture varie)."
+  "_note_champs": "Prix lus dans les CHAMPS (26 nov. 2026) : total réellement dû 33 885 € ; prix d'en-tête lu 31 990 € ou 33 490 € (les deux figurent dans l'annonce, la lecture varie).",
+  "score_min": 38,
+  "score_max": 39,
+  "_note_score": "Décision d'Utku du 28 nov. 2026 : 38 ou 39 tant que le double prix (31 990 € d'en-tête / 33 490 € de prix de vente) dépend de la lecture du modèle ; 38 seul une fois la détection déterministe faite."
 }

@@ -867,3 +867,12 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   manquent l'incohérence. Variance d'extraction antérieure à la 11.22 (que
   l'éval admettait déjà en acceptant les deux prix) ; la 11.22 ne touche
   aucune panne de l'EA824. Décision d'Utku attendue.
+
+## 28 nov. 2026 — 11.22 remergée (décision d'Utku, option 1 modifiée)
+- Référence S7 acceptée à **rouge 38 ou 39** tant que le double prix dépend de
+  la lecture du modèle ; les 3 autres restent exactes (mesurées le 26 nov. en
+  11.22 : Clio 51, 308 55, Mercedes 73). Pas de nouveau passage payant.
+- Après la mise en ligne du chantier A : double prix détecté côté serveur,
+  puis S7 fixée à 38 seul.
+- CLAUDE.md : coût MAXIMAL annoncé pour un appel non interruptible ;
+  procédure d'annulation (chaque commande vérifiée avant la suivante).

@@ -187,6 +187,7 @@ export function peutFusionnerPour(v: { famille_moteur: string; designation: stri
     !codeEtranger(e.titre, e.symptome, { famille_moteur: v.famille_moteur, designation: v.designation }) &&
     decisionVariante(`${e.titre} ${e.symptome ?? ""}`, version).statut === "applicable";
   return (existante: CatalogueEntry, nouvelle: CatalogueEntry): boolean => {
+    if (exceptionNeFusionnentPas(existante.titre, nouvelle.titre)) return false;
     const fe = estDeFiche(existante), fn = estDeFiche(nouvelle);
     // Deux entrées de même nature (fiche/fiche, atlas/atlas) : comme avant.
     // ⚠️ Pas d'interdiction fiche/fiche : une même fiche porte parfois deux
@@ -195,4 +196,17 @@ export function peutFusionnerPour(v: { famille_moteur: string; designation: stri
     if (fe === fn) return true;
     return atlasDuMoteur(fe ? nouvelle : existante);
   };
+}
+
+/** Paires de pannes DISTINCTES que la déduplication générale rapprocherait à
+ *  tort (mots communs), et qui ne fusionnent JAMAIS. Décision d'Utku du 26 nov.
+ *  2026 : on ne touche pas à la déduplication générale, on liste l'exception.
+ *  - DV5 : « casse de la chaîne interne » et « poulie de pompe à eau » (mots
+ *    communs « chaîne », « distribution ») ; la poulie reste confirmée par une
+ *    phrase de la rédaction de fiches-auto.fr (jugement du 26 nov. 2026). */
+export const NE_FUSIONNENT_PAS: ReadonlyArray<[RegExp, RegExp]> = [
+  [/cha[iî]ne interne d.entra[iî]nement des arbres/i, /poulie de pompe [àa] eau/i],
+];
+export function exceptionNeFusionnentPas(a: string, b: string): boolean {
+  return NE_FUSIONNENT_PAS.some(([x, y]) => (x.test(a) && y.test(b)) || (y.test(a) && x.test(b)));
 }
