@@ -40,4 +40,10 @@ const s = readFileSync('supabase/functions/score/index.ts', 'utf8')
 const iDp = s.indexOf('detecterDoublePrix(text)'), iPush = s.indexOf('incoherencesServeur.push(dp.incoherence)'), iFiltre = s.indexOf('filtrerIncoherences(incoherences, incoherencesServeur)')
 ok(iDp > 0 && iPush > iDp && iFiltre > iPush, 'posée par le serveur AVANT le filtre linguistique, donc exempte')
 
+// 5. 11.25 — la critique ne peut ni supprimer ni reformuler une incohérence serveur.
+{
+  const iMap = s.indexOf("(incoherencesServeur.includes(x) ? x : keepOrRephrase(`I${i + 1}`, x))")
+  ok(iMap > 0, 'critique : une incohérence serveur est conservée telle quelle')
+  ok(iMap > s.indexOf('incoherencesServeur.push(dp.incoherence)'), 'le double prix est inscrit comme incohérence serveur AVANT la critique')
+}
 if (ko) { console.log(`\n${ko} échec(s)`); process.exit(1) } else console.log(`\nTous les tests passent (${ok_})`)

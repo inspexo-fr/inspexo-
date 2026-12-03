@@ -300,7 +300,7 @@ const verifiePrix = (titre, cond, detail = '') => {
   // faisait dès 15 : un dossier dont l'axe prix était « non évalué », donc
   // exclu du score, est désormais noté. Le barème lui-même n'a pas changé,
   // mais ce qu'il reçoit oui — et les clients d'API suivent ce numéro.
-  affirme('BAREME_VERSION passée à 11.24 (double prix relevé d’office : en-tête ≠ prix de vente)', BAREME_VERSION === '11.24', BAREME_VERSION)
+  affirme('BAREME_VERSION passée à 11.25 (la critique ne supprime plus une incohérence posée par le serveur)', BAREME_VERSION === '11.25', BAREME_VERSION)
 }
 {
   // ⚠️ L'INVARIANT DU SPRINT 20 : le barème est AVEUGLE à la source de la
