@@ -1,0 +1,49 @@
+{
+ "source": "/a/c3889ed6-d929-459d-bc97-bc86a10ac348 (S7, 26 nov. 2026, passage à 38)",
+ "score": 38,
+ "incoherences": [
+  "L'annonce exclut la garantie légale de conformité : ce n'est valable que si l'agence agit comme simple mandataire d'un particulier. Si elle est propriétaire du véhicule (achat-revente), la garantie légale de 12 mois s'applique. Demandez le mandat.",
+  "L'annonce affiche 31 990 € en en-tête mais le montant total réellement dû est de 33 885 € (prix de vente 33 490 € + frais de mise en main 395 €), hors frais de carte grise."
+ ],
+ "faits": {
+  "annee": 2015,
+  "pannes": [
+   {
+    "gravite": "casse",
+    "rappel_code": "21H7",
+    "rappel_officiel": true,
+    "couverte_garantie": false,
+    "rappel_confirme_effectue": false
+   },
+   {
+    "gravite": "securite",
+    "rappel_code": null,
+    "rappel_officiel": false,
+    "couverte_garantie": false,
+    "rappel_confirme_effectue": false
+   }
+  ],
+  "fourchette": null,
+  "kilometrage": 159000,
+  "fourchette_n": 0,
+  "incoherences": 2,
+  "prix_affiche": 31990,
+  "annee_courante": 2026,
+  "catalogue_vide": false,
+  "statut_vendeur": "intermediaire_pour_particulier",
+  "juridique_grave": true,
+  "fraude_suspectee": false,
+  "comparables_count": 0,
+  "rappel_stop_drive": false,
+  "signaux_entretien": 3,
+  "compteur_contredit": false,
+  "condition_garantie": null,
+  "famille_identifiee": true,
+  "entretien_renseigne": true,
+  "fourchette_decalage_km": 0,
+  "pannes_non_verifiables": 4,
+  "contradictions_entretien": 0,
+  "operations_critiques_non_faites": 0,
+  "pannes_non_verifiables_max_gravite": "majeure"
+ }
+}

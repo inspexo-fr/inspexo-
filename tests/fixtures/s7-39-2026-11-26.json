@@ -1,0 +1,48 @@
+{
+ "source": "/a/ebab9e23-b3ee-4a7f-b945-3f0cea6adf60 (S7, 26 nov. 2026, passage à 39)",
+ "score": 39,
+ "incoherences": [
+  "L'annonce exclut la garantie légale de conformité : ce n'est valable que si l'agence agit comme simple mandataire d'un particulier. Si elle est propriétaire du véhicule (achat-revente), la garantie légale de 12 mois s'applique. Demandez le mandat."
+ ],
+ "faits": {
+  "annee": 2015,
+  "pannes": [
+   {
+    "gravite": "casse",
+    "rappel_code": "21H7",
+    "rappel_officiel": true,
+    "couverte_garantie": false,
+    "rappel_confirme_effectue": false
+   },
+   {
+    "gravite": "securite",
+    "rappel_code": null,
+    "rappel_officiel": false,
+    "couverte_garantie": false,
+    "rappel_confirme_effectue": false
+   }
+  ],
+  "fourchette": null,
+  "kilometrage": 159000,
+  "fourchette_n": 0,
+  "incoherences": 1,
+  "prix_affiche": 33490,
+  "annee_courante": 2026,
+  "catalogue_vide": false,
+  "statut_vendeur": "intermediaire_pour_particulier",
+  "juridique_grave": true,
+  "fraude_suspectee": false,
+  "comparables_count": 0,
+  "rappel_stop_drive": false,
+  "signaux_entretien": 3,
+  "compteur_contredit": false,
+  "condition_garantie": null,
+  "famille_identifiee": true,
+  "entretien_renseigne": true,
+  "fourchette_decalage_km": 0,
+  "pannes_non_verifiables": 4,
+  "contradictions_entretien": 0,
+  "operations_critiques_non_faites": 0,
+  "pannes_non_verifiables_max_gravite": "majeure"
+ }
+}
