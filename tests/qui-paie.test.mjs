@@ -122,4 +122,9 @@ ok(RELEVE_LE === '2026-12-03', 'date du relevé affichée')
   ok(c.statut === 'hors_conditions', 'AdBlue mis en circulation avant 2014 : hors période, sans réserve')
 }
 
+{ // Décision d'Utku (3 déc.) : depuis l'EA189, les sources ne sont plus toutes de Stellantis.
+  const page = readFileSync('src/pages/QuiPaiePage.jsx', 'utf8')
+  ok(page.includes('Les conditions proviennent des documents publiés') && page.includes('par les constructeurs, avec le lien sous chaque résultat'), 'mention générale : « documents publiés par les constructeurs, avec le lien sous chaque résultat »')
+  ok(!/publiés par\s+Stellantis/.test(page), 'plus de « publiés par Stellantis » en mention générale')
+}
 if (ko) { console.log(`\n${ko} échec(s)`); process.exit(1) } else console.log(`\nTous les tests passent (${ok_})`)
