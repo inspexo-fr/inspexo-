@@ -876,3 +876,19 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   puis S7 fixée à 38 seul.
 - CLAUDE.md : coût MAXIMAL annoncé pour un appel non interruptible ;
   procédure d'annulation (chaque commande vérifiée avant la suivante).
+
+## 3 déc. 2026 — bilan du 01/12 non reçu (branche `fix-bilan`, merge EN ATTENTE)
+- Constat (lecture seule des events) : la tâche a tourné le 02/12 à 07:05 UTC
+  et a enregistré `bilan_quotidien_envoye` pour le 01/12 — Resend avait
+  ACCEPTÉ le message. Ce qui s'est passé ensuite (livraison Resend, transfert
+  ImprovMX → Gmail) n'était pas traçable : le code jetait l'identifiant Resend.
+  « Accepté » n'est pas « livré ».
+- Correctif : identifiant Resend gardé dans l'event ; au passage suivant,
+  statut demandé à Resend (`statutLivre`, pur, testé) ⇒ `bilan_livre` ou
+  `bilan_non_livre` + alerte `[URGENT]` ; refus Resend ⇒ alerte ; `sante()`
+  rend `bilan: ok|ko` et `/api/sante` passe en 503 si aucun bilan depuis 26 h
+  ou si le dernier n'est pas livré (second canal, vu par le moniteur externe).
+  Tâche `renvoyer_bilan {jour}` ; `ops?resend=1` lit le journal Resend
+  (envois à l'exploitant seulement). Migration `20261203120000`.
+- Limite dite : si Resend livre à ImprovMX et que le transfert vers Gmail
+  échoue, Resend dit « delivered » — aucun outil de notre côté ne le voit.

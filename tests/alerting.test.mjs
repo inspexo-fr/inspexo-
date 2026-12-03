@@ -10,6 +10,7 @@ import {
   PREFIXE_URGENT,
   sujetAlerte,
   sujetBilan,
+  statutLivre,
 } from '../supabase/functions/_shared/alerting.ts'
 
 let ok_ = 0, ko = 0
@@ -149,6 +150,23 @@ ok(new Set(['credit_ou_cle', 'echecs_repetes', 'fonction_en_erreur', 'cout_du_jo
   ok(/grant execute on function public\.sante\(\) to anon/.test(sql), 'sante() est bien ouverte à anon')
   ok(/revoke all on function public\.cout_ia_jour\(date\) from public, anon, authenticated/.test(sql),
     'le coût du jour n’est PAS public')
+}
+
+// ── 3 déc. 2026 : « accepté » n'est pas « livré » ───────────────────────────
+eq(statutLivre('delivered'), true, 'delivered = livré')
+eq(statutLivre('opened'), true, 'opened = livré')
+eq(statutLivre('sent'), false, 'sent (accepté, pas remis) n’est PAS une livraison')
+eq(statutLivre('bounced'), false, 'bounced = non livré')
+eq(statutLivre('delivery_delayed'), false, 'delivery_delayed = non livré au passage suivant')
+eq(statutLivre(null), null, 'Resend muet : pas d’avis, jamais un échec prouvé')
+eq(sujetAlerte('bilan_non_livre').startsWith(PREFIXE_URGENT), true, 'l’alerte de livraison porte le préfixe URGENT (filtre de boîte)')
+{
+  const src = readFileSync(new URL('../supabase/functions/alertes/index.ts', import.meta.url), 'utf8')
+  const iLiv = src.indexOf('verifierLivraisonBilan(admin)'), iEnv = src.indexOf('envoyerBilan(admin, hier)')
+  ok(iLiv > 0 && iEnv > iLiv, 'la livraison du bilan PRÉCÉDENT est vérifiée avant l’envoi du nouveau')
+  ok(/resend_id: r\.id/.test(src), 'chaque bilan enregistre son identifiant Resend')
+  const sante = readFileSync(new URL('../api/sante.js', import.meta.url), 'utf8')
+  ok(/base\.bilan !== 'ko'/.test(sante), '/api/sante passe en échec quand le bilan n’est pas parti ou pas livré (second canal)')
 }
 
 console.log(`\n${ok_} contrôles passés, ${ko} échec(s).`)

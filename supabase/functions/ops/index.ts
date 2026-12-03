@@ -22,6 +22,24 @@ serve(async (req: Request) => {
   if (!(await secretOk(req))) {
     return new Response(JSON.stringify({ error: "forbidden" }), { status: 403 });
   }
+  // ?resend=1 : les derniers envois Resend adressés à l'exploitant, avec leur
+  // dernier statut de livraison (delivered, bounced…). Lecture seule. Ajouté
+  // le 3 déc. 2026 : le bilan du 01/12 était « envoyé » selon nos events, et
+  // rien ne permettait de savoir s'il avait été LIVRÉ. Ni contenu, ni adresse
+  // de destinataire tiers : seuls les envois à contact@inspexo.io sortent.
+  if (new URL(req.url).searchParams.get("resend") === "1") {
+    const key = Deno.env.get("RESEND_API_KEY");
+    if (!key) return new Response(JSON.stringify({ resend: null, motif: "RESEND_API_KEY absente" }), { headers: { "Content-Type": "application/json" } });
+    const res = await fetch("https://api.resend.com/emails?limit=100", { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(10_000) });
+    if (!res.ok) return new Response(JSON.stringify({ resend: { erreur: res.status, corps: (await res.text()).slice(0, 200) } }), { headers: { "Content-Type": "application/json" } });
+    // deno-lint-ignore no-explicit-any
+    const j: any = await res.json();
+    // deno-lint-ignore no-explicit-any
+    const liste = (j.data ?? []).filter((e: any) => (e.to ?? []).includes("contact@inspexo.io"))
+      // deno-lint-ignore no-explicit-any
+      .map((e: any) => ({ id: e.id, cree: e.created_at, sujet: String(e.subject ?? "").slice(0, 90), statut: e.last_event ?? null }));
+    return new Response(JSON.stringify({ resend: liste }), { headers: { "Content-Type": "application/json" } });
+  }
   // ?stripe=1 : régime de la clé Stripe posée (test ou live), rien d'autre.
   // Lecture seule — garde-fou du script tester-pass-stripe.mjs, qui REFUSE
   // de payer si la clé n'est pas une clé de test.

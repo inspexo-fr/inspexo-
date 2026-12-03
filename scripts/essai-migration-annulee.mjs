@@ -341,7 +341,11 @@ select pg_temp.essai_verifie('sante() est ouverte a anon et ne rend aucun chiffr
   -- mais elle n en LIT aucune : la seule source de donnees est
   -- information_schema, et elle ne rend que deux cles.
   and position('from public.' in pg_get_functiondef(p.oid)) = 0
-  and (select count(*) from jsonb_object_keys(public.sante())) = 2)
+  -- 3 dec. 2026 : une troisieme cle, 'bilan', qui ne vaut que 'ok' ou 'ko'
+  -- (etat du bilan quotidien, pour le moniteur externe). Aucun nombre rendu.
+  and (select count(*) from jsonb_object_keys(public.sante())) = 3
+  and (public.sante()->>'bilan') in ('ok', 'ko')
+  and not exists (select 1 from jsonb_each(public.sante()) e where jsonb_typeof(e.value) = 'number'))
 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 where n.nspname = 'public' and p.proname = 'sante';
 

@@ -16,7 +16,20 @@ async function sendMail(
   html: string,
   headers?: Record<string, string>,
 ): Promise<boolean> {
-  if (!RESEND_API_KEY) return false;
+  return (await sendMailDetail(to, subject, html, headers)).ok;
+}
+
+/** Comme sendMail, mais rend l'IDENTIFIANT Resend du message. Ajouté le
+ *  3 déc. 2026 : le bilan du 01/12 était « envoyé » (Resend avait accepté) et
+ *  n'est jamais arrivé ; sans identifiant, impossible de demander à Resend ce
+ *  qu'il était devenu. « Accepté » n'est pas « livré ». */
+export async function sendMailDetail(
+  to: string,
+  subject: string,
+  html: string,
+  headers?: Record<string, string>,
+): Promise<{ ok: boolean; id: string | null; erreur: string | null }> {
+  if (!RESEND_API_KEY) return { ok: false, id: null, erreur: "RESEND_API_KEY absente" };
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -28,13 +41,32 @@ async function sendMail(
       body: JSON.stringify({ from: FROM, to: [to], subject, html, ...(headers ? { headers } : {}) }),
     });
     if (!res.ok) {
-      console.error("resend error:", res.status, (await res.text()).slice(0, 200));
-      return false;
+      const corps = (await res.text()).slice(0, 200);
+      console.error("resend error:", res.status, corps);
+      return { ok: false, id: null, erreur: `http_${res.status}` };
     }
-    return true;
+    const j = await res.json().catch(() => ({}));
+    return { ok: true, id: typeof j?.id === "string" ? j.id : null, erreur: null };
   } catch (err) {
     console.error("resend exception:", err);
-    return false;
+    return { ok: false, id: null, erreur: String(err).slice(0, 120) };
+  }
+}
+
+/** Dernier statut de livraison d'un message Resend (« delivered », « bounced »,
+ *  « delivery_delayed », « complained »…), ou null si Resend ne répond pas. */
+export async function statutResend(id: string): Promise<string | null> {
+  if (!RESEND_API_KEY || !id) return null;
+  try {
+    const res = await fetch(`https://api.resend.com/emails/${encodeURIComponent(id)}`, {
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}` },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) return null;
+    const j = await res.json().catch(() => ({}));
+    return typeof j?.last_event === "string" ? j.last_event : null;
+  } catch {
+    return null;
   }
 }
 
@@ -529,6 +561,11 @@ export async function alerteVersementBloque(
 /** Alerte exploitant générique — sujet + corps déjà composés par l'appelant. */
 export async function alerteExploitant(sujet: string, html: string): Promise<boolean> {
   return await sendMail(ADMIN_EMAIL, sujet, html);
+}
+
+/** Comme alerteExploitant, avec l'identifiant Resend (suivi de livraison). */
+export async function alerteExploitantDetail(sujet: string, html: string) {
+  return await sendMailDetail(ADMIN_EMAIL, sujet, html);
 }
 
 /** Acheteur : aucun inspecteur n'a confirmé, l'autorisation est relâchée.
