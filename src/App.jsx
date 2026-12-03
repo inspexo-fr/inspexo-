@@ -37,6 +37,8 @@ const CiblesPage = lazy(() => import('./pages/CiblesPage'))
 const StockPage = lazy(() => import('./pages/StockPage'))
 const ComparerPage = lazy(() => import('./pages/ComparerPage'))
 const FiabilitePage = lazy(() => import('./pages/FiabilitePage'))
+const QuiPaiePage = lazy(() => import('./pages/QuiPaiePage'))
+const QuiPaieConfirmerPage = lazy(() => import('./pages/QuiPaieConfirmerPage'))
 const AdminAudit = lazy(() => import('./pages/AdminAudit'))
 const ExtensionPage = lazy(() => import('./pages/ExtensionPage'))
 const ExtensionPrivacy = lazy(() => import('./pages/ExtensionPrivacy'))
@@ -141,6 +143,11 @@ export default function App() {
           <Route path="/pro" element={<ProPage />} />
           <Route path="/pro/api" element={<ProApiPage />} />
           <Route path="/fiabilite" element={<FiabilitePage />} />
+          <Route path="/qui-paie" element={<QuiPaiePage />} />
+          <Route path="/qui-paie/confirmer" element={<QuiPaieConfirmerPage />} />
+          <Route path="/puretech" element={<QuiPaiePage preset="puretech" />} />
+          <Route path="/adblue" element={<QuiPaiePage preset="adblue" />} />
+          <Route path="/bluehdi" element={<QuiPaiePage preset="bluehdi" />} />
           <Route path="/admin/audit" element={<AdminAudit />} />
           <Route path="/extension" element={<ExtensionPage />} />
           <Route path="/extension/confidentialite" element={<ExtensionPrivacy />} />

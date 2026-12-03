@@ -354,7 +354,7 @@ export default function PolitiqueConfidentialite() {
           <h2 className="legal-h2">6 sexies. Étiquette de campagne (?src=)</h2>
           <p className="legal-p">
             Certains de nos liens (une vidéo, un article) portent un paramètre <code>?src=</code>
-            {' '}suivi d'une étiquette, par exemple <code>tiktok-03</code>. Elle nous permet de
+            {' '}(ou <code>utm_source=</code>) suivi d'une étiquette, par exemple <code>tiktok-03</code>. Elle nous permet de
             savoir quel contenu amène du monde.
           </p>
           <ul className="legal-ul">
@@ -692,6 +692,28 @@ export default function PolitiqueConfidentialite() {
               kilométrage, famille moteur, pièce, coût, qui a payé, commentaire) ne sont visibles que de vous. Nous
               n'en publions et n'en affichons aucune statistique. Ils sont effacés avec votre compte, ou ligne par
               ligne à votre demande.
+            </li>
+          </ul>
+
+          <h2 className="legal-h2">6 octodecies. « Qui paie cette panne ? »</h2>
+          <ul className="legal-ul">
+            <li>
+              <strong>Ce que vous saisissez</strong> (moteur, date de 1re mise en circulation, kilométrage, problème,
+              réparation déjà faite) sert à calculer la réponse, puis n'est <strong>pas enregistré</strong>. Le
+              courrier proposé est composé à l'écran ; nous n'en gardons aucune copie.
+            </li>
+            <li>
+              <strong>Mesure d'audience</strong>&nbsp;: nous comptons les visites de la page, les vérifications, les
+              demandes d'alerte et les clics sur les boutons, par jour et par étiquette de campagne (section 6 sexies).
+              Pour une vérification, seuls les programmes concernés et leur statut sont comptés, jamais le moteur, la
+              date ou le kilométrage saisis. Une empreinte salée de l'adresse IP sert uniquement à limiter le nombre de
+              requêtes par jour.
+            </li>
+            <li>
+              <strong>Alerte e-mail</strong> (facultative)&nbsp;: votre adresse, le moteur suivi et l'étiquette de
+              campagne éventuelle, pour vous écrire si un programme du constructeur est publié ou modifié pour ce
+              moteur. Rien n'est envoyé sans confirmation par e-mail ; une demande non confirmée est effacée sous
+              7 jours ; chaque message contient un lien de désinscription en un clic, qui efface l'alerte.
             </li>
           </ul>
 

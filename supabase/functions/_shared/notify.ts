@@ -16,7 +16,20 @@ async function sendMail(
   html: string,
   headers?: Record<string, string>,
 ): Promise<boolean> {
-  if (!RESEND_API_KEY) return false;
+  return (await sendMailDetail(to, subject, html, headers)).ok;
+}
+
+/** Comme sendMail, mais rend l'IDENTIFIANT Resend du message. Ajouté le
+ *  3 déc. 2026 : le bilan du 01/12 était « envoyé » (Resend avait accepté) et
+ *  n'est jamais arrivé ; sans identifiant, impossible de demander à Resend ce
+ *  qu'il était devenu. « Accepté » n'est pas « livré ». */
+export async function sendMailDetail(
+  to: string,
+  subject: string,
+  html: string,
+  headers?: Record<string, string>,
+): Promise<{ ok: boolean; id: string | null; erreur: string | null }> {
+  if (!RESEND_API_KEY) return { ok: false, id: null, erreur: "RESEND_API_KEY absente" };
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -28,13 +41,32 @@ async function sendMail(
       body: JSON.stringify({ from: FROM, to: [to], subject, html, ...(headers ? { headers } : {}) }),
     });
     if (!res.ok) {
-      console.error("resend error:", res.status, (await res.text()).slice(0, 200));
-      return false;
+      const corps = (await res.text()).slice(0, 200);
+      console.error("resend error:", res.status, corps);
+      return { ok: false, id: null, erreur: `http_${res.status}` };
     }
-    return true;
+    const j = await res.json().catch(() => ({}));
+    return { ok: true, id: typeof j?.id === "string" ? j.id : null, erreur: null };
   } catch (err) {
     console.error("resend exception:", err);
-    return false;
+    return { ok: false, id: null, erreur: String(err).slice(0, 120) };
+  }
+}
+
+/** Dernier statut de livraison d'un message Resend (« delivered », « bounced »,
+ *  « delivery_delayed », « complained »…), ou null si Resend ne répond pas. */
+export async function statutResend(id: string): Promise<string | null> {
+  if (!RESEND_API_KEY || !id) return null;
+  try {
+    const res = await fetch(`https://api.resend.com/emails/${encodeURIComponent(id)}`, {
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}` },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) return null;
+    const j = await res.json().catch(() => ({}));
+    return typeof j?.last_event === "string" ? j.last_event : null;
+  } catch {
+    return null;
   }
 }
 
@@ -148,6 +180,49 @@ export async function emailConfirmationAlerteModele(
      <p>Sans confirmation, rien ne vous sera envoyé et cette adresse sera effacée sous 7 jours.
      Si vous n'êtes pas à l'origine de cette demande, ignorez simplement ce message.</p>
      <p style="color:#6B7280;font-size:12px">Inspexo — contact@inspexo.io</p>`,
+  );
+}
+
+/** SPRINT 25 — confirmation d'une alerte « programme constructeur » sur un
+ *  moteur (double opt-in, même construction que l'alerte rappel). */
+export async function emailConfirmationAlerteProgramme(
+  to: string,
+  moteur: string,
+  id: string,
+  token: string,
+): Promise<boolean> {
+  const lien = `https://www.inspexo.io/qui-paie/confirmer?i=${id}&t=${token}`;
+  return await sendMail(
+    to,
+    `Confirmez votre alerte — ${moteur.replace(/[<>]/g, "")}`,
+    `<p>Vous avez demandé à être prévenu si un programme de prise en charge du constructeur est publié
+     ou modifié pour : <strong>${moteur.replace(/[<>]/g, "")}</strong>.</p>
+     <p><a href="${lien}">Confirmer l'alerte</a></p>
+     <p>Sans confirmation, rien ne vous sera envoyé et cette adresse sera effacée sous 7 jours.
+     Si vous n'êtes pas à l'origine de cette demande, ignorez simplement ce message.</p>
+     <p style="color:#6B7280;font-size:12px">Inspexo — contact@inspexo.io</p>`,
+  );
+}
+
+/** SPRINT 25 — un programme a été publié ou modifié pour un moteur suivi. */
+export async function emailProgrammeModifie(
+  to: string,
+  moteur: string,
+  moteurId: string,
+  programmes: string[],
+  emailHash: string,
+): Promise<boolean> {
+  const lienUnsub = await lienDesinscriptionEmail(emailHash);
+  return await sendMail(
+    to,
+    `Programme constructeur mis à jour — ${moteur.replace(/[<>]/g, "")}`,
+    `<p>Les programmes de prise en charge publiés que nous connaissons pour <strong>${moteur.replace(/[<>]/g, "")}</strong> ont changé :</p>
+     <ul>${programmes.slice(0, 5).map((t) => `<li>${t.replace(/[<>]/g, "")}</li>`).join("")}</ul>
+     <p><a href="https://www.inspexo.io/qui-paie?moteur=${encodeURIComponent(moteurId)}">Revoir les conditions et les sources</a>.
+     Information, pas un conseil juridique.</p>
+     <p style="color:#6B7280;font-size:12px">Vous recevez cet email parce que vous avez confirmé cette alerte.
+     ${lienUnsub ? `<a href="${lienUnsub}">Vous désinscrire en un clic</a>, ou ` : ""}répondez « STOP » à ce message.</p>`,
+    enTetesDesinscription(lienUnsub),
   );
 }
 
@@ -529,6 +604,11 @@ export async function alerteVersementBloque(
 /** Alerte exploitant générique — sujet + corps déjà composés par l'appelant. */
 export async function alerteExploitant(sujet: string, html: string): Promise<boolean> {
   return await sendMail(ADMIN_EMAIL, sujet, html);
+}
+
+/** Comme alerteExploitant, avec l'identifiant Resend (suivi de livraison). */
+export async function alerteExploitantDetail(sujet: string, html: string) {
+  return await sendMailDetail(ADMIN_EMAIL, sujet, html);
 }
 
 /** Acheteur : aucun inspecteur n'a confirmé, l'autorisation est relâchée.

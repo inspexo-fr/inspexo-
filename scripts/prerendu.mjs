@@ -184,6 +184,11 @@ const ROUTES = [
   { url: '/pro', attendre: '.channels', priorite: '0.7' },
   { url: '/pro/api', attendre: '.doc-sec', priorite: '0.6' },
   { url: '/fiabilite', attendre: 'h1', priorite: '0.6' },
+  // SPRINT 25 — « Qui paie cette panne ? » et ses adresses courtes (vidéos).
+  { url: '/qui-paie', attendre: '.qui-paie form', priorite: '0.9' },
+  { url: '/puretech', attendre: '.qui-paie form', priorite: '0.8' },
+  { url: '/adblue', attendre: '.qui-paie form', priorite: '0.8' },
+  { url: '/bluehdi', attendre: '.qui-paie form', priorite: '0.8' },
   { url: '/cgu', attendre: '.legal-h1', priorite: '0.3' },
   { url: '/cgv-pass', attendre: '.legal-h1', priorite: '0.3' },
   { url: '/cgv-inspection', attendre: '.legal-h1', priorite: '0.3' },

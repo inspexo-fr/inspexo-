@@ -33,7 +33,12 @@ serve(async (req: Request) => {
     // c'est une mesure de demande, elle vit au même endroit. Le compteur est
     // AGRÉGÉ — aucune adresse email ne remonte ici.
     const { data: pro } = await admin.rpc("get_leads_pro_compteur");
-    return json({ ...(data ?? {}), leads_pro: pro ?? null });
+    // SPRINT 25 — mesure minimale de « Qui paie cette panne ? » : visites,
+    // vérifications, e-mails et clics, par étiquette de campagne et par jour.
+    // Agrégats seulement. Un échec ici ne prive pas l'écran du tunnel.
+    const { data: quiPaie, error: eQp } = await admin.rpc("qui_paie_mesure", { p_jours: Math.min(365, Math.max(7, semaines * 7)) });
+    if (eQp) console.error("admin-parcours qui_paie_mesure:", eQp.message);
+    return json({ ...(data ?? {}), leads_pro: pro ?? null, qui_paie: eQp ? null : (quiPaie ?? []) });
   } catch (e) {
     console.error("admin-parcours:", e);
     return json({ error: "server_error" }, 500);

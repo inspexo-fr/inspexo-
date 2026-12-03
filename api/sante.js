@@ -48,7 +48,14 @@ async function verifierBase() {
     )
     if (!res.ok) return { ok: false, detail: `http_${res.status}` }
     const j = await res.json()
-    return { ok: j?.base === 'ok' && j?.schema === true, detail: j?.schema === true ? 'ok' : 'schema_incomplet' }
+    // `bilan` (3 déc. 2026) : 'ko' si aucun bilan quotidien n'est parti depuis
+    // 26 h ou si le dernier n'a pas été livré. Absent (ancienne base) = pas
+    // d'avis, jamais un échec.
+    return {
+      ok: j?.base === 'ok' && j?.schema === true,
+      detail: j?.schema === true ? 'ok' : 'schema_incomplet',
+      bilan: j?.bilan === 'ko' ? 'ko' : 'ok',
+    }
   } catch (e) {
     return { ok: false, detail: String(e?.name === 'AbortError' ? 'timeout' : e).slice(0, 80) }
   }
@@ -86,7 +93,7 @@ export default async function handler(req, res) {
     verifierFonction('rappels'),
   ])
 
-  const ok = base.ok && score && rappels
+  const ok = base.ok && score && rappels && base.bilan !== 'ko'
 
   // Alerte IMMÉDIATE, et seulement en cas de panne détectée. Le point de
   // contrôle étant public, on ne déclenche jamais d'appel sortant sur un
@@ -96,6 +103,7 @@ export default async function handler(req, res) {
   if (!ok) {
     const detail = [
       base.ok ? null : `base: ${base.detail}`,
+      base.bilan === 'ko' ? 'bilan quotidien non parti ou non livré' : null,
       score ? null : 'fonction score injoignable',
       rappels ? null : 'fonction rappels injoignable',
     ].filter(Boolean).join(' · ')
@@ -126,6 +134,7 @@ export default async function handler(req, res) {
     JSON.stringify({
       ok,
       base: base.ok ? 'ok' : base.detail,
+      bilan_quotidien: base.bilan,
       fonctions: { score: score ? 'ok' : 'injoignable', rappels: rappels ? 'ok' : 'injoignable' },
       verifie_le: new Date().toISOString(),
     }),

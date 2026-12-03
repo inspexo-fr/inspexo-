@@ -18,7 +18,8 @@ export type MotifAlerte =
   | "echecs_repetes"
   | "fonction_en_erreur"
   | "cout_du_jour"
-  | "silences_juge";
+  | "silences_juge"
+  | "bilan_non_livre";
 
 /** Libellé lisible d'un motif, pour l'objet de l'email. */
 export const LIBELLE_MOTIF: Record<MotifAlerte, string> = {
@@ -27,6 +28,7 @@ export const LIBELLE_MOTIF: Record<MotifAlerte, string> = {
   fonction_en_erreur: "fonction en erreur",
   cout_du_jour: "coût IA du jour au-dessus du seuil",
   silences_juge: "le juge de vérification rend des réponses sans verdict",
+  bilan_non_livre: "le bilan quotidien n'a pas été livré",
 };
 
 /** Le détail renvoyé par l'API désigne-t-il un problème de CRÉDIT ou de CLÉ ?
@@ -142,4 +144,13 @@ export function bilanHtml(b: any): string {
 ${erreurs > 0 ? `<p style="font-size:14px"><strong>Erreurs par étape</strong><br>${carte(b?.erreurs?.par_etape)}</p>` : ""}
 <p style="color:#6B7280;font-size:12px">Bilan automatique. Les analyses d'éval sont exclues des volumes
 mais incluses dans le coût&nbsp;— c'est de l'argent réellement dépensé.</p>`;
+}
+
+/** Un statut Resend vaut-il LIVRAISON ? Fonction PURE (3 déc. 2026).
+ *  « sent » = accepté par Resend, pas encore remis : ce n'est pas une
+ *  livraison. null (Resend muet) n'est pas un échec prouvé : on ne crie pas,
+ *  on le dit dans le bilan suivant. */
+export function statutLivre(statut: string | null): boolean | null {
+  if (statut == null) return null;
+  return ["delivered", "opened", "clicked"].includes(statut);
 }

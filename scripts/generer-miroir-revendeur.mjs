@@ -37,6 +37,10 @@ const MODULES = [
   // SPRINT 22 — le coût sur 3 ans se recalcule à l'écran (kilométrage annuel,
   // corrections) avec le MÊME code que le serveur.
   { ts: 'cout3ans.ts', js: 'cout3ans.gen.js' },
+  // SPRINT 25 — « Qui paie cette panne ? » : la liste des moteurs et des défauts
+  // est dans le site (formulaire pré-rendu) ; la décision reste servie par la
+  // fonction `qui-paie`, mais c'est le même code.
+  { ts: 'quiPaie.ts', js: 'quiPaie.gen.js' },
 ]
 
 const ENTETE = (source) => `// GÉNÉRÉ par scripts/generer-miroir-revendeur.mjs — NE PAS ÉDITER À LA MAIN.

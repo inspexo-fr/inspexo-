@@ -379,6 +379,45 @@ function dureeLisible(secondes) {
   return `${(s / 86400).toFixed(1)} j`
 }
 
+const COLONNES_QUI_PAIE = [
+  ['vue', 'Visites'], ['verifie', 'Vérifications'], ['email_demande', 'E-mails demandés'],
+  ['email_confirme', 'E-mails confirmés'], ['clic:dossier_complet', 'Clic « dossier complet »'],
+  ['clic:courrier_copie', 'Courrier copié'], ['clic:source', 'Source ouverte'],
+]
+/** Tableau jour × source. Agrégats seulement : aucune adresse ne remonte. */
+function MesureQuiPaie({ lignes }) {
+  const cle = (l) => `${l.jour}|${l.src}`
+  const parJS = new Map()
+  for (const l of lignes) {
+    if (!parJS.has(cle(l))) parJS.set(cle(l), { jour: l.jour, src: l.src })
+    parJS.get(cle(l))[l.evenement] = l.nombre
+  }
+  const rangs = [...parJS.values()].sort((a, b) => (a.jour < b.jour ? 1 : a.jour > b.jour ? -1 : a.src.localeCompare(b.src)))
+  const totaux = Object.fromEntries(COLONNES_QUI_PAIE.map(([k]) => [k, rangs.reduce((n, r) => n + (r[k] || 0), 0)]))
+  const cellule = { padding: '6px 8px', borderBottom: '1px solid rgba(0,0,0,0.06)', textAlign: 'right', whiteSpace: 'nowrap' }
+  return (
+    <div style={{ background: '#fff', border: '1.5px solid rgba(0,0,0,0.07)', borderRadius: 12, padding: '18px 20px', marginBottom: 18 }}>
+      <div style={{ fontWeight: 800, color: '#0F1B2D', marginBottom: 8 }}>Qui paie cette panne ? — par jour et par source</div>
+      {rangs.length === 0 ? <div style={{ color: '#6B7280', fontSize: '0.8125rem' }}>Aucune mesure sur la période.</div> : (
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ borderCollapse: 'collapse', fontSize: '0.8125rem', width: '100%' }}>
+            <thead><tr><th style={{ ...cellule, textAlign: 'left' }}>Jour</th><th style={{ ...cellule, textAlign: 'left' }}>Source</th>
+              {COLONNES_QUI_PAIE.map(([k, l]) => <th key={k} style={cellule}>{l}</th>)}</tr></thead>
+            <tbody>
+              <tr style={{ fontWeight: 700 }}><td style={{ ...cellule, textAlign: 'left' }}>Total</td><td style={cellule} />
+                {COLONNES_QUI_PAIE.map(([k]) => <td key={k} style={cellule}>{totaux[k]}</td>)}</tr>
+              {rangs.map((r) => (
+                <tr key={cle(r)}><td style={{ ...cellule, textAlign: 'left' }}>{r.jour}</td><td style={{ ...cellule, textAlign: 'left' }}>{r.src}</td>
+                  {COLONNES_QUI_PAIE.map(([k]) => <td key={k} style={cellule}>{r[k] || 0}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function ParcoursTab() {
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
@@ -451,6 +490,9 @@ function ParcoursTab() {
           </div>
         </div>
       )}
+
+      {/* SPRINT 25 — « Qui paie cette panne ? » : la mesure du test vidéo. */}
+      {Array.isArray(data?.qui_paie) && <MesureQuiPaie lignes={data.qui_paie} />}
 
       <div style={{ background: '#fff', border: '1.5px solid rgba(0,0,0,0.07)', borderRadius: 12, padding: '18px 20px', marginBottom: 18 }}>
         <div style={{ fontWeight: 800, color: '#0F1B2D', marginBottom: 12 }}>

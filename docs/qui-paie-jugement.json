@@ -1,0 +1,394 @@
+[
+ {
+  "programme": "puretech",
+  "id": "periode",
+  "affirmation": "Pour être indemnisé, l'incident doit s'être produit entre le 01/01/2022 et le 31/12/2024.",
+  "url": "https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique que « L'incident s'est produit entre le 01/01/2022 et le 31/12/2024 » comme critère d'éligibilité.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "puretech",
+  "id": "courroie_atmo",
+  "affirmation": "Problème de courroie : moteurs 1.0 / 1.2 PureTech atmosphériques produits de juin 2012 à juin 2022.",
+  "url": "https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page mentionne un problème de courroie de distribution pour un moteur « 1.0 / 1.2 PureTech atmosphérique produit de juin 2012 à juin 2022 ».",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "puretech",
+  "id": "courroie_turbo",
+  "affirmation": "Problème de courroie : moteurs 1.2 PureTech turbo produits d’avril 2014 à décembre 2025.",
+  "url": "https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page mentionne un problème de courroie de distribution pour un moteur « 1.2 PureTech turbo produit d'avril 2014 à décembre 2025 ».",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "puretech",
+  "id": "segmentation",
+  "affirmation": "Surconsommation d’huile liée à la segmentation des pistons : moteur 1.2 PureTech avant EURO 6.2, d’avril 2014 à juillet 2018.",
+  "url": "https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique une surconsommation d'huile liée à la segmentation des pistons pour un moteur « 1.2 PureTech avant EURO 6.2, d'avril 2014 à juillet 2018 ».",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "puretech",
+  "id": "separateur",
+  "affirmation": "Surconsommation d’huile liée au séparateur d’huile : moteur 1.2 PureTech EURO 6.2 et au-delà, de février 2018 à décembre 2025.",
+  "url": "https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique une surconsommation d'huile liée au séparateur d'huile pour un moteur « 1.2 PureTech EURO 6,2 et au-delà, de février 2018 à décembre 2025 ».",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "puretech",
+  "id": "duree",
+  "affirmation": "Le véhicule doit être couvert par l’extension de garantie de 10 ans / 180 000 km, comptée depuis le début de garantie (en général la 1re immatriculation).",
+  "url": "https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page précise que « le véhicule est couvert par l'extension de garantie (10 ans / 180 000 km), à compter de la date de début de garantie (généralement la date de première immatriculation) ».",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "puretech",
+  "id": "entretien",
+  "affirmation": "L’entretien doit suivre les recommandations du constructeur, par tout professionnel ; 3 dernières factures ou carnet tamponné ; retard toléré de 3 mois / 3 000 km.",
+  "url": "https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page détaille que l'entretien doit suivre les recommandations constructeur, effectué par tout professionnel, avec les 3 dernières factures ou un carnet tamponné, et un retard toléré de 3 mois / 3000 km.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "puretech",
+  "id": "reseau",
+  "affirmation": "Le diagnostic et la réparation doivent avoir été faits par un réparateur du réseau agréé Stellantis.",
+  "url": "https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page stipule que « le diagnostic et la réparation doivent avoir été effectués par un réparateur appartenant au réseau agréé Stellantis ».",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "puretech",
+  "id": "pieces",
+  "affirmation": "Pièces demandées : pièce d’identité, VIN, carte grise, facture de la réparation, 3 dernières factures d’entretien ou carnet tamponné.",
+  "url": "https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "standard",
+  "justification": "La page liste exactement ces pièces : document d'identité, VIN, carte grise, facture de la réparation, et les 3 dernières factures d'entretien ou carnet d'entretien tamponné.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "puretech",
+  "id": "proprietaire",
+  "affirmation": "Il faut être propriétaire du véhicule pour faire la réclamation.",
+  "url": "https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page précise que « vous devez être le propriétaire du véhicule pour faire la réclamation ».",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "adblue",
+  "id": "perimetre",
+  "affirmation": "Couverture spéciale pour les véhicules diesel Peugeot, Citroën, DS et Opel fabriqués entre janvier 2014 et août 2020, réparés dans le réseau agréé.",
+  "url": "https://adblue-conditions-fr.tiiny.site/2025-06-11-Urea-Tank-Terms-and-Conditions.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique que Stellantis a offert des garanties spéciales mondiales pour les véhicules diesel Peugeot, Citroën, DS et Opel fabriqués entre janvier 2014 et août 2020 et réparés dans le réseau de réparateurs agréés.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "adblue",
+  "id": "moins5",
+  "affirmation": "Moins de 5 ans et au plus 150 000 km : le prix des pièces est couvert à 100 %.",
+  "url": "https://adblue-conditions-fr.tiiny.site/2025-06-11-Urea-Tank-Terms-and-Conditions.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page précise que pour les véhicules de moins de 5 ans et d'un kilométrage maximal de 150 000 km, le prix des pièces est couvert à 100 % (code 4UA).",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "adblue",
+  "id": "plus5",
+  "affirmation": "De 5 à 8 ans ou plus de 150 000 km : le prix des pièces est couvert selon le kilométrage (tableau).",
+  "url": "https://adblue-conditions-fr.tiiny.site/2025-06-11-Urea-Tank-Terms-and-Conditions.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique que pour les véhicules de 5 à 8 ans ou de plus de 150 000 km, le prix des pièces est couvert en fonction du kilométrage selon un tableau (code 4UB).",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "adblue",
+  "id": "main_oeuvre",
+  "affirmation": "Une participation de 30 € à la main-d’œuvre s’ajoute.",
+  "url": "https://adblue-conditions-fr.tiiny.site/2025-06-11-Urea-Tank-Terms-and-Conditions.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page mentionne qu'en décembre 2023, une mesure complémentaire de 30 € pour les coûts de main-d'œuvre a été ajoutée aux couvertures spéciales 4UA-4UB.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "adblue",
+  "id": "rattrapage_date",
+  "affirmation": "Rattrapage par la plateforme : la réparation a eu lieu après le 1er janvier 2021.",
+  "url": "https://adblue-conditions-fr.tiiny.site/2025-06-11-Urea-Tank-Terms-and-Conditions.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique comme critère que la réparation du réservoir SCR/d'urée a eu lieu après le 1er janvier 2021.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "adblue",
+  "id": "rattrapage_contribution",
+  "affirmation": "Rattrapage : le client a déjà reçu une contribution d’une couverture spéciale précédente.",
+  "url": "https://adblue-conditions-fr.tiiny.site/2025-06-11-Urea-Tank-Terms-and-Conditions.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique comme critère que le client a déjà reçu une contribution sur la base d'une couverture spéciale précédente dédiée au réservoir SCR/d'urée.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "adblue",
+  "id": "rattrapage_montants",
+  "affirmation": "Montants du rattrapage : 50 €, 100 € ou 200 €, plus 30 €.",
+  "url": "https://adblue-conditions-fr.tiiny.site/2025-06-11-Urea-Tank-Terms-and-Conditions.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page précise que la compensation sera offerte avec les mêmes plafonds que l'initiative pilote, soit 50 €, 100 € ou 200 €, plus 30 € supplémentaires.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "adblue",
+  "id": "renonciation",
+  "affirmation": "Accepter l’offre de rattrapage suppose de renoncer à toute réclamation sur ce problème.",
+  "url": "https://adblue-conditions-fr.tiiny.site/2025-06-11-Urea-Tank-Terms-and-Conditions.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique qu'avant d'accepter l'offre, le client doit se déclarer satisfait et renoncer à toute réclamation liée au problème SCR/d'urée.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "adblue",
+  "id": "proprietaire",
+  "affirmation": "Le demandeur doit avoir été propriétaire au moment de la réparation et l’avoir payée.",
+  "url": "https://adblue-conditions-fr.tiiny.site/2025-06-11-Urea-Tank-Terms-and-Conditions.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page précise que le client demandant l'indemnisation doit avoir été propriétaire au moment de la réparation et avoir payé pour celle-ci.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "bluehdi",
+  "id": "periode",
+  "affirmation": "Pour être remboursé, l'incident doit s'être produit entre le 1er janvier 2023 et le 30 juin 2025.",
+  "url": "https://dv5conditions.stellantis-support.com/2026-04-20_DV5_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique « L'incident s'est produit entre le 1er janvier 2023 et le 30 juin 2025 » comme condition de remboursement.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "bluehdi",
+  "id": "duree",
+  "affirmation": "Le véhicule doit être couvert par la garantie étendue de 10 ans / 240 000 km, comptée depuis le début de garantie (en général la 1re immatriculation).",
+  "url": "https://dv5conditions.stellantis-support.com/2026-04-20_DV5_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page précise que le véhicule doit bénéficier de la garantie étendue 10 ans/240 000 km à compter de la date de début de garantie, généralement la première immatriculation.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "bluehdi",
+  "id": "entretien",
+  "affirmation": "Entretien selon les recommandations du constructeur par un professionnel, huiles aux normes ; 3 dernières factures ou carnet ; retard toléré de 3 mois / 3 000 km.",
+  "url": "https://dv5conditions.stellantis-support.com/2026-04-20_DV5_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page exige un entretien conforme aux recommandations du constructeur par un professionnel, des huiles aux normes, les 3 dernières factures ou un carnet d'entretien certifié, avec un retard toléré de 3 mois/3000 km.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "bluehdi",
+  "id": "reseau",
+  "affirmation": "Le diagnostic et la réparation de la chaîne d’arbre à cames doivent avoir été faits par un concessionnaire agréé du réseau Stellantis.",
+  "url": "https://dv5conditions.stellantis-support.com/2026-04-20_DV5_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page stipule que « le diagnostic et la réparation de la chaîne d'arbre à cames doivent avoir été effectués par un concessionnaire agréé du réseau Stellantis ».",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "bluehdi",
+  "id": "proprietaire",
+  "affirmation": "Le demandeur était propriétaire au moment de l’incident et a payé la réparation.",
+  "url": "https://dv5conditions.stellantis-support.com/2026-04-20_DV5_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique que « le demandeur était propriétaire du véhicule au moment de l'incident et a payé la réparation ».",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "bluehdi",
+  "id": "pieces",
+  "affirmation": "Pièces demandées : pièce d’identité, VIN, carte grise, facture de la réparation, 3 dernières factures d’entretien ou carnet.",
+  "url": "https://dv5conditions.stellantis-support.com/2026-04-20_DV5_Terms_and_Conditions_ALL_LANGUAGES.pdf",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La liste des pièces demandées correspond : pièce d'identité, VIN, carte d'immatriculation, facture de réparation, et les 3 dernières factures d'entretien ou carnet d'entretien.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "bluehdi_communique",
+  "id": "production",
+  "affirmation": "La couverture spéciale concerne les moteurs diesel 1.5 BlueHDi produits entre octobre 2017 et janvier 2023, pour les problèmes de chaîne d’arbre à cames.",
+  "url": "https://web.archive.org/web/20260615112127id_/https://www.media.stellantis.com/fr-fr/corporate/press/stellantis-etend-sa-couverture-speciale-pour-les-moteurs-1-5-bluehdi-a-10-ans-ou-240-000-km-et-introduit-un-remboursement-retroactif-pour-les-problemes-anterieurs-des-consommateurs-europeens",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique que la politique concerne les moteurs diesel 1.5 BlueHDi produits entre octobre 2017 et janvier 2023, pour les problèmes liés à la chaîne d'arbre à cames.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "bluehdi_communique",
+  "id": "prise_en_charge",
+  "affirmation": "Stellantis prend en charge 100 % des coûts de pièces et de main-d’œuvre jusqu’à 10 ans ou 240 000 km, sous conditions.",
+  "url": "https://web.archive.org/web/20260615112127id_/https://www.media.stellantis.com/fr-fr/corporate/press/stellantis-etend-sa-couverture-speciale-pour-les-moteurs-1-5-bluehdi-a-10-ans-ou-240-000-km-et-introduit-un-remboursement-retroactif-pour-les-problemes-anterieurs-des-consommateurs-europeens",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page précise que Stellantis prend en charge 100 % des coûts de pièces et de main-d'œuvre jusqu'à 10 ans ou 240 000 kilomètres, sous réserve de conditions spécifiques.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "bluehdi_communique",
+  "id": "marques",
+  "affirmation": "La plateforme est accessible depuis les sites de Citroën, DS Automobiles, Opel/Vauxhall, Fiat et Peugeot.",
+  "url": "https://web.archive.org/web/20260615112127id_/https://www.media.stellantis.com/fr-fr/corporate/press/stellantis-etend-sa-couverture-speciale-pour-les-moteurs-1-5-bluehdi-a-10-ans-ou-240-000-km-et-introduit-un-remboursement-retroactif-pour-les-problemes-anterieurs-des-consommateurs-europeens",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page mentionne que la plateforme est accessible depuis les sites Internet des marques Citroën, DS Automobiles, Opel/Vauxhall, Fiat et Peugeot.",
+  "le": "2026-12-03"
+ }
+]

@@ -26,19 +26,9 @@ import { compterPannesPortees, entreesAtlasAPlat } from "../_shared/atlasSource.
 import defectAtlas from "../_shared/defectAtlas.json" with { type: "json" };
 import { dateDepart, finProgramme, paliersAlerte } from "../_shared/factureAPrevoir.ts";
 import { programmesPourFamille, type WarrantyProgram } from "../_shared/warrantyPrograms.ts";
-import { alerterUneFoisParHeure, bilanHtml, sujetAlerte, sujetBilan } from "../_shared/alerting.ts";
-import {
-  alerteExploitant,
-  alerteRapportEnRetard,
-  emailAutorisationExpiree,
-  emailNouveauRappel,
-  emailRappelModele,
-  emailFinPriseEnCharge,
-  emailRetourSigne,
-  empreinteEmail,
-  empreinteJeton,
-  signatureRetour,
-} from "../_shared/notify.ts";
+import { alerterUneFoisParHeure, bilanHtml, statutLivre, sujetAlerte, sujetBilan } from "../_shared/alerting.ts";
+import { moteurParId, programmesDuMoteur, signatureProgrammes } from "../_shared/quiPaie.ts";
+import { alerteExploitant, alerteRapportEnRetard, emailAutorisationExpiree, emailNouveauRappel, emailRappelModele, emailFinPriseEnCharge, emailRetourSigne, empreinteEmail, empreinteJeton, signatureRetour, emailProgrammeModifie, alerteExploitantDetail, statutResend } from "../_shared/notify.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -330,6 +320,54 @@ async function passeAlertesModele(
 
 }
 
+
+// 3 déc. 2026 — le bilan du 01/12 a été « envoyé » (Resend avait accepté) et
+// n'est jamais arrivé. « Accepté » n'est pas « livré » : le bilan garde
+// désormais l'identifiant Resend, le passage suivant demande à Resend ce qu'il
+// est devenu, et un échec de livraison ALERTE (email + /api/sante, second
+// canal vu par le moniteur externe — un email qui n'arrive pas ne peut pas
+// annoncer lui-même qu'il n'arrive pas).
+// deno-lint-ignore no-explicit-any
+async function envoyerBilan(admin: any, jourIso: string, mention = ""): Promise<{ ok: boolean; id: string | null }> {
+  const { data: b, error } = await admin.rpc("bilan_quotidien", { p_jour: jourIso });
+  if (error) throw error;
+  const jourFr = jourIso.split("-").reverse().join("/");
+  const r = await alerteExploitantDetail(
+    sujetBilan(jourFr) + mention,
+    bilanHtml(b) +
+      `<p style="color:#6B7280;font-size:12px">Envoyé à ${
+        new Date().toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" })
+      } (Paris). Le cron est planifié en UTC&nbsp;: 8 h l'hiver, 9 h l'été.</p>`,
+  );
+  await admin.from("events").insert({
+    name: r.ok ? "bilan_quotidien_envoye" : "bilan_quotidien_non_envoye",
+    props_json: { jour: jourIso, analyses: Number(b?.analyses ?? 0), cout_ia_eur: Number(b?.cout_ia_eur ?? 0), resend_id: r.id, erreur: r.erreur, renvoi: mention !== "" },
+  });
+  return { ok: r.ok, id: r.id };
+}
+
+/** Le dernier bilan envoyé a-t-il été LIVRÉ ? Alerte sinon. */
+// deno-lint-ignore no-explicit-any
+async function verifierLivraisonBilan(admin: any): Promise<string> {
+  const { data } = await admin.from("events").select("props_json, created_at")
+    .eq("name", "bilan_quotidien_envoye").order("created_at", { ascending: false }).limit(1);
+  const id = data?.[0]?.props_json?.resend_id;
+  const jour = data?.[0]?.props_json?.jour ?? "?";
+  if (!id) return "sans_identifiant";
+  const statut = await statutResend(String(id));
+  const livre = statutLivre(statut);
+  if (livre === false) {
+    await admin.from("events").insert({ name: "bilan_non_livre", props_json: { jour, resend_id: id, statut } });
+    await alerterUneFoisParHeure(admin, "bilan_non_livre",
+      `<p>Le bilan du <strong>${String(jour).split("-").reverse().join("/")}</strong> a été accepté par Resend mais pas livré (statut&nbsp;: <code>${String(statut).replace(/[<>]/g, "")}</code>).</p>
+       <p>Il est renvoyé dans ce passage. À vérifier&nbsp;: le domaine d'envoi chez Resend, puis le transfert ImprovMX vers la boîte de réception.</p>`,
+      alerteExploitant, String(statut ?? "").slice(0, 40));
+    return `non_livre:${statut}`;
+  }
+  if (livre === true) await admin.from("events").insert({ name: "bilan_livre", props_json: { jour, resend_id: id, statut } });
+  return livre === true ? "livre" : "statut_inconnu";
+}
+
 serve(async (req: Request) => {
   if (!(await secretOk(req))) {
     return new Response(JSON.stringify({ error: "forbidden" }), { status: 403 });
@@ -444,6 +482,15 @@ serve(async (req: Request) => {
       return new Response(JSON.stringify({ tache: "alerte_modele_essai", envoye, vehicule, rappels: titres.length }), { headers: { "Content-Type": "application/json" } });
     }
 
+    // 3 déc. 2026 — renvoyer le bilan d'un jour donné (même secret que le cron).
+    if (corps?.tache === "renvoyer_bilan") {
+      const jour = String(corps?.jour ?? "");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(jour)) {
+        return new Response(JSON.stringify({ error: "jour_invalide" }), { status: 400, headers: { "Content-Type": "application/json" } });
+      }
+      const r = await envoyerBilan(admin, jour, " (renvoi)");
+      return new Response(JSON.stringify({ tache: "renvoyer_bilan", ...r }), { headers: { "Content-Type": "application/json" } });
+    }
     if (corps?.tache === "sante") {
       const detail = String(corps?.detail ?? "").slice(0, 300).replace(/[<>]/g, "");
       const etat = await alerterUneFoisParHeure(
@@ -482,6 +529,8 @@ serve(async (req: Request) => {
     alertes_modele_purgees: 0,
     alertes_fin_prise: 0,
     bilan_envoye: false,
+    alertes_programme_envoyees: 0,
+    livraison_bilan_precedent: "" as string,
     erreurs: 0,
   };
 
@@ -580,6 +629,39 @@ serve(async (req: Request) => {
 
     // ===== 1 bis. Alertes « rappel sur ce modèle » SANS compte (sprint 23) ====
     await passeAlertesModele(admin, parVehicule, bilan);
+
+    // ===== 1 bis b. Alertes « programme constructeur » par moteur (sprint 25) ==
+    // Double opt-in : non confirmées effacées sous 7 jours, adresses désinscrites
+    // effacées. Une alerte part quand l'EMPREINTE des programmes du moteur
+    // change (programme publié, condition modifiée) ; la référence est posée à
+    // la confirmation, donc on n'écrit jamais pour un état déjà connu.
+    try {
+      const septJours = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+      await admin.from("alertes_programme").delete().is("confirme_le", null).lt("jeton_envoye_le", septJours);
+      const { data: confirmees } = await admin.from("alertes_programme")
+        .select("id, email, email_hash, moteur, programmes_vus").not("confirme_le", "is", null).limit(500);
+      const empreintes = new Map<string, string>();
+      for (const a of confirmees ?? []) {
+        const { data: opposee } = await admin.from("desinscriptions").select("email_hash").eq("email_hash", a.email_hash).maybeSingle();
+        if (opposee) { await admin.from("alertes_programme").delete().eq("id", a.id); continue; }
+        if (!empreintes.has(a.moteur)) {
+          const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(signatureProgrammes(a.moteur)));
+          empreintes.set(a.moteur, Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, "0")).join(""));
+        }
+        const actuelle = empreintes.get(a.moteur)!;
+        if (a.programmes_vus === actuelle) continue;
+        if (a.programmes_vus) {
+          const m = moteurParId(a.moteur);
+          const envoye = await emailProgrammeModifie(a.email, m?.libelle ?? a.moteur, a.moteur, programmesDuMoteur(a.moteur).map((p) => p.nom), a.email_hash);
+          bilan.alertes_programme_envoyees += envoye ? 1 : 0;
+          if (!envoye) continue; // on réessaiera demain
+        }
+        await admin.from("alertes_programme").update({ programmes_vus: actuelle }).eq("id", a.id);
+      }
+    } catch (e) {
+      console.error("alertes programme:", e);
+      bilan.erreurs += 1;
+    }
 
     // ===== 1 ter. Fin de prise en charge constructeur (sprint 24, lot 2) =====
     // Dossiers ACHETÉS dont le choix d'alertes est actif : pour chaque
@@ -814,22 +896,20 @@ serve(async (req: Request) => {
     // d'été. Vercel ne planifie qu'en UTC, et déplacer l'heure deux fois par
     // an serait une occasion d'oublier. Le bilan porte donc son heure d'envoi.
     try {
+      // D'abord : le bilan PRÉCÉDENT a-t-il été livré ? (avant d'en envoyer un nouveau)
+      bilan.livraison_bilan_precedent = await verifierLivraisonBilan(admin);
+    } catch (e) {
+      console.error("livraison du bilan précédent:", e);
+      bilan.erreurs += 1;
+    }
+    try {
       const hier = new Date(Date.now() - 24 * 3600 * 1000).toISOString().slice(0, 10);
-      const { data: b, error } = await admin.rpc("bilan_quotidien", { p_jour: hier });
-      if (error) throw error;
-      const jourFr = hier.split("-").reverse().join("/");
-      const envoye = await alerteExploitant(
-        sujetBilan(jourFr),
-        bilanHtml(b) +
-          `<p style="color:#6B7280;font-size:12px">Envoyé à ${
-            new Date().toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" })
-          } (Paris). Le cron est planifié en UTC&nbsp;: 8 h l'hiver, 9 h l'été.</p>`,
-      );
-      bilan.bilan_envoye = envoye;
-      await admin.from("events").insert({
-        name: envoye ? "bilan_quotidien_envoye" : "bilan_quotidien_non_envoye",
-        props_json: { jour: hier, analyses: Number(b?.analyses ?? 0), cout_ia_eur: Number(b?.cout_ia_eur ?? 0) },
-      });
+      const r = await envoyerBilan(admin, hier);
+      bilan.bilan_envoye = r.ok;
+      if (!r.ok) {
+        await alerterUneFoisParHeure(admin, "bilan_non_livre",
+          `<p>Le bilan du ${hier.split("-").reverse().join("/")} a été REFUSÉ par Resend.</p>`, alerteExploitant, "refus Resend");
+      }
     } catch (e) {
       console.error("bilan quotidien:", e);
       bilan.erreurs += 1;

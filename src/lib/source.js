@@ -27,7 +27,9 @@ export function sourceValide(valeur) {
  *  Sans effet si le paramètre est absent ou mal formé. */
 export function capterSource(recherche = window.location.search) {
   try {
-    const brut = new URLSearchParams(recherche).get('src')
+    // `utm_source` accepté aussi (3 déc. 2026) : même format strict, même clé.
+    const params = new URLSearchParams(recherche)
+    const brut = params.get('src') || params.get('utm_source')
     if (!brut) return null
     const v = brut.trim().toLowerCase()
     if (!sourceValide(v)) return null
