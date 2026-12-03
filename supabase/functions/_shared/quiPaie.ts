@@ -422,3 +422,23 @@ export function evaluer(e: Entree): Resultat {
     courrier: applicable ? courrier(m, e, applicable) : null,
   };
 }
+
+/** Programmes qui peuvent concerner un moteur, tous défauts confondus. */
+export function programmesDuMoteur(moteurId: string): Programme[] {
+  const m = moteurParId(moteurId);
+  if (!m) return [];
+  const ids: IdProgramme[] = m.type.startsWith("puretech") ? ["puretech"]
+    : m.type === "bluehdi_dv5" ? ["adblue", "bluehdi"]
+    : m.type.startsWith("bluehdi") ? ["adblue"] : [];
+  return ids.map((i) => PROGRAMMES[i]);
+}
+
+/** Texte stable décrivant les programmes d'un moteur : s'il change, les
+ *  abonnés à l'alerte de ce moteur sont prévenus (le cron en garde
+ *  l'empreinte). Un simple changement de libellé de condition compte : on
+ *  préfère un e-mail de trop qu'une modification tue. */
+export function signatureProgrammes(moteurId: string): string {
+  return programmesDuMoteur(moteurId)
+    .map((p) => [p.id, p.nom, ...p.sources.map((s) => `${s.url}@${s.date}`), ...p.conditions.map((c) => `${c.id}:${c.texte}`)].join("|"))
+    .join("\n");
+}

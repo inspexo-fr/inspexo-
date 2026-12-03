@@ -464,3 +464,15 @@ export async function retourStockSupprimer(id) {
   if (error) throw error
   return data
 }
+
+// SPRINT 25 — « Qui paie cette panne ? » (fonction publique `qui-paie`, sans IA).
+export const quiPaieVerifier = (entree, src) => callFunction('qui-paie', { action: 'verifier', entree, src })
+export const quiPaieAlerte = (email, moteur, src) => callFunction('qui-paie', { action: 'alerte', email, moteur, src })
+export const quiPaieConfirmer = (id, jeton) => callFunction('qui-paie', { action: 'confirmer', id, jeton })
+/** Mesure (visite, clic) : jamais bloquante, jamais une erreur affichée. */
+export function quiPaieMesure(action, extra = {}) {
+  // Navigateur piloté (pré-rendu Playwright à chaque build, robots) : on ne
+  // compte rien — sinon chaque déploiement ajouterait des « visites ».
+  if (typeof navigator !== 'undefined' && navigator.webdriver) return
+  callFunction('qui-paie', { action, ...extra }).catch(() => {})
+}

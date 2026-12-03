@@ -27,18 +27,8 @@ import defectAtlas from "../_shared/defectAtlas.json" with { type: "json" };
 import { dateDepart, finProgramme, paliersAlerte } from "../_shared/factureAPrevoir.ts";
 import { programmesPourFamille, type WarrantyProgram } from "../_shared/warrantyPrograms.ts";
 import { alerterUneFoisParHeure, bilanHtml, sujetAlerte, sujetBilan } from "../_shared/alerting.ts";
-import {
-  alerteExploitant,
-  alerteRapportEnRetard,
-  emailAutorisationExpiree,
-  emailNouveauRappel,
-  emailRappelModele,
-  emailFinPriseEnCharge,
-  emailRetourSigne,
-  empreinteEmail,
-  empreinteJeton,
-  signatureRetour,
-} from "../_shared/notify.ts";
+import { moteurParId, programmesDuMoteur, signatureProgrammes } from "../_shared/quiPaie.ts";
+import { alerteExploitant, alerteRapportEnRetard, emailAutorisationExpiree, emailNouveauRappel, emailRappelModele, emailFinPriseEnCharge, emailRetourSigne, empreinteEmail, empreinteJeton, signatureRetour, emailProgrammeModifie } from "../_shared/notify.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -482,6 +472,7 @@ serve(async (req: Request) => {
     alertes_modele_purgees: 0,
     alertes_fin_prise: 0,
     bilan_envoye: false,
+    alertes_programme_envoyees: 0,
     erreurs: 0,
   };
 
@@ -580,6 +571,39 @@ serve(async (req: Request) => {
 
     // ===== 1 bis. Alertes « rappel sur ce modèle » SANS compte (sprint 23) ====
     await passeAlertesModele(admin, parVehicule, bilan);
+
+    // ===== 1 bis b. Alertes « programme constructeur » par moteur (sprint 25) ==
+    // Double opt-in : non confirmées effacées sous 7 jours, adresses désinscrites
+    // effacées. Une alerte part quand l'EMPREINTE des programmes du moteur
+    // change (programme publié, condition modifiée) ; la référence est posée à
+    // la confirmation, donc on n'écrit jamais pour un état déjà connu.
+    try {
+      const septJours = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+      await admin.from("alertes_programme").delete().is("confirme_le", null).lt("jeton_envoye_le", septJours);
+      const { data: confirmees } = await admin.from("alertes_programme")
+        .select("id, email, email_hash, moteur, programmes_vus").not("confirme_le", "is", null).limit(500);
+      const empreintes = new Map<string, string>();
+      for (const a of confirmees ?? []) {
+        const { data: opposee } = await admin.from("desinscriptions").select("email_hash").eq("email_hash", a.email_hash).maybeSingle();
+        if (opposee) { await admin.from("alertes_programme").delete().eq("id", a.id); continue; }
+        if (!empreintes.has(a.moteur)) {
+          const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(signatureProgrammes(a.moteur)));
+          empreintes.set(a.moteur, Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, "0")).join(""));
+        }
+        const actuelle = empreintes.get(a.moteur)!;
+        if (a.programmes_vus === actuelle) continue;
+        if (a.programmes_vus) {
+          const m = moteurParId(a.moteur);
+          const envoye = await emailProgrammeModifie(a.email, m?.libelle ?? a.moteur, a.moteur, programmesDuMoteur(a.moteur).map((p) => p.nom), a.email_hash);
+          bilan.alertes_programme_envoyees += envoye ? 1 : 0;
+          if (!envoye) continue; // on réessaiera demain
+        }
+        await admin.from("alertes_programme").update({ programmes_vus: actuelle }).eq("id", a.id);
+      }
+    } catch (e) {
+      console.error("alertes programme:", e);
+      bilan.erreurs += 1;
+    }
 
     // ===== 1 ter. Fin de prise en charge constructeur (sprint 24, lot 2) =====
     // Dossiers ACHETÉS dont le choix d'alertes est actif : pour chaque

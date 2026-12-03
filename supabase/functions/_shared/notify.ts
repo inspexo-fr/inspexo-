@@ -151,6 +151,49 @@ export async function emailConfirmationAlerteModele(
   );
 }
 
+/** SPRINT 25 — confirmation d'une alerte « programme constructeur » sur un
+ *  moteur (double opt-in, même construction que l'alerte rappel). */
+export async function emailConfirmationAlerteProgramme(
+  to: string,
+  moteur: string,
+  id: string,
+  token: string,
+): Promise<boolean> {
+  const lien = `https://www.inspexo.io/qui-paie/confirmer?i=${id}&t=${token}`;
+  return await sendMail(
+    to,
+    `Confirmez votre alerte — ${moteur.replace(/[<>]/g, "")}`,
+    `<p>Vous avez demandé à être prévenu si un programme de prise en charge du constructeur est publié
+     ou modifié pour : <strong>${moteur.replace(/[<>]/g, "")}</strong>.</p>
+     <p><a href="${lien}">Confirmer l'alerte</a></p>
+     <p>Sans confirmation, rien ne vous sera envoyé et cette adresse sera effacée sous 7 jours.
+     Si vous n'êtes pas à l'origine de cette demande, ignorez simplement ce message.</p>
+     <p style="color:#6B7280;font-size:12px">Inspexo — contact@inspexo.io</p>`,
+  );
+}
+
+/** SPRINT 25 — un programme a été publié ou modifié pour un moteur suivi. */
+export async function emailProgrammeModifie(
+  to: string,
+  moteur: string,
+  moteurId: string,
+  programmes: string[],
+  emailHash: string,
+): Promise<boolean> {
+  const lienUnsub = await lienDesinscriptionEmail(emailHash);
+  return await sendMail(
+    to,
+    `Programme constructeur mis à jour — ${moteur.replace(/[<>]/g, "")}`,
+    `<p>Les programmes de prise en charge publiés que nous connaissons pour <strong>${moteur.replace(/[<>]/g, "")}</strong> ont changé :</p>
+     <ul>${programmes.slice(0, 5).map((t) => `<li>${t.replace(/[<>]/g, "")}</li>`).join("")}</ul>
+     <p><a href="https://www.inspexo.io/qui-paie?moteur=${encodeURIComponent(moteurId)}">Revoir les conditions et les sources</a>.
+     Information, pas un conseil juridique.</p>
+     <p style="color:#6B7280;font-size:12px">Vous recevez cet email parce que vous avez confirmé cette alerte.
+     ${lienUnsub ? `<a href="${lienUnsub}">Vous désinscrire en un clic</a>, ou ` : ""}répondez « STOP » à ce message.</p>`,
+    enTetesDesinscription(lienUnsub),
+  );
+}
+
 /** Nouveau rappel publié sur un modèle suivi SANS compte (alerte confirmée). */
 export async function emailRappelModele(
   to: string,
