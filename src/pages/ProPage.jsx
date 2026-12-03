@@ -6,6 +6,7 @@ import Footer from '../components/Footer'
 import { CONSENT_TEXT } from '../components/EmailCapture'
 import { submitLeadPro } from '../lib/scoreApi'
 import FilAriane from '../components/FilAriane'
+import CouvertOuPas from '../components/CouvertOuPas'
 
 // SPRINT 11 — /pro : ce qu'Inspexo peut faire pour un professionnel.
 // AUCUN PRIX N'EST AFFICHÉ : tarif sur devis, et aucune facturation
@@ -167,17 +168,20 @@ export default function ProPage() {
   return (
     <>
       <Helmet>
-        <title>Inspexo pour les professionnels — analyse d'annonces auto à la demande</title>
-        <meta name="description" content="Analyse automatique d'annonces de voitures d'occasion pour les professionnels : pannes connues sourcées, rappels constructeur, incohérences. API de scoring, tarif sur devis." />
+        <title>Couvert ou pas ? Prise en charge constructeur pour marchands — Inspexo</title>
+        <meta name="description" content="Marchands VO : vérifiez avant d'acheter si la panne connue d'une voiture est prise en charge par le constructeur (PureTech, AdBlue, 1.5 BlueHDi, EA189). 10 contrôles gratuits par mois. API de scoring sur devis." />
         <link rel="canonical" href="https://www.inspexo.io/pro" />
       </Helmet>
       <FilAriane items={[{ nom: 'Professionnels', url: '/pro' }]} />
       <Navbar />
       <main>
-        <section className="sec" style={{ borderTop: 'none' }}>
+        {/* CHANTIER B — « Couvert ou pas ? » en tête de /pro : c'est désormais
+            le titre principal de la page ; l'ancien titre devient un h2. */}
+        <CouvertOuPas />
+        <section className="sec">
           <div className="wrap">
             <div className="sec-head">
-              <h1 style={{ fontSize: 'clamp(30px,3.6vw,46px)' }}>Le même verdict, dans vos outils.</h1>
+              <h2 style={{ fontSize: 'clamp(26px,3.2vw,40px)' }}>Le même verdict, dans vos outils.</h2>
               <p>
                 Inspexo analyse une annonce de voiture d'occasion et rend un verdict motivé, où
                 chaque affirmation porte sa source. La même analyse que celle que nous servons au

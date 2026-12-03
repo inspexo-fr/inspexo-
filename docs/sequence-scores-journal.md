@@ -973,3 +973,19 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   (restauré par git, puis redéployé après 60 s). main = production vérifié ;
   en production, Golf VI 2011 + EGR ⇒ « probablement échue ». Leçon notée
   dans CLAUDE.md (procédure de déploiement, points 6 et 7).
+
+## 3 déc. 2026 — Chantier B « Couvert ou pas ? » (branche `chantier-b-couvert`, merge EN ATTENTE)
+- Plan : `docs/chantier-b-couvert-plan.md`. Section en tête de `/pro` (devient
+  le h1), même moteur que `/qui-paie`, formulée pour un marchand qui achète
+  (« Couvert si : … », « Pas couvert : … », pièces à demander au vendeur, pas
+  de courrier). Lien magique, 10 contrôles/mois/compte décomptés par le
+  SERVEUR (`pro_quota`, RPC atomique, débit APRÈS validation de la saisie),
+  bouton test « Passer en illimité — 19 €/mois » (aucun paiement, clic
+  compté). `/stock` inchangé. Mesure séparée particuliers / marchands
+  (`qui_paie_mesure` redéfinie depuis sa dernière définition, colonne
+  `public`), deux tableaux dans l'onglet Parcours.
+- Vérifié : 22 contrôles hors ligne, essai SQL de comportement 8/8, essai local
+  83/83, build 189 pages ; en local de bout en bout : anonyme refusé, saisie
+  invalide gratuite, 10 contrôles puis `quota_atteint`. Coût : 0 €.
+- ⚠️ Premier prix affiché sur `/pro` (19 €/mois, décision d'Utku), pour une
+  offre qui n'existe pas encore : le message après clic le dit.
