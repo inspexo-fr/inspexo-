@@ -12,8 +12,19 @@
 //
 // Module PUR, testé hors ligne (tests/budget-eval.test.mjs).
 
-/** Estimation prudente du coût d'un cas, AVANT d'en avoir mesuré un. */
-export const COUT_CAS_ESTIME_EUR = 0.12
+/** Estimation prudente du coût d'un cas, AVANT d'en avoir mesuré un.
+ *  0,12 → 0,15 € le 3 déc. 2026 (décision d'Utku) : un passage de la S7 a
+ *  coûté 0,138 € pour un mur annoncé à 0,12 €. Figée par
+ *  tests/budget-eval.test.mjs. */
+export const COUT_CAS_ESTIME_EUR = 0.15
+
+/** Règle d'Utku (3 déc. 2026) : si un cas dépasse son estimation,
+ *  l'estimation MONTE au plus haut coût observé — elle ne redescend jamais
+ *  sous 0,15 €. */
+export function estimationCas(plusHautObserve) {
+  const n = Number(plusHautObserve)
+  return Number.isFinite(n) && n > COUT_CAS_ESTIME_EUR ? n : COUT_CAS_ESTIME_EUR
+}
 
 /** Coût à réserver pour la prochaine unité : la moyenne observée sur ce run,
  *  l'estimation prudente avant la première.
@@ -30,9 +41,13 @@ export const COUT_CAS_ESTIME_EUR = 0.12
  *
  *  Par défaut `coutUnites` vaut `coutRun` : aucun appelant existant ne change
  *  de comportement. */
-export function coutProchainCas(coutRun, casJoues, estime = COUT_CAS_ESTIME_EUR, coutUnites = null) {
+export function coutProchainCas(coutRun, casJoues, estime = COUT_CAS_ESTIME_EUR, coutUnites = null, plancher = null) {
   const numerateur = coutUnites == null ? coutRun : coutUnites
-  return casJoues > 0 ? numerateur / casJoues : estime
+  const moyenne = casJoues > 0 ? numerateur / casJoues : estime
+  // `plancher` (éval, phase des cas) : la réserve ne descend JAMAIS sous
+  // l'estimation d'un cas — une moyenne basse ne doit pas laisser démarrer un
+  // cas cher (S7, 3 déc. 2026). Absent : comportement d'avant, inchangé.
+  return plancher == null ? moyenne : Math.max(moyenne, plancher)
 }
 
 /** Faut-il s'arrêter AVANT de jouer l'unité suivante ?
@@ -43,9 +58,9 @@ export function coutProchainCas(coutRun, casJoues, estime = COUT_CAS_ESTIME_EUR,
  *  pas comptée dans la moyenne. */
 export function murAtteint({
   coutRun, casJoues, coutSession, budgetRun, plafondSession,
-  estime = COUT_CAS_ESTIME_EUR, coutUnites = null,
+  estime = COUT_CAS_ESTIME_EUR, coutUnites = null, plancher = null,
 }) {
-  const reserve = coutProchainCas(coutRun, casJoues, estime, coutUnites)
+  const reserve = coutProchainCas(coutRun, casJoues, estime, coutUnites, plancher)
   if (coutSession + reserve > plafondSession) return 'session'
   if (budgetRun != null && coutRun + reserve > budgetRun) return 'run'
   return null

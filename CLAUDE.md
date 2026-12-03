@@ -166,6 +166,12 @@ d'aller au-delà. Sans exception.**
   franchit toujours d'un cas n'est pas un mur. La décision vient du module PUR
   `scripts/budget.mjs`, testé hors ligne (`tests/budget-eval.test.mjs`) sur le
   cas réel de ce jour-là.
+- ⚠️ **ESTIMATION D'UN CAS : 0,15 €, et elle MONTE au plus haut coût observé**
+  (règle d'Utku du 3 déc. 2026, après une S7 à 0,138 € sous un mur de
+  0,12 €). Pendant les cas, la réserve ne descend jamais sous cette
+  estimation, même si la moyenne du run est plus basse. Un cas plus cher
+  l'écrit dans `scripts/estimation-cas.json` (suivi par git, intact après
+  `--reset-cout`). Figée par `tests/budget-eval.test.mjs`.
 - **`npm run eval -- --cas a,b,c`** joue plusieurs cas, **dans cet ordre**, en
   UN SEUL run. Les jouer par invocations séparées remettrait le compteur du run
   à zéro à chaque fois, et le mur ne protégerait plus de rien. On place en tête
