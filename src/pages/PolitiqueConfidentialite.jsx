@@ -717,6 +717,24 @@ export default function PolitiqueConfidentialite() {
             </li>
           </ul>
 
+          <h2 className="legal-h2">6 novodecies. « Couvert ou pas ? » (professionnels, page /pro)</h2>
+          <ul className="legal-ul">
+            <li>
+              <strong>Compte</strong>&nbsp;: votre adresse e-mail, pour vous envoyer le lien de connexion (sans mot de
+              passe). Le compte se supprime à votre demande.
+            </li>
+            <li>
+              <strong>Quota</strong>&nbsp;: nous comptons le nombre de contrôles faits par votre compte chaque mois, pour
+              appliquer les 10 contrôles gratuits. Ce compteur ne contient rien d'autre que votre compte, le mois et un
+              nombre. Les saisies d'un contrôle (moteur, date, kilométrage, problème) ne sont pas enregistrées.
+            </li>
+            <li>
+              <strong>Mesure d'audience</strong>&nbsp;: visites, liens demandés, contrôles, quota atteint et clics sur les
+              boutons, par jour et par étiquette de campagne, comptés séparément de ceux des particuliers et sans
+              rattachement à votre compte.
+            </li>
+          </ul>
+
           <h2 className="legal-h2">7. Vos droits</h2>
           <p className="legal-p">Conformément au RGPD, vous disposez des droits suivants :</p>
           <ul className="legal-ul">

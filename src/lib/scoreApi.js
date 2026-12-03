@@ -476,3 +476,12 @@ export function quiPaieMesure(action, extra = {}) {
   if (typeof navigator !== 'undefined' && navigator.webdriver) return
   callFunction('qui-paie', { action, ...extra }).catch(() => {})
 }
+
+// CHANTIER B — « Couvert ou pas ? » (fonction `pro-couvert`, compte requis pour vérifier).
+export const couvertEtat = () => callFunction('pro-couvert', { action: 'etat' })
+export const couvertVerifier = (entree, src) => callFunction('pro-couvert', { action: 'verifier', entree, src })
+/** Mesure marchand (vue, lien demandé, clic) : jamais bloquante. */
+export function couvertMesure(action, extra = {}) {
+  if (typeof navigator !== 'undefined' && navigator.webdriver) return
+  callFunction('pro-couvert', { action, ...extra }).catch(() => {})
+}

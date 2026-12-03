@@ -384,8 +384,25 @@ const COLONNES_QUI_PAIE = [
   ['email_confirme', 'E-mails confirmés'], ['clic:dossier_complet', 'Clic « dossier complet »'],
   ['clic:courrier_copie', 'Courrier copié'], ['clic:source', 'Source ouverte'],
 ]
-/** Tableau jour × source. Agrégats seulement : aucune adresse ne remonte. */
+const COLONNES_MARCHANDS = [
+  ['vue', 'Visites'], ['lien_demande', 'Liens de connexion demandés'], ['verifie', 'Contrôles'],
+  ['quota_atteint', 'Quota atteint'], ['clic:illimite', 'Clic « illimité 19 €/mois »'], ['clic:source', 'Source ouverte'],
+]
+/** CHANTIER B — mesure SÉPARÉE particuliers (/qui-paie) et marchands (/pro). */
 function MesureQuiPaie({ lignes }) {
+  const part = lignes.filter((l) => (l.public || 'particulier') === 'particulier')
+  const march = lignes.filter((l) => l.public === 'marchand')
+  return (
+    <>
+      <TableMesure titre="Qui paie cette panne ? — particuliers, par jour et par source" lignes={part} colonnes={COLONNES_QUI_PAIE} />
+      <TableMesure titre="Couvert ou pas ? — marchands (/pro), par jour et par source" lignes={march} colonnes={COLONNES_MARCHANDS} />
+    </>
+  )
+}
+
+/** Tableau jour × source. Agrégats seulement : aucune adresse ne remonte. */
+function TableMesure({ titre, lignes, colonnes }) {
+  const COLONNES_QUI_PAIE = colonnes
   const cle = (l) => `${l.jour}|${l.src}`
   const parJS = new Map()
   for (const l of lignes) {
@@ -397,7 +414,7 @@ function MesureQuiPaie({ lignes }) {
   const cellule = { padding: '6px 8px', borderBottom: '1px solid rgba(0,0,0,0.06)', textAlign: 'right', whiteSpace: 'nowrap' }
   return (
     <div style={{ background: '#fff', border: '1.5px solid rgba(0,0,0,0.07)', borderRadius: 12, padding: '18px 20px', marginBottom: 18 }}>
-      <div style={{ fontWeight: 800, color: '#0F1B2D', marginBottom: 8 }}>Qui paie cette panne ? — par jour et par source</div>
+      <div style={{ fontWeight: 800, color: '#0F1B2D', marginBottom: 8 }}>{titre}</div>
       {rangs.length === 0 ? <div style={{ color: '#6B7280', fontSize: '0.8125rem' }}>Aucune mesure sur la période.</div> : (
         <div style={{ overflowX: 'auto' }}>
           <table style={{ borderCollapse: 'collapse', fontSize: '0.8125rem', width: '100%' }}>
