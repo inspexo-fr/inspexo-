@@ -189,6 +189,8 @@ const ROUTES = [
   { url: '/puretech', attendre: '.qui-paie form', priorite: '0.8' },
   { url: '/adblue', attendre: '.qui-paie form', priorite: '0.8' },
   { url: '/bluehdi', attendre: '.qui-paie form', priorite: '0.8' },
+  { url: '/prise-en-charge', attendre: '#programmes li', priorite: '0.8' },
+  ...['puretech', 'adblue', 'bluehdi'].map((p) => ({ url: `/prise-en-charge/${p}`, attendre: '#conditions', priorite: '0.8' })),
   { url: '/cgu', attendre: '.legal-h1', priorite: '0.3' },
   { url: '/cgv-pass', attendre: '.legal-h1', priorite: '0.3' },
   { url: '/cgv-inspection', attendre: '.legal-h1', priorite: '0.3' },

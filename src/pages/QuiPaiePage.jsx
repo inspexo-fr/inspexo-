@@ -170,7 +170,7 @@ function Resultat({ res, reparation, setReparation, dateRep, setDateRep, affiner
             ? pr.motifs.map((m) => <p key={m} className="tete c-rouge">{m}</p>)
             : pr.a_confirmer.map((m) => <p key={m} className="tete">À vérifier : {m.charAt(0).toLowerCase() + m.slice(1)}</p>)}
           <p className={`statut ${STATUT[pr.statut].classe}`} style={{ marginTop: 10 }}><strong>{pr.probablement_hors ? 'Probablement hors des conditions publiées' : STATUT[pr.statut].libelle}{pr.statut !== 'hors_conditions' && pr.a_confirmer.length > 0 && !pr.probablement_hors ? ', sous réserve de ce qui précède' : ''}</strong></p>
-          <h3 style={{ fontSize: 18, marginTop: 4 }}>{pr.nom}</h3>
+          <h3 style={{ fontSize: 18, marginTop: 4 }}><Link to={`/prise-en-charge/${pr.programme}`}>{pr.nom}</Link></h3>
           <p className="selon">Selon {pr.sources.map((s, i) => <span key={s.url}>{i ? ' et ' : ''}<a href={s.url} target="_blank" rel="noopener noreferrer" onClick={() => quiPaieMesure('clic', { quoi: 'source', src })}>{s.titre}</a> ({dateFr(s.date)})</span>)}, au {dateFr(res.releve_le)}.</p>
           {pr.prise_en_charge && <p><strong>Prise en charge publiée :</strong> {pr.prise_en_charge}.</p>}
           {pr.statut === 'hors_conditions' && pr.a_confirmer.length > 0 && (
