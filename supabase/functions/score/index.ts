@@ -12,6 +12,7 @@
 //
 // Entrée : { text (≤6000), images?: base64[] (≤6, jamais stockées), comparables?: string[] (≤5), source_url? }
 // Sortie : { id, result } — result_json schema_version 2.
+import { decisionPlafond, MESSAGE_PLAFOND, moisParis, PLAFOND_MENSUEL_DEFAUT_EUR } from "../_shared/plafondMensuel.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCatalogue, peutFusionnerPour, type CatalogueEntry } from "../_shared/catalogue.ts";
@@ -759,6 +760,33 @@ async function logPipelineError(admin: any, stage: string, err: { error: string;
   }
 }
 
+/** Plafond mensuel : alerte à l'exploitant à 80 % puis à 100 %, UNE fois
+ *  chacune par mois (témoin `plafond_mensuel_alerte` {mois, palier}). */
+// deno-lint-ignore no-explicit-any
+async function surveillerPlafondMensuel(admin: any): Promise<void> {
+  try {
+    const mois = moisParis();
+    const plafondCfg = (await admin.rpc("config_lire", { p_cle: "plafond_mensuel_gratuit_eur", p_defaut: PLAFOND_MENSUEL_DEFAUT_EUR })).data;
+    const { data: depense } = await admin.rpc("cout_ia_mois_gratuit", { p_mois: mois });
+    const d = decisionPlafond(depense, plafondCfg);
+    if (d.palier === 0) return;
+    const { count } = await admin.from("events").select("id", { count: "exact", head: true })
+      .eq("name", "plafond_mensuel_alerte").eq("props_json->>mois", mois).eq("props_json->>palier", String(d.palier));
+    if ((count ?? 0) > 0) return;
+    await admin.from("events").insert({ name: "plafond_mensuel_alerte", props_json: { mois, palier: d.palier } });
+    await alerteExploitant(
+      d.palier === 100
+        ? `[URGENT] Inspexo — plafond mensuel atteint : analyses gratuites bloquées (${d.depense.toFixed(2)} € / ${d.plafond.toFixed(2)} €)`
+        : `[URGENT] Inspexo — plafond mensuel à 80 % (${d.depense.toFixed(2)} € / ${d.plafond.toFixed(2)} €)`,
+      `<p>Coût IA des analyses gratuites du mois ${mois} : <strong>${d.depense.toFixed(2)} €</strong> sur un plafond de ${d.plafond.toFixed(2)} €.</p>
+       <p>${d.palier === 100 ? "Les nouvelles analyses gratuites sont refusées jusqu'au 1er du mois suivant (« " + MESSAGE_PLAFOND + " »). Les analyses déjà en cache restent servies." : "Au plafond, les nouvelles analyses gratuites seront refusées jusqu'au 1er du mois suivant."}</p>
+       <p>Le plafond se règle en base (<code>config.plafond_mensuel_gratuit_eur</code>), sans redéploiement. Éval, Pass, admin et API ne sont pas comptés.</p>`,
+    );
+  } catch (e) {
+    console.error("surveillerPlafondMensuel:", e);
+  }
+}
+
 /** SPRINT 17 — Le coût IA du jour a-t-il dépassé le seuil ?
  *
  *  Appelée APRÈS la réponse (`waitUntil`) : la surveillance ne doit pas
@@ -1064,6 +1092,24 @@ serve(async (req: Request) => {
             403,
           );
         }
+      }
+    }
+
+    // Plafond MENSUEL des analyses gratuites (décision d'Utku, 3 déc. 2026) :
+    // vérifié APRÈS le cache (une analyse resservie ne coûte rien et passe
+    // toujours) et AVANT le premier appel au modèle. Éval, Pass, admin et API
+    // ne sont ni comptés ni bloqués. Une lecture qui échoue ne bloque pas.
+    if (!isEval && !passActif && !isApi && !adminIllimite) {
+      try {
+        const plafondCfg = (await admin.rpc("config_lire", { p_cle: "plafond_mensuel_gratuit_eur", p_defaut: PLAFOND_MENSUEL_DEFAUT_EUR })).data;
+        const { data: depenseMois, error: eMois } = await admin.rpc("cout_ia_mois_gratuit", { p_mois: moisParis() });
+        if (eMois) throw eMois;
+        if (decisionPlafond(depenseMois, plafondCfg).bloque) {
+          await admin.from("events").insert({ name: "score_plafond_mensuel", props_json: { mois: moisParis() } });
+          return jsonResponse({ error: "plafond_mensuel", message: MESSAGE_PLAFOND }, 429);
+        }
+      } catch (e) {
+        console.error("plafond mensuel:", e);
       }
     }
 
@@ -3825,6 +3871,10 @@ serve(async (req: Request) => {
     // doit pas ajouter une milliseconde à la latence de l'acheteur.
     if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(surveillerCoutDuJour(admin));
     else await surveillerCoutDuJour(admin);
+    if (!isEval && !passActif && !isApi && !adminIllimite) {
+      if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(surveillerPlafondMensuel(admin));
+      else await surveillerPlafondMensuel(admin);
+    }
 
     // Le service répond : on rejoue les demandes mises en attente pendant la
     // dernière panne (non bloquant pour l'utilisateur courant).
