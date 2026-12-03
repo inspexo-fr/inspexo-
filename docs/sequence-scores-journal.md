@@ -1023,3 +1023,8 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
 - Correctif préparé (branche `critique-incoherences-serveur`, barème
   **11.25**) : une incohérence posée par le serveur est conservée telle
   quelle par la critique. Merge et passage S7 en attente d'Utku.
+- **11.25 en production (3 déc.)** : merge `062e0d4`, 10 fonctions,
+  main = production. **S7 rouge 38** (`/a/5db0ea0d…`), référence fixée à 38
+  dans CLAUDE.md. ⚠️ Coût **0,138 €** pour un mur annoncé à 0,12 € : le coût
+  maximal d'un cas était sous-estimé (estimation prudente du script :
+  0,12 €). Total du jour pour les références : 0,487 €.

@@ -2320,7 +2320,7 @@ erreur JS. ⚠️ Le site (bloc, `/comparer`) n'est en ligne qu'après le merge.
 
 | Cas | Verdict | Depuis |
 |---|---|---|
-| `audi-s7-intermediaire` | **rouge 38 ou 39** | 28 nov. 2026 (le double prix 31 990 / 33 490 dépend de la lecture du modèle ; **38 seul** dès la détection déterministe du double prix, prévue APRÈS la mise en ligne du chantier A) |
+| `audi-s7-intermediaire` | **rouge 38** | 3 déc. 2026 (barème 11.25 : double prix 31 990 / 33 490 relevé d'office par le serveur, protégé de la critique) |
 | `308-puretech-complete` | **orange 55** | 28 oct. 2026 |
 | `mercedes-2025-societe` | **vert 73** | 11 nov. 2026 (sprint 22d : la garantie n'est plus une preuve d'entretien) |
 | `revendeur-clio2-dci` | **orange 51** | 5 nov. 2026 (sprint 20a) |
@@ -2346,7 +2346,7 @@ sans signal d'entretien écrit, l'axe entretien n'est plus évalué). Les dériv
 71-75 relevées avant venaient de la famille moteur (corrigée au sprint 20.1)
 et des signaux d'entretien du modèle (corrigés par 22d).
 
-⚠️ **La S7 est à un point de l'orange** (seuil à 40). C'est le cas le plus
+⚠️ **La S7 est à deux points de l'orange** (seuil à 40). C'est le cas le plus
 près d'une bascule de couleur : toute modification du barème ou des filtres
 doit le rejouer.
 
