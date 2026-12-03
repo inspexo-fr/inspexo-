@@ -38,6 +38,8 @@ const StockPage = lazy(() => import('./pages/StockPage'))
 const ComparerPage = lazy(() => import('./pages/ComparerPage'))
 const FiabilitePage = lazy(() => import('./pages/FiabilitePage'))
 const QuiPaiePage = lazy(() => import('./pages/QuiPaiePage'))
+const PriseEnChargePage = lazy(() => import('./pages/PriseEnChargePage'))
+const PriseEnChargeIndex = lazy(() => import('./pages/PriseEnChargePage').then((m) => ({ default: m.PriseEnChargeIndex })))
 const QuiPaieConfirmerPage = lazy(() => import('./pages/QuiPaieConfirmerPage'))
 const AdminAudit = lazy(() => import('./pages/AdminAudit'))
 const ExtensionPage = lazy(() => import('./pages/ExtensionPage'))
@@ -148,6 +150,8 @@ export default function App() {
           <Route path="/puretech" element={<QuiPaiePage preset="puretech" />} />
           <Route path="/adblue" element={<QuiPaiePage preset="adblue" />} />
           <Route path="/bluehdi" element={<QuiPaiePage preset="bluehdi" />} />
+          <Route path="/prise-en-charge" element={<PriseEnChargeIndex />} />
+          <Route path="/prise-en-charge/:programme" element={<PriseEnChargePage />} />
           <Route path="/admin/audit" element={<AdminAudit />} />
           <Route path="/extension" element={<ExtensionPage />} />
           <Route path="/extension/confidentialite" element={<ExtensionPrivacy />} />

@@ -23,6 +23,8 @@ export default function Footer() {
             <Link to="/extension">Extension Chrome</Link>
             <Link to="/extension">Appli mobile</Link>
             <Link to="/moteur">Pannes par moteur</Link>
+            <Link to="/qui-paie">Qui paie cette panne ?</Link>
+            <Link to="/prise-en-charge">Prise en charge constructeur</Link>
             <Link to="/airbags-takata">Airbags Takata</Link>
             <Link to="/fiabilite">Fiabilité</Link>
             <Link to="/modele">Pannes par modèle</Link>
