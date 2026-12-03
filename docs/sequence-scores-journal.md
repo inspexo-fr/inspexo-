@@ -1000,3 +1000,13 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   **success**. Vérifié sans JavaScript : `/qui-paie`, `/puretech`, `/adblue`,
   `/bluehdi`, `/prise-en-charge` (+ puretech, ea189), `/pro` (h1 « Couvert ou
   pas ? »), `/pro/api`, accueil — tous en 200, pré-rendus ; sitemap 116 URL.
+
+## 3 déc. 2026 — double prix déterministe (barème 11.24, branche `double-prix`, merge EN ATTENTE)
+- `_shared/doublePrix.ts` (pur) : prix d'en-tête (ligne qui ne porte qu'un
+  prix, 8 premières lignes) ≠ « prix de vente » écrit dans le corps ⇒
+  incohérence posée par le serveur (exempte du filtre linguistique) ;
+  l'incohérence du modèle sur le même écart est retirée (un fait, un compte).
+  Le « montant total » n'est pas comparé.
+- Preuve hors ligne (0 €) : les passages S7 du 26/11 à 39 et à 38, rejoués
+  avec leurs faits enregistrés, donnent tous deux **38**. Aucun faux positif
+  sur les 13 autres annonces d'éval. Attente d'éval S7 : 38 exactement.

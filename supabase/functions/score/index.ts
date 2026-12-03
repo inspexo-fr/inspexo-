@@ -12,6 +12,7 @@
 //
 // Entrée : { text (≤6000), images?: base64[] (≤6, jamais stockées), comparables?: string[] (≤5), source_url? }
 // Sortie : { id, result } — result_json schema_version 2.
+import { decritLeMemeEcart, detecterDoublePrix } from "../_shared/doublePrix.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCatalogue, peutFusionnerPour, type CatalogueEntry } from "../_shared/catalogue.ts";
@@ -2300,6 +2301,18 @@ serve(async (req: Request) => {
       const vinIncoherence = incoherenceConstructeur(vinDecode.constructeur, String(vehiculePublic.marque));
       incoherences = [vinIncoherence, ...incoherences].slice(0, 8);
       incoherencesServeur.push(vinIncoherence);
+    }
+    // Décision d'Utku (3 déc. 2026) : un prix d'EN-TÊTE différent du PRIX DE
+    // VENTE écrit dans le corps est une incohérence relevée D'OFFICE, lue dans
+    // le texte par un motif fixe — plus par le modèle, dont la lecture variait
+    // (S7 de référence : 38 ou 39). L'incohérence du modèle qui décrit le même
+    // écart est retirée : un même fait ne compte qu'une fois.
+    {
+      const dp = detecterDoublePrix(text);
+      if (dp) {
+        incoherences = [dp.incoherence, ...incoherences.filter((i) => !decritLeMemeEcart(i, dp))].slice(0, 8);
+        incoherencesServeur.push(dp.incoherence);
+      }
     }
     let questions: string[] = (analyse.questions_vendeur ?? []).map((q: unknown) => scrubRefs(String(q))).slice(0, 8);
     // deno-lint-ignore no-explicit-any
