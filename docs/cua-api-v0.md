@@ -273,6 +273,7 @@ articles 3 ou 4, après notification écrite.
 | `11.20` | une **panne de la fiche moteur ne fusionne plus avec une entrée d'atlas d'un autre moteur** (ou d'une autre version) : elle reste une entrée à part, garantie | **oui, les scores baissent** pour les moteurs concernés (CRBC, DW12, DV5, DW10, DV6, B47, N13) : une panne confirmée manquait |
 | `11.21` | le **filet qui garantit les pannes de la fiche moteur décrit le véhicule tel que le serveur l'a résolu** (famille, génération, motorisation) : une panne qui nomme le code de son moteur est désormais garantie ; inclut la règle de la 11.20 (fusions entre moteurs interdites), annulée puis réappliquée | **oui** pour les moteurs concernés |
 | `11.22` | une page **fiches-auto.fr ne confirme une panne que si une phrase de sa rédaction l'affirme** (jugé) ; les pages de témoignages n'en confirment plus aucune. Exception de déduplication DV5 (chaîne interne / poulie de pompe à eau) | **oui** pour BMW N13, Fiat TwinAir, déphaseurs 1.6 THP (atlas) |
+| `11.23` | l'**extension de garantie PureTech** prise en compte dans le verdict conditionnel passe de **175 000 à 180 000 km** (document officiel Stellantis du 11/05/2026) | **oui** pour les PureTech entre 175 000 et 180 000 km |
 
 
 La version `11.2` a existé brièvement et n'a jamais été servie à un client.

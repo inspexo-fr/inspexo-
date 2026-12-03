@@ -941,3 +941,13 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   depuis le 23/11 sont « delivered ». `sante()` rend `bilan: ok`.
 - Référence de contrôle (mur porté à 0,12 € par Utku, coût maximal) :
   **Mercedes vert 73**, inchangée, 0,109 €.
+
+## 3 déc. 2026 — alertes d'exploitation directes + barème 11.23 (PureTech 180 000 km)
+- Décision d'Utku : bilan, alertes `[URGENT]` et autres messages
+  d'exploitation partent DIRECTEMENT vers sa boîte (secret
+  `ADMIN_ALERT_EMAIL`, posé par lui ; repli contact@), expéditeur
+  `alertes@inspexo.io`. Cause : deux messages perdus après Resend (transfert
+  ImprovMX → Gmail).
+- `KNOWN_WARRANTY_PROGRAMS` : PureTech 10 ans / **180 000 km** (document
+  officiel Stellantis du 11/05/2026, jugé), source officielle ajoutée en tête.
+  `BAREME_VERSION` → **11.23**. Mur des 4 références : 0,40 €.

@@ -23,13 +23,18 @@ export const KNOWN_WARRANTY_PROGRAMS: Array<{ familles_prefixes: string[]; progr
     familles_prefixes: ["EB2"],
     programme: {
       titre: "Extension de garantie Stellantis moteur 1.2 PureTech",
+      // 3 déc. 2026 (décision d'Utku) : 175 000 → 180 000 km. Le document
+      // officiel Stellantis du 11/05/2026 dit « extension de garantie (10 ans /
+      // 180 000 km) » — confirmé par le juge, docs/qui-paie-jugement.json.
+      // 175 000 km était la valeur de 2024-2025.
       conditions:
-        "Prise en charge courroie de distribution et consommation d'huile jusqu'à 10 ans ou 175 000 km, si le plan d'entretien constructeur est respecté (3 dernières factures d'entretien exigées).",
+        "Prise en charge courroie de distribution et consommation d'huile jusqu'à 10 ans ou 180 000 km, si le plan d'entretien constructeur est respecté (3 dernières factures d'entretien exigées).",
       age_max_ans: 10,
-      km_max: 175000,
+      km_max: 180000,
       entretien_exige: "les 3 dernières factures d'entretien",
       date_vigueur: "2024-03-19",
       url_source: [
+        "https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf",
         "https://www.caradisiac.com/le-moteur-puretech-profite-d-une-extension-de-garantie-208069.htm",
         "https://www.largus.fr/actualite-automobile/moteur-puretech-stellantis-etend-la-garantie-de-la-courroie-de-distribution-30029081.html",
       ],
