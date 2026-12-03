@@ -16,7 +16,7 @@
 import { readFileSync, readdirSync, existsSync, writeFileSync, rmSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { coutProchainCas, murAtteint } from './budget.mjs'
+import { coutProchainCas, estimationCas, murAtteint } from './budget.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const EVAL_DIR = join(ROOT, 'tests', 'eval')
@@ -550,10 +550,11 @@ const unitesJouees = () => (enStabilite ? passagesJoues : casJoues)
 // seule phase de stabilité ensuite. Les deux murs, eux, portent toujours sur
 // le coût total.
 const coutDesUnites = () => (enStabilite ? coutRun - coutAvantStabilite : coutRun)
-const coutProchain = () => coutProchainCas(coutRun, unitesJouees(), undefined, coutDesUnites())
+const plancher = () => (enStabilite ? null : estimationCasEur)
+const coutProchain = () => coutProchainCas(coutRun, unitesJouees(), estimationCasEur, coutDesUnites(), plancher())
 const murDuRun = () => murAtteint({
   coutRun, casJoues: unitesJouees(), coutSession, budgetRun: BUDGET_RUN_EUR,
-  plafondSession: PLAFOND_EUR, coutUnites: coutDesUnites(),
+  plafondSession: PLAFOND_EUR, coutUnites: coutDesUnites(), estime: estimationCasEur, plancher: plancher(),
 })
 const budgetDepasse = () => murDuRun() !== null
 const motifArret = () =>
@@ -561,6 +562,18 @@ const motifArret = () =>
     ? `budget annoncé de ce run atteint (${coutRun.toFixed(3)} € dépensés, ` +
       `${coutProchain().toFixed(3)} € à réserver pour le cas suivant, mur à ${BUDGET_RUN_EUR.toFixed(2)} €)`
     : `plafond de session atteint (${coutSession.toFixed(2)} € + ${coutProchain().toFixed(3)} € > ${PLAFOND_EUR} €)`
+
+// Règle d'Utku (3 déc. 2026) : l'estimation d'un cas monte au plus haut coût
+// observé. Elle est gardée dans un fichier SUIVI PAR GIT, que --reset-cout ne
+// touche pas : remettre le compteur à zéro n'efface pas ce qu'on a appris.
+const ESTIMATION_FICHIER = join(EVAL_DIR, '..', '..', 'scripts', 'estimation-cas.json')
+let estimationCasEur = estimationCas(existsSync(ESTIMATION_FICHIER) ? JSON.parse(readFileSync(ESTIMATION_FICHIER, 'utf8')).plus_haut_cout_cas_eur : null)
+const noterCoutCas = (nom, eur) => {
+  if (!(eur > estimationCasEur)) return
+  console.log(`   ⚠ ${nom} a coûté ${eur.toFixed(3)} €, au-dessus de l'estimation (${estimationCasEur.toFixed(3)} €) : l'estimation monte à ${eur.toFixed(3)} €.`)
+  estimationCasEur = eur
+  writeFileSync(ESTIMATION_FICHIER, JSON.stringify({ plus_haut_cout_cas_eur: Math.round(eur * 1000) / 1000, cas: nom, le: new Date().toISOString().slice(0, 10) }, null, 2) + '\n')
+}
 
 let failed = 0
 console.log(`Éval Inspexo — ${cases.length} cas contre ${URL_BASE}${MODELE_SECOURS ? ' — MODÈLE DE SECOURS forcé' : ''}\n`)
@@ -579,8 +592,10 @@ for (const name of STABILITE_SEULE ? [] : cases) {
       break
     }
     try {
+      const coutAvantCas = coutRun
       const { failures, ms, verdict, score, id } = await runCase(name)
       casJoues += 1
+      noterCoutCas(name, coutRun - coutAvantCas)
       passages.push({ verdict, score })
       if (failures.length === 0) {
         console.log(`  PASS (${(ms / 1000).toFixed(1)}s${verdict ? ` — ${verdict} ${score}` : ''})${id ? ` — /a/${id}` : ''}`)

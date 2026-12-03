@@ -8,7 +8,7 @@
 // le dernier cas démarrait sous le mur et le franchissait en finissant. Un run
 // annoncé à 0,40 € a coûté 0,447 €.
 import { readFileSync, readdirSync, writeFileSync, unlinkSync } from 'node:fs'
-import { COUT_CAS_ESTIME_EUR, coutProchainCas, murAtteint } from '../scripts/budget.mjs'
+import { COUT_CAS_ESTIME_EUR, coutProchainCas, estimationCas, murAtteint } from '../scripts/budget.mjs'
 
 let ok_ = 0, ko = 0
 const ok = (c, l) => { if (c) { ok_++; console.log(`PASS — ${l}`) } else { ko++; console.log(`FAIL — ${l}`) } }
@@ -183,6 +183,26 @@ console.log(`\n${ok_} contrôles passés, ${ko} échec(s).`)
 // conforme » avec un FAIL à l'écran et sortait en 0. CINQUIÈME occurrence de
 // ce motif dans le projet (inspection ×2, atlas-source, visio, ici). On ne
 // peut plus annoncer la conformité sans avoir franchi le contrôle.
+// ── 3 déc. 2026 : estimation d'un cas à 0,15 €, et elle monte au plus haut observé ──
+eq(COUT_CAS_ESTIME_EUR, 0.15, 'estimation d’un cas FIGÉE à 0,15 € (décision d’Utku)')
+eq(estimationCas(0.138), 0.15, 'un cas sous 0,15 € ne fait pas baisser l’estimation')
+eq(estimationCas(0.21), 0.21, 'un cas au-dessus : l’estimation monte au plus haut coût observé')
+eq(estimationCas(null), 0.15, 'sans historique : 0,15 €')
+// Le cas réel du jour : S7 seule, mur 0,12 €. Avec l'estimation à 0,15 €, le run ne démarre pas.
+eq(murAtteint({ coutRun: 0, casJoues: 0, coutSession: 1.16, budgetRun: 0.12, plafondSession: 85, estime: 0.15, plancher: 0.15 }), 'run',
+  'S7 seule sous un mur de 0,12 € : refusée AVANT de dépenser (elle a coûté 0,138 €)')
+// Une moyenne basse ne fait plus passer un cas cher : la réserve ne descend pas sous l'estimation.
+eq(coutProchainCas(0.14, 2, 0.15, null, 0.15), 0.15, 'moyenne observée 0,07 € : la réserve reste à 0,15 € (plancher)')
+eq(coutProchainCas(0.14, 2), 0.07, 'sans plancher (autres scripts) : comportement inchangé')
+{
+  const e = readFileSync('scripts/eval.mjs', 'utf8')
+  ok(/plancher: plancher\(\)/.test(e) && /enStabilite \? null : estimationCasEur/.test(e), 'éval : plancher appliqué pendant les cas')
+  ok(/noterCoutCas\(name, coutRun - coutAvantCas\)/.test(e) && /plus_haut_cout_cas_eur/.test(e), 'éval : un cas plus cher fait monter l’estimation, écrite dans scripts/estimation-cas.json')
+  const j = JSON.parse(readFileSync('scripts/estimation-cas.json', 'utf8'))
+  ok(j.plus_haut_cout_cas_eur >= COUT_CAS_ESTIME_EUR, 'le fichier d’estimation n’est jamais sous 0,15 €')
+  ok(!/estimation-cas/.test(readFileSync('.gitignore', 'utf8')), 'le fichier d’estimation est suivi par git (survit à --reset-cout)')
+}
+
 if (ko > 0) {
   console.error(`\n${ko} échec(s) dans tests/budget-eval.test.mjs`)
   process.exit(1)
