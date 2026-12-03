@@ -921,3 +921,23 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   `utm_source=`) et par jour (`qui_paie_mesure`, onglet Parcours). La mesure
   s'abstient dans un navigateur piloté (pré-rendu à chaque build).
 - `fix-bilan` fusionnée dans cette branche (conflit d'imports dans `alertes`).
+- **Mise en production — FAITE le 3 déc. 2026** (feu vert d'Utku) : dumps
+  (`schema-avant-sprint25-2026-12-03T11-11.sql` 216 Ko,
+  `data-public-avant-sprint25-…` 17,7 Mo) ; merge `81317b8` AVANT les
+  migrations (règle 0 sexies — ordre inversé par rapport à la proposition) ;
+  `20261203120000` et `20261204120000` appliquées, 0 en attente ; 17
+  fonctions + 3 en `--no-verify-jwt` (`desinscription`, `pass-webhook`,
+  `inspection-webhook`, drapeaux vérifiés) ; **main = production** sur les 20.
+  ⚠️ `fonctions-a-redeployer.mjs --commande` mettait les 3 fonctions sans JWT
+  dans la ligne principale : retirées à la main.
+- Ajouts d'Utku avant merge : réserves affichées EN PREMIER, en gros (« À
+  vérifier : entretien fait selon le plan constructeur, 3 mois (ou 3 000 km)
+  de retard au plus… ») ; AdBlue mis en circulation après août 2021 ⇒
+  « date de fabrication probablement hors de la période publiée…, à confirmer
+  avec le VIN », sans prise en charge annoncée ni courrier.
+- **Bilan du 01/12 renvoyé, livré.** ⚠️ Le journal Resend montre que l'envoi
+  ORIGINAL du 02/12 07:05 était déjà « delivered » : la perte est en aval de
+  Resend (transfert ImprovMX → Gmail, ou filtre de la boîte). Tous les bilans
+  depuis le 23/11 sont « delivered ». `sante()` rend `bilan: ok`.
+- Référence de contrôle (mur porté à 0,12 € par Utku, coût maximal) :
+  **Mercedes vert 73**, inchangée, 0,109 €.
