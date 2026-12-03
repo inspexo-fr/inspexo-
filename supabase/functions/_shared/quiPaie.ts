@@ -24,15 +24,16 @@ export const RELEVE_LE = "2026-12-03";
 export const MENTION_INFORMATION = "Information, pas un conseil juridique.";
 export const MENTION_A_VERIFIER = "condition à vérifier sur la source";
 
-export type IdProgramme = "puretech" | "adblue" | "bluehdi";
-export type IdDefaut = "courroie" | "huile" | "adblue" | "chaine" | "autre";
-export type TypeMoteur = "puretech_atmo_10" | "puretech_atmo_12" | "puretech_turbo" | "bluehdi_dv5" | "bluehdi_dv6" | "bluehdi_dw10";
+export type IdProgramme = "puretech" | "adblue" | "bluehdi" | "ea189";
+export type IdDefaut = "courroie" | "huile" | "adblue" | "chaine" | "egr" | "autre";
+export type TypeMoteur = "puretech_atmo_10" | "puretech_atmo_12" | "puretech_turbo" | "bluehdi_dv5" | "bluehdi_dv6" | "bluehdi_dw10" | "vag_ea189";
 
 export const DEFAUTS: Array<{ id: IdDefaut; libelle: string }> = [
   { id: "courroie", libelle: "Courroie de distribution" },
   { id: "huile", libelle: "Consommation d'huile" },
   { id: "adblue", libelle: "Voyant AdBlue / réservoir d'urée" },
   { id: "chaine", libelle: "Chaîne de distribution" },
+  { id: "egr", libelle: "Vanne EGR, injecteurs ou dépollution" },
   { id: "autre", libelle: "Autre problème" },
 ];
 
@@ -52,6 +53,7 @@ const PDF_PURETECH = "https://eb2conditions.stellantis-support.com/2026-05-11_Pu
 const PDF_UREE = "https://adblue-conditions-fr.tiiny.site/2025-06-11-Urea-Tank-Terms-and-Conditions.pdf";
 const PAGE_CE = "https://commission.europa.eu/live-work-travel-eu/consumer-rights-and-complaints/enforcement-consumer-protection/coordinated-actions/sustainable-consumption-actions_en";
 const PLATEFORME = "https://stellantis-support.com";
+const PAGE_EA189 = "https://www.skoda.fr/informations/ea189-mesure-restauration-confiance-client";
 const PDF_DV5 = "https://dv5conditions.stellantis-support.com/2026-04-20_DV5_Terms_and_Conditions_ALL_LANGUAGES.pdf";
 const COMMUNIQUE_DV5 = "https://web.archive.org/web/20260615112127/https://www.media.stellantis.com/fr-fr/corporate/press/stellantis-etend-sa-couverture-speciale-pour-les-moteurs-1-5-bluehdi-a-10-ans-ou-240-000-km-et-introduit-un-remboursement-retroactif-pour-les-problemes-anterieurs-des-consommateurs-europeens";
 
@@ -117,6 +119,31 @@ export const PROGRAMMES: Record<IdProgramme, Programme> = {
       `Réparation déjà faite dans le réseau depuis 2021 avec une participation partielle : demande de complément sur ${PLATEFORME}.`,
     ],
   },
+  ea189: {
+    id: "ea189",
+    nom: "Mesure de restauration de la confiance EA189 (groupe Volkswagen)",
+    marques: ["Volkswagen", "Audi", "Seat", "Škoda"],
+    sources: [
+      { url: PAGE_EA189, titre: "Škoda France — Mesure de restauration de la confiance client EA189", date: "2026-12-03" },
+    ],
+    conditions: [
+      { id: "marques", texte: "Modèles Volkswagen, Audi, Seat, Škoda et Volkswagen Véhicules Utilitaires à moteur diesel EA189 ayant reçu la mesure technique (mise à jour, action de service 23R6).", verifiee: true, source: PAGE_EA189 },
+      { id: "duree_km", texte: "24 mois à partir de la mise en œuvre de la mesure technique, et seulement si le véhicule avait moins de 250 000 km à ce moment (au premier des deux termes échu).", verifiee: true, source: PAGE_EA189 },
+      { id: "composants", texte: "11 composants couverts : recyclage des gaz d'échappement (vanne EGR…), injection (injecteurs…) et traitement des gaz d'échappement (sonde lambda…).", verifiee: true, source: PAGE_EA189 },
+      { id: "entretien", texte: "Véhicule correctement entretenu selon les échéances prévues par le constructeur.", verifiee: true, source: PAGE_EA189 },
+      { id: "reseau", texte: "Réclamée, évaluée et exécutée uniquement par un prestataire de service agréé de la marque.", verifiee: true, source: PAGE_EA189 },
+      { id: "vin", texte: "Associée au numéro de série (VIN) : elle suit le véhicule s'il est revendu pendant les 24 mois.", verifiee: true, source: PAGE_EA189 },
+      { id: "retroactif", texte: "Applicable rétroactivement aux véhicules déjà traités, à partir de la date de l'action de service.", verifiee: true, source: PAGE_EA189 },
+    ],
+    pieces: [
+      "Numéro de série du véhicule (VIN)",
+      "Justificatif de la mise à jour (action de service 23R6) et sa date",
+      "Justificatifs d'entretien",
+    ],
+    demarche: [
+      "S'adresser à un réparateur agréé de la marque, qui vérifie avec le VIN la date de la mise à jour et le kilométrage à cette date.",
+    ],
+  },
   bluehdi: {
     id: "bluehdi",
     nom: "Couverture spéciale chaîne d'arbre à cames 1.5 BlueHDi (Stellantis)",
@@ -176,6 +203,16 @@ const GAMMES: Array<Gamme & { type: TypeMoteur }> = [
   { type: "bluehdi_dw10", marque: "Peugeot", modeles: ["308", "3008", "5008", "508", "Expert"], moteurs: ["2.0 BlueHDi 150", "2.0 BlueHDi 180"] },
   { type: "bluehdi_dw10", marque: "Citroën", modeles: ["C5 Aircross", "C4 Picasso", "Jumpy"], moteurs: ["2.0 BlueHDi 150", "2.0 BlueHDi 180"] },
   { type: "bluehdi_dw10", marque: "DS", modeles: ["DS 5", "DS 7 Crossback"], moteurs: ["2.0 BlueHDi 180"] },
+  // EA189 (1.2 / 1.6 / 2.0 TDI, 2009-2015 environ) : la GÉNÉRATION est dans le
+  // libellé, car ses successeurs (EA288) portent les mêmes cylindrées.
+  { type: "vag_ea189", marque: "Volkswagen", modeles: ["Golf VI", "Passat B7", "Touran I", "Tiguan I", "Caddy III"], moteurs: ["1.6 TDI 105", "2.0 TDI 140"] },
+  { type: "vag_ea189", marque: "Volkswagen", modeles: ["Polo V"], moteurs: ["1.2 TDI 75", "1.6 TDI 90", "1.6 TDI 105"] },
+  { type: "vag_ea189", marque: "Audi", modeles: ["A3 8P", "A4 B8", "Q5 8R"], moteurs: ["2.0 TDI 143"] },
+  { type: "vag_ea189", marque: "Audi", modeles: ["A1", "A3 8P"], moteurs: ["1.6 TDI 105"] },
+  { type: "vag_ea189", marque: "Seat", modeles: ["Ibiza IV"], moteurs: ["1.2 TDI 75", "1.6 TDI 105"] },
+  { type: "vag_ea189", marque: "Seat", modeles: ["Leon II"], moteurs: ["1.6 TDI 105", "2.0 TDI 140"] },
+  { type: "vag_ea189", marque: "Škoda", modeles: ["Fabia II"], moteurs: ["1.2 TDI 75", "1.6 TDI 105"] },
+  { type: "vag_ea189", marque: "Škoda", modeles: ["Octavia II", "Superb II", "Yeti"], moteurs: ["1.6 TDI 105", "2.0 TDI 140"] },
 ];
 
 export type Moteur = { id: string; libelle: string; marque: string; modele: string; moteur: string; type: TypeMoteur };
@@ -382,6 +419,31 @@ function evaluerBluehdi(m: Moteur, mec: number, km: number, defaut: IdDefaut, re
   };
 }
 
+function evaluerEa189(m: Moteur, mec: number, km: number, defaut: IdDefaut, rep: Entree["reparation"]): ResultatProgramme | null {
+  if (m.type !== "vag_ea189") return null;
+  if (defaut !== "egr") return null;
+  const p = PROGRAMMES.ea189;
+  const motifs: string[] = [], aConfirmer: string[] = [];
+  let hors = false;
+  // La couverture court 24 mois À PARTIR DE LA MISE À JOUR : le formulaire ne
+  // connaît pas cette date, elle est donc toujours une réserve, en tête.
+  // Décision d'Utku (3 déc. 2026) : la plupart des mises à jour datent de
+  // 2016-2018. Mise en circulation avant 2019 ⇒ la couverture de 24 mois a de
+  // fortes chances d'être échue : on le dit, sans promesse dans un sens ni
+  // dans l'autre — seule la date de la mise à jour tranche.
+  aConfirmer.push(mec < mois("2019-01")!
+    ? "Mise à jour EA189 probablement faite il y a plus de 24 mois : la mesure a de fortes chances d'être échue, demandez sa date (facture ou carnet)."
+    : "Mise à jour EA189 (action de service 23R6) faite il y a moins de 24 mois : demandez sa date (facture ou carnet). Au-delà, la mesure ne s'applique plus.");
+  if (km >= 250000) aConfirmer.push("Moins de 250 000 km au moment de la mise à jour (le kilométrage actuel dépasse 250 000 km).");
+  if (rep === "independant") { hors = true; motifs.push("Réparation faite hors du réseau : la mesure se réclame et s'exécute uniquement chez un prestataire de service agréé."); }
+  aConfirmer.push("Entretien fait selon les échéances prévues par le constructeur.");
+  return {
+    programme: "ea189", nom: p.nom, statut: hors ? "hors_conditions" : "a_confirmer", voie: hors ? null : "reparation_reseau",
+    prise_en_charge: hors ? null : "réparation des 11 composants couverts (matériaux et travail), sous conditions",
+    motifs, a_confirmer: aConfirmer, conditions: avecMention(p), pieces: p.pieces, demarche: p.demarche, sources: p.sources,
+  };
+}
+
 /** Le courrier : déterministe, factuel, sans argument juridique. */
 export function courrier(m: Moteur, e: Entree, r: ResultatProgramme): string {
   const dMec = mois(e.mec)!;
@@ -423,6 +485,7 @@ export function evaluer(e: Entree): Resultat {
     evaluerPuretech(m, mec, km, e.defaut, e.reparation, dRep, maintenant),
     evaluerUree(m, mec, km, e.defaut, e.reparation, dRep, maintenant),
     evaluerBluehdi(m, mec, km, e.defaut, e.reparation, dRep, maintenant),
+    evaluerEa189(m, mec, km, e.defaut, e.reparation),
   ].filter((x): x is ResultatProgramme => x !== null);
   const dateFr = RELEVE_LE.split("-").reverse().join("/");
   const aucun = progs.length === 0
@@ -442,7 +505,8 @@ export function programmesDuMoteur(moteurId: string): Programme[] {
   if (!m) return [];
   const ids: IdProgramme[] = m.type.startsWith("puretech") ? ["puretech"]
     : m.type === "bluehdi_dv5" ? ["adblue", "bluehdi"]
-    : m.type.startsWith("bluehdi") ? ["adblue"] : [];
+    : m.type.startsWith("bluehdi") ? ["adblue"]
+    : m.type === "vag_ea189" ? ["ea189"] : [];
   return ids.map((i) => PROGRAMMES[i]);
 }
 

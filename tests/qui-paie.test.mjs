@@ -16,10 +16,10 @@ const prog = (r, p) => r.ok ? r.programmes.find((x) => x.programme === p) : null
 // ── 1. Données ─────────────────────────────────────────────────────────────
 ok(MOTEURS.length > 150 && new Set(MOTEURS.map((m) => m.id)).size === MOTEURS.length, `libellés commerciaux uniques (${MOTEURS.length})`)
 ok(!!id('Peugeot 208 1.2 PureTech 110'), 'le libellé de référence « Peugeot 208 1.2 PureTech 110 » existe')
-ok(DEFAUTS.map((d) => d.libelle).join('|').match(/Courroie.*huile.*AdBlue.*Chaîne/i), 'défauts en mots simples')
+ok(DEFAUTS.map((d) => d.libelle).join('|').match(/Courroie.*huile.*AdBlue.*Chaîne.*EGR/i), 'défauts en mots simples')
 // Toute condition « vérifiée » l'est par le juge : on recoupe avec le relevé.
 const juge = JSON.parse(readFileSync('docs/qui-paie-jugement.json', 'utf8'))
-ok(juge.length === 28 && juge.every((x) => x.verdict === 'soutenue'), '28 conditions jugées, toutes soutenues')
+ok(juge.length === 35 && juge.every((x) => x.verdict === 'soutenue'), '35 conditions jugées (dont 7 EA189), toutes soutenues')
 for (const p of Object.values(PROGRAMMES)) {
   ok(p.conditions.length > 0 && p.sources.length > 0, `${p.id} : conditions et sources présentes`)
   ok(p.conditions.every((c) => c.source && /^https:\/\//.test(c.source)), `${p.id} : chaque condition porte le lien de sa source`)
@@ -100,6 +100,17 @@ for (const c of CAS) {
 }
 ok(justes === 6, `6 cas réels sur 6 justes (${justes})`)
 ok(RELEVE_LE === '2026-12-03', 'date du relevé affichée')
+{ // EA189 (jugé le 3 déc. 2026, page officielle Škoda France)
+  const r = ev({ moteur: id('Volkswagen Golf VI 1.6 TDI 105'), mec: '2011-04', km: 160000, defaut: 'egr' })
+  const e = prog(r, 'ea189')
+  ok(e && e.statut === 'a_confirmer' && e.a_confirmer[0] === "Mise à jour EA189 probablement faite il y a plus de 24 mois : la mesure a de fortes chances d'être échue, demandez sa date (facture ou carnet).", 'EA189 mis en circulation avant 2019 : « probablement échue », en tête, sans promesse')
+  ok(e.prise_en_charge && !/garanti|certain|assur/i.test(e.a_confirmer.join(' ')), 'EA189 : aucune promesse dans les réserves')
+  const e19 = prog(ev({ moteur: id('Volkswagen Golf VI 1.6 TDI 105'), mec: '2019-02', km: 60000, defaut: 'egr' }), 'ea189')
+  ok(/moins de 24 mois/.test(e19.a_confirmer[0]), 'EA189 mis en circulation en 2019 ou après : réserve standard (date de la mise à jour)')
+  ok(prog(ev({ moteur: id('Volkswagen Golf VI 1.6 TDI 105'), mec: '2011-04', km: 160000, defaut: 'egr', reparation: 'independant', date_reparation: '2025-01' }), 'ea189').statut === 'hors_conditions', 'EA189 : réparation hors réseau = hors conditions')
+  ok(prog(ev({ moteur: id('Volkswagen Golf VI 1.6 TDI 105'), mec: '2011-04', km: 160000, defaut: 'courroie' }), 'ea189') === undefined, 'EA189 : ne vise pas la courroie')
+  ok(MOTEURS.filter((m) => m.type === 'vag_ea189').every((m) => /\s(VI|V|B7|B8|I|II|III|IV|8P|8R)$/.test(m.modele) || ['A1', 'Yeti'].includes(m.modele)), 'EA189 : chaque libellé porte la génération du modèle (pas de confusion avec l’EA288)')
+}
 { // Décision du 3 déc. : AdBlue, 1re mise en circulation après août 2021.
   const r = ev({ moteur: id('Peugeot 208 1.5 BlueHDi 100'), mec: '2021-09', km: 40000, defaut: 'adblue' })
   const a = prog(r, 'adblue')

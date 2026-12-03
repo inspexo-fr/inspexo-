@@ -57,6 +57,17 @@ const DOCS = [
       ['prise_en_charge', 'Stellantis prend en charge 100 % des coûts de pièces et de main-d’œuvre jusqu’à 10 ans ou 240 000 km, sous conditions.', '100 % des co'],
       ['marques', 'La plateforme est accessible depuis les sites de Citroën, DS Automobiles, Opel/Vauxhall, Fiat et Peugeot.', 'Fiat et Peugeot'],
     ] },
+  { programme: 'ea189', cible: 'Volkswagen/Audi/Seat/Škoda diesel EA189 (1.2, 1.6, 2.0 TDI)', moteur: 'VAG-EA189',
+    url: 'https://www.skoda.fr/informations/ea189-mesure-restauration-confiance-client',
+    affs: [
+      ['duree_km', 'La mesure de restauration de la confiance s’applique 24 mois à partir de la mise en œuvre de la mesure technique, et seulement aux véhicules de moins de 250 000 km à ce moment (au premier des deux termes échu).', 'pour une période de 24 mois à partir du jour où la mesure technique est exécutée'],
+      ['marques', 'Elle s’applique aux modèles Volkswagen, Audi, Seat, Škoda et Volkswagen Véhicules Utilitaires équipés d’un moteur diesel EA189 sur lesquels la mesure technique a été exécutée.', 'Volkswagen, Audi, Seat'],
+      ['composants', 'Elle couvre 11 composants du recyclage des gaz d’échappement, de l’injection et du traitement des gaz d’échappement (dont sonde lambda, vanne de recyclage des gaz, injecteurs).', 'couvre au total 11 composants'],
+      ['action_entretien', 'Conditions : véhicule traité dans le cadre de l’action de service 23R6 et correctement entretenu selon les échéances prévues par le constructeur.', 'correctement entretenu conformément aux échéances'],
+      ['reseau', 'Elle ne peut être réclamée, évaluée et exécutée qu’auprès d’un prestataire de service agréé.', 'uniquement être réclamée, évaluée et exécutée'],
+      ['vin', 'Elle est associée au numéro de châssis (VIN) et suit le véhicule s’il est revendu pendant les 24 mois.', 'associée au numéro de châssis du véhicule'],
+      ['retroactif', 'Elle s’applique rétroactivement aux véhicules déjà traités, à partir de la date de l’action de service.', 'également applicable rétroactivement'],
+    ] },
 ]
 let cout = Number(arg('--deja') ?? 0)
 const SEULS = (arg('--seul') ?? '').split(',').filter(Boolean)

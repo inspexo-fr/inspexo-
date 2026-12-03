@@ -390,5 +390,103 @@
   "lecture": "fenetre",
   "justification": "La page mentionne que la plateforme est accessible depuis les sites Internet des marques Citroën, DS Automobiles, Opel/Vauxhall, Fiat et Peugeot.",
   "le": "2026-12-03"
+ },
+ {
+  "programme": "ea189",
+  "id": "duree_km",
+  "affirmation": "La mesure de restauration de la confiance s’applique 24 mois à partir de la mise en œuvre de la mesure technique, et seulement aux véhicules de moins de 250 000 km à ce moment (au premier des deux termes échu).",
+  "url": "https://www.skoda.fr/informations/ea189-mesure-restauration-confiance-client",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique que la mesure s'applique 24 mois à partir de l'exécution de la mesure technique et uniquement aux véhicules de moins de 250 000 km au moment de sa mise en œuvre, au premier des deux termes échu.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "ea189",
+  "id": "marques",
+  "affirmation": "Elle s’applique aux modèles Volkswagen, Audi, Seat, Škoda et Volkswagen Véhicules Utilitaires équipés d’un moteur diesel EA189 sur lesquels la mesure technique a été exécutée.",
+  "url": "https://www.skoda.fr/informations/ea189-mesure-restauration-confiance-client",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page précise que la mesure s'applique à tous les modèles Volkswagen, Audi, Seat, Škoda et Volkswagen Véhicules Utilitaires équipés d'un moteur diesel EA189 sur lesquels la mesure technique a été exécutée.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "ea189",
+  "id": "composants",
+  "affirmation": "Elle couvre 11 composants du recyclage des gaz d’échappement, de l’injection et du traitement des gaz d’échappement (dont sonde lambda, vanne de recyclage des gaz, injecteurs).",
+  "url": "https://www.skoda.fr/informations/ea189-mesure-restauration-confiance-client",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page énumère 11 composants du système de recyclage des gaz, d'injection et de traitement des gaz d'échappement, incluant sonde lambda, vanne de recyclage des gaz et injecteur.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "ea189",
+  "id": "action_entretien",
+  "affirmation": "Conditions : véhicule traité dans le cadre de l’action de service 23R6 et correctement entretenu selon les échéances prévues par le constructeur.",
+  "url": "https://www.skoda.fr/informations/ea189-mesure-restauration-confiance-client",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page mentionne explicitement que le véhicule doit avoir été traité dans le cadre de l'Action de service 23R6 et correctement entretenu selon les échéances prévues par le Constructeur.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "ea189",
+  "id": "reseau",
+  "affirmation": "Elle ne peut être réclamée, évaluée et exécutée qu’auprès d’un prestataire de service agréé.",
+  "url": "https://www.skoda.fr/informations/ea189-mesure-restauration-confiance-client",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page précise que la mesure 'peut uniquement être réclamée, évaluée et exécutée auprès d'un ou par un Prestataire de Service Agréé'.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "ea189",
+  "id": "vin",
+  "affirmation": "Elle est associée au numéro de châssis (VIN) et suit le véhicule s’il est revendu pendant les 24 mois.",
+  "url": "https://www.skoda.fr/informations/ea189-mesure-restauration-confiance-client",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page indique que la mesure est associée au VIN et serait étendue au nouveau propriétaire si le véhicule est revendu dans les 24 mois couverts.",
+  "le": "2026-12-03"
+ },
+ {
+  "programme": "ea189",
+  "id": "retroactif",
+  "affirmation": "Elle s’applique rétroactivement aux véhicules déjà traités, à partir de la date de l’action de service.",
+  "url": "https://www.skoda.fr/informations/ea189-mesure-restauration-confiance-client",
+  "verdict": "soutenue",
+  "votes": [
+   "soutenue",
+   "soutenue"
+  ],
+  "lecture": "fenetre",
+  "justification": "La page confirme que la mesure s'applique rétroactivement à tous les véhicules déjà traités, à partir de la date de réalisation de l'action de service.",
+  "le": "2026-12-03"
  }
 ]

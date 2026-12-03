@@ -958,3 +958,12 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   orange 51** — inchangées, 0,359 € / 0,40 € (jouées en deux temps pour que
   le coût maximal reste sous le mur). Test d'e-mail en attente du secret
   `ADMIN_ALERT_EMAIL`.
+
+## 3 déc. 2026 — EA189 (mesure de restauration de la confiance) en ligne
+- Page officielle Škoda France, 7/7 conditions confirmées par le juge,
+  0,055 € / 0,60 €. Renault (H5Ft, K9K AdBlue, Blue dCi huile, refroidisseur
+  dCi) : aucun document officiel du constructeur ⇒ pas de jugement, pas de
+  page (décision d'Utku : rien tant qu'il n'en existe pas).
+- Réserve de tête (décision d'Utku) : mise en circulation avant 2019 ⇒
+  « mise à jour probablement faite il y a plus de 24 mois : la mesure a de
+  fortes chances d'être échue, demandez sa date ». Aucune promesse.
