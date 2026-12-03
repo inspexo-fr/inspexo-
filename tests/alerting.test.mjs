@@ -169,6 +169,16 @@ eq(sujetAlerte('bilan_non_livre').startsWith(PREFIXE_URGENT), true, 'l’alerte 
   ok(/base\.bilan !== 'ko'/.test(sante), '/api/sante passe en échec quand le bilan n’est pas parti ou pas livré (second canal)')
 }
 
+// ── 3 déc. 2026 : messages d'exploitation directs (sans ImprovMX) ─────────
+{
+  const n = readFileSync(new URL('../supabase/functions/_shared/notify.ts', import.meta.url), 'utf8')
+  ok(!/sendMail(?:Detail)?\(\s*ADMIN_EMAIL/.test(n), 'aucun message d’exploitation ne part plus vers contact@ par le transfert ImprovMX')
+  ok((n.match(/sendExploitant\(/g) || []).length >= 6, 'bilan, alertes et messages d’exploitation passent tous par sendExploitant')
+  ok(/Deno\.env\.get\("ADMIN_ALERT_EMAIL"\)/.test(n) && !/ADMIN_ALERT_EMAIL[^\n]*@gmail/i.test(n), 'l’adresse directe est un secret, jamais écrite dans le code')
+  ok(/FROM_ALERTES = "Inspexo alertes <alertes@inspexo\.io>"/.test(n), 'expéditeur alertes@inspexo.io, distinct du destinataire')
+  ok(/ADMIN_ALERT_EMAIL \?\? ADMIN_EMAIL/.test(n), 'secret absent : repli sur contact@ (une alerte mal routée vaut mieux qu’aucune)')
+}
+
 console.log(`\n${ok_} contrôles passés, ${ko} échec(s).`)
 if (ko > 0) process.exit(1)
 console.log('Tous les tests alerting passent.')
