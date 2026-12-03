@@ -16,6 +16,7 @@ import { PROGRAMMES, MOTEURS, programmesDuMoteur, RELEVE_LE, MENTION_INFORMATION
 const PAGES = {
   puretech: { preset: 'puretech', court: 'PureTech 1.0 / 1.2', accroche: "Courroie de distribution dégradée ou consommation d'huile excessive sur un moteur PureTech : ce que Stellantis prend en charge, à quelles conditions, et comment le demander." },
   adblue: { preset: 'adblue', court: "Réservoir d'urée (AdBlue)", accroche: "Voyant AdBlue, réservoir d'urée défaillant sur un diesel Peugeot, Citroën, DS ou Opel : la couverture spéciale de Stellantis, selon l'âge et le kilométrage." },
+  ea189: { preset: 'qui-paie', court: 'Diesel EA189 (VW, Audi, Seat, Škoda)', accroche: "Après la mise à jour du diesel EA189 (« dieselgate ») : la mesure de restauration de la confiance du groupe Volkswagen, 24 mois, 11 composants de la dépollution et de l'injection." },
   bluehdi: { preset: 'bluehdi', court: "Chaîne du 1.5 BlueHDi", accroche: "Usure prématurée de la chaîne d'arbre à cames du diesel 1.5 BlueHDi : la couverture spéciale de Stellantis jusqu'à 10 ans ou 240 000 km." },
 }
 const dateFr = (iso) => String(iso || '').split('-').reverse().join('/')
@@ -73,7 +74,7 @@ export default function PriseEnChargePage() {
   return (
     <>
       <Helmet>
-        <title>{`${pg.court} : prise en charge Stellantis — Inspexo`}</title>
+        <title>{`${pg.court} : prise en charge constructeur — Inspexo`}</title>
         <meta name="description" content={pg.accroche} />
         <link rel="canonical" href={`https://www.inspexo.io/prise-en-charge/${p.id}`} />
       </Helmet>

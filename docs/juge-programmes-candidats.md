@@ -36,3 +36,15 @@ couvre le pire cas observé avec une marge.
 Ordre proposé (ce qu'on ne veut pas perdre si le mur arrête) : EA189, H5Ft,
 K9K Gen8, K9K AdBlue, refroidisseur dCi. Un programme sans document officiel
 trouvé n'est pas jugé et ne coûte rien.
+
+## Résultat (3 déc. 2026, mur 0,60 €)
+
+| Programme | Document officiel du constructeur | Jugé | Page |
+|---|---|---|---|
+| Renault/Dacia 1.2 TCe H5Ft (OTS) | **aucun** trouvé (renault.fr, dacia.fr, renaultgroup.com, médias Renault) — seulement presse, forums, réponses ministérielles | non | non |
+| Renault 1.5 dCi K9K, pompe AdBlue | **aucun** — presse (L'Argus), forums (dont la communauté Dacia : un forum d'utilisateurs) | non | non |
+| Renault 1.5 Blue dCi Gen8, huile | **aucun** | non | non |
+| Renault dCi, refroidisseur givré | **aucun** | non | non |
+| VW EA189, mesure de confiance | **oui, France** : page Škoda France (vaut pour toutes les marques du groupe ; la page Volkswagen France ne détaille pas la mesure) | **7/7 soutenues, 0,055 €** | `/prise-en-charge/ea189` |
+
+Dépense : 0,055 € sur 0,60 €.
