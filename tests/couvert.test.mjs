@@ -38,4 +38,11 @@ for (const n of ['qui_paie_vue', 'qui_paie_verifie', 'qui_paie_email_demande', '
 ok(/courrier: null/.test(f) && !/courrier/.test(c.replace(/\/\/.*$/gm, '')), 'pas de courrier pour un marchand')
 ok(/envoyerLienMagique\(email\.trim\(\), '\/pro#couvert'\)/.test(c), 'inscription par lien magique, retour sur /pro#couvert')
 
+// Décision d'Utku (3 déc.) : libellés — « Couvert ou pas ? » reste la question.
+ok(c.includes("'Prise en charge publiée si :'") && c.includes("'Hors des conditions publiées :'") && c.includes("'À vérifier :'"), 'libellés marchands : « Prise en charge publiée si », « Hors des conditions publiées », « À vérifier »')
+ok(!/Couvert si|Pas couvert|pas couvert/.test(c) && c.includes('Couvert ou pas ?'), 'plus de « couvert » affirmé ; le titre-question reste')
+// Aucun chemin vers un paiement depuis /pro et /pro/api.
+const pages = lire('src/pages/ProPage.jsx') + lire('src/pages/ProApiPage.jsx') + c
+ok(!/checkout|stripe|to="\/pass"|href="[^"]*\/pass"/i.test(pages), 'aucun bouton ni lien de /pro ou /pro/api vers un paiement (pro-checkout compris)')
+
 if (ko) { console.log(`\n${ko} échec(s)`); process.exit(1) } else console.log(`\nTous les tests passent (${ok_})`)

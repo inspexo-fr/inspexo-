@@ -14,9 +14,9 @@ import { CONSENT_TEXT } from './EmailCapture'
 // le marchand n'est pas encore propriétaire.
 
 const LIBELLE = {
-  dans_les_conditions: { tete: 'Couvert si :', classe: 'c-vert' },
+  dans_les_conditions: { tete: 'Prise en charge publiée si :', classe: 'c-vert' },
   a_confirmer: { tete: 'À vérifier :', classe: 'c-ambre' },
-  hors_conditions: { tete: 'Pas couvert :', classe: 'c-rouge' },
+  hors_conditions: { tete: 'Hors des conditions publiées :', classe: 'c-rouge' },
 }
 const dateFr = (iso) => String(iso || '').split('-').reverse().join('/')
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -150,7 +150,7 @@ function Outil({ etat, setEtat }) {
           {res.aucun && <p style={{ fontSize: 16, marginTop: 8 }}>{res.aucun}</p>}
           {res.programmes.map((pr) => (
             <article key={pr.programme} className="programme">
-              <p className={`tete ${LIBELLE[pr.statut].classe}`}>{pr.probablement_hors ? 'Probablement pas couvert :' : LIBELLE[pr.statut].tete}</p>
+              <p className={`tete ${LIBELLE[pr.statut].classe}`}>{pr.probablement_hors ? 'Probablement hors des conditions publiées :' : LIBELLE[pr.statut].tete}</p>
               {(pr.statut === 'hors_conditions' ? pr.motifs : pr.a_confirmer).map((m) => <p key={m} className="tete-ligne">{minus(m)}</p>)}
               <h3 style={{ fontSize: 17, marginTop: 10 }}><Link to={`/prise-en-charge/${pr.programme}`}>{pr.nom}</Link></h3>
               <p className="selon">Selon {pr.sources.map((s, i) => <span key={s.url}>{i ? ' et ' : ''}<a href={s.url} target="_blank" rel="noopener noreferrer" onClick={() => couvertMesure('clic', { quoi: 'source', src: lireSource() })}>{s.titre}</a> ({dateFr(s.date)})</span>)}, au {dateFr(res.releve_le)}.</p>
