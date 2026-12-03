@@ -10,7 +10,8 @@ const H = { 'Content-Type': 'application/json', Authorization: `Bearer ${env.REA
 // Mur porté à 0,17 € par Utku le 3 déc. 2026 (AdBlue). `--seul <programme>` rejoue un seul document,
 // en comptant la dépense déjà faite (`--deja <eur>`).
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null }
-const MUR = 0.17, MAX_PAR_DOC = 0.07
+// BlueHDi : mur 0,14 € accordé par Utku le 3 déc. 2026 (`--mur`).
+const MUR = Number(arg('--mur') ?? 0.17), MAX_PAR_DOC = 0.07
 const DOCS = [
   { programme: 'puretech', cible: 'Peugeot/Citroën/DS/Opel 1.0 et 1.2 PureTech (EB)', moteur: 'STELLANTIS-PURETECH-EB',
     url: 'https://eb2conditions.stellantis-support.com/2026-05-11_PureTech_Terms_and_Conditions_ALL_LANGUAGES.pdf',
@@ -39,11 +40,29 @@ const DOCS = [
       ['renonciation', 'Accepter l’offre de rattrapage suppose de renoncer à toute réclamation sur ce problème.', 'renoncer à toute réclamation'],
       ['proprietaire', 'Le demandeur doit avoir été propriétaire au moment de la réparation et l’avoir payée.', 'propriétaire du véhicule au moment de la réparation'],
     ] },
+  { programme: 'bluehdi', cible: 'Peugeot/Citroën/DS/Opel/Fiat 1.5 BlueHDi (DV5)', moteur: 'STELLANTIS-DV5',
+    url: 'https://dv5conditions.stellantis-support.com/2026-04-20_DV5_Terms_and_Conditions_ALL_LANGUAGES.pdf',
+    affs: [
+      ['periode', "Pour être remboursé, l'incident doit s'être produit entre le 1er janvier 2023 et le 30 juin 2025.", "L’incident s’est produit entre le 1er janvier 2023"],
+      ['duree', 'Le véhicule doit être couvert par la garantie étendue de 10 ans / 240 000 km, comptée depuis le début de garantie (en général la 1re immatriculation).', '10 ans/240 000 km'],
+      ['entretien', 'Entretien selon les recommandations du constructeur par un professionnel, huiles aux normes ; 3 dernières factures ou carnet ; retard toléré de 3 mois / 3 000 km.', 'retard maximum de 3 mois/3 000 km'],
+      ['reseau', 'Le diagnostic et la réparation de la chaîne d’arbre à cames doivent avoir été faits par un concessionnaire agréé du réseau Stellantis.', 'Le diagnostic et la réparation de la chaîne d’arbre à cames doivent avoir été effectués'],
+      ['proprietaire', 'Le demandeur était propriétaire au moment de l’incident et a payé la réparation.', 'propriétaire du véhicule au moment de l’incident et a payé la réparation'],
+      ['pieces', 'Pièces demandées : pièce d’identité, VIN, carte grise, facture de la réparation, 3 dernières factures d’entretien ou carnet.', 'Facture relative à l’incident pour la réparation effectuée'],
+    ] },
+  { programme: 'bluehdi_communique', cible: 'Peugeot/Citroën/DS/Opel/Fiat 1.5 BlueHDi (DV5)', moteur: 'STELLANTIS-DV5',
+    url: 'https://web.archive.org/web/20260615112127id_/https://www.media.stellantis.com/fr-fr/corporate/press/stellantis-etend-sa-couverture-speciale-pour-les-moteurs-1-5-bluehdi-a-10-ans-ou-240-000-km-et-introduit-un-remboursement-retroactif-pour-les-problemes-anterieurs-des-consommateurs-europeens',
+    affs: [
+      ['production', 'La couverture spéciale concerne les moteurs diesel 1.5 BlueHDi produits entre octobre 2017 et janvier 2023, pour les problèmes de chaîne d’arbre à cames.', 'produits entre octobre 2017 et janvier 2023'],
+      ['prise_en_charge', 'Stellantis prend en charge 100 % des coûts de pièces et de main-d’œuvre jusqu’à 10 ans ou 240 000 km, sous conditions.', '100 % des co'],
+      ['marques', 'La plateforme est accessible depuis les sites de Citroën, DS Automobiles, Opel/Vauxhall, Fiat et Peugeot.', 'Fiat et Peugeot'],
+    ] },
 ]
 let cout = Number(arg('--deja') ?? 0)
-const sortie = existsSync('docs/qui-paie-jugement.json') && arg('--seul') ? JSON.parse(readFileSync('docs/qui-paie-jugement.json', 'utf8')).filter((x) => x.programme !== arg('--seul')) : []
+const SEULS = (arg('--seul') ?? '').split(',').filter(Boolean)
+const sortie = existsSync('docs/qui-paie-jugement.json') && SEULS.length ? JSON.parse(readFileSync('docs/qui-paie-jugement.json', 'utf8')).filter((x) => !SEULS.includes(x.programme)) : []
 for (const d of DOCS) {
-  if (arg('--seul') && d.programme !== arg('--seul')) continue
+  if (SEULS.length && !SEULS.includes(d.programme)) continue
   if (cout + MAX_PAR_DOC > MUR + 1e-9) { console.log(`⏸ mur : ${d.programme} non joué (${cout.toFixed(3)} € + ${MAX_PAR_DOC} € max > ${MUR} €)`); break }
   const affs = d.affs.map(([id, texte, extrait]) => ({ id, texte, extraits: [extrait] }))
   const appel = async (extra = {}) => { const r = await fetch(`${env.REACT_APP_SUPABASE_URL}/functions/v1/sources-externes`, { method: 'POST', headers: H, signal: AbortSignal.timeout(150000), body: JSON.stringify({ mode: 'juger', url: d.url, cible: d.cible, moteur: d.moteur, affirmations: affs, ...extra }) }); const j = await r.json(); if (!r.ok || typeof j?.cout_eur !== 'number') throw new Error(`juge HTTP ${r.status} ${JSON.stringify(j).slice(0, 200)}`); return j }
