@@ -9,6 +9,20 @@ const UNSUB_SECRET = Deno.env.get("UNSUB_SECRET") ?? null;
 const SUPABASE_URL_PUB = Deno.env.get("SUPABASE_URL") ?? "";
 const FROM = "Inspexo <contact@inspexo.io>";
 const ADMIN_EMAIL = "contact@inspexo.io";
+// Décision d'Utku (3 déc. 2026) : les messages D'EXPLOITATION (bilan, alertes
+// [URGENT], service indisponible, versement à régulariser, rapport non remis)
+// partent DIRECTEMENT vers la boîte de l'exploitant, sans le transfert
+// ImprovMX — deux messages s'y sont perdus (28/11, 01/12) alors que Resend les
+// donnait livrés. L'adresse est un secret posé par Utku (jamais dans le code) ;
+// absente ou invalide, on retombe sur contact@inspexo.io : une alerte mal
+// routée vaut mieux qu'une alerte qui ne part pas. L'expéditeur diffère du
+// destinataire (alertes@ ≠ boîte de l'exploitant).
+const FROM_ALERTES = "Inspexo alertes <alertes@inspexo.io>";
+const ADMIN_ALERT_EMAIL = (() => {
+  const v = (Deno.env.get("ADMIN_ALERT_EMAIL") ?? "").trim();
+  return /^[^\s@<>"]{1,64}@[^\s@<>"]{1,185}\.[a-z]{2,24}$/i.test(v) ? v : null;
+})();
+const destinataireExploitant = () => ADMIN_ALERT_EMAIL ?? ADMIN_EMAIL;
 
 async function sendMail(
   to: string,
@@ -17,6 +31,11 @@ async function sendMail(
   headers?: Record<string, string>,
 ): Promise<boolean> {
   return (await sendMailDetail(to, subject, html, headers)).ok;
+}
+
+/** Message d'EXPLOITATION : boîte directe de l'exploitant, expéditeur alertes@. */
+async function sendExploitant(subject: string, html: string) {
+  return await sendMailDetail(destinataireExploitant(), subject, html, undefined, FROM_ALERTES);
 }
 
 /** Comme sendMail, mais rend l'IDENTIFIANT Resend du message. Ajouté le
@@ -28,6 +47,7 @@ export async function sendMailDetail(
   subject: string,
   html: string,
   headers?: Record<string, string>,
+  from: string = FROM,
 ): Promise<{ ok: boolean; id: string | null; erreur: string | null }> {
   if (!RESEND_API_KEY) return { ok: false, id: null, erreur: "RESEND_API_KEY absente" };
   try {
@@ -38,7 +58,7 @@ export async function sendMailDetail(
         "Content-Type": "application/json",
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
-      body: JSON.stringify({ from: FROM, to: [to], subject, html, ...(headers ? { headers } : {}) }),
+      body: JSON.stringify({ from, to: [to], subject, html, ...(headers ? { headers } : {}) }),
     });
     if (!res.ok) {
       const corps = (await res.text()).slice(0, 200);
@@ -279,14 +299,13 @@ export async function alerteServiceIndisponible(admin: any, detail: string): Pro
       .select("id", { count: "exact", head: true })
       .eq("statut", "en_attente");
 
-    const envoye = await sendMail(
-      ADMIN_EMAIL,
+    const envoye = (await sendExploitant(
       "Inspexo — service d'analyse indisponible",
       `<p>Les appels à l'API Anthropic échouent.</p>
        <p><strong>Détail renvoyé par l'API :</strong><br><code>${detail.replace(/[<>]/g, "").slice(0, 400)}</code></p>
        <p><strong>Demandes en attente :</strong> ${enAttente ?? 0}</p>
        <p>Les demandes en attente seront rejouées automatiquement dès le rétablissement du service.</p>`,
-    );
+    )).ok;
     await admin.from("events").insert({
       name: envoye ? "alerte_service_envoyee" : "alerte_service_non_envoyee",
       props_json: { detail: detail.slice(0, 300), en_attente: enAttente ?? 0 },
@@ -590,25 +609,24 @@ export async function alerteVersementBloque(
   montantCents: number,
   raison: string,
 ): Promise<boolean> {
-  return await sendMail(
-    ADMIN_EMAIL,
+  return (await sendExploitant(
     "Inspexo — versement inspecteur à régulariser",
     `<p>Un rapport d'inspection a été remis, mais le versement n'est pas parti.</p>
      <p><strong>Inspecteur :</strong> ${inspecteur.replace(/[<>]/g, "")}<br>
      <strong>Montant dû :</strong> ${(montantCents / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 })} €<br>
      <strong>Raison :</strong> ${raison.replace(/[<>]/g, "").slice(0, 200)}</p>
      <p>L'acheteur a bien reçu son rapport. Régularisez depuis l'onglet Inspecteurs.</p>`,
-  );
+  )).ok;
 }
 
 /** Alerte exploitant générique — sujet + corps déjà composés par l'appelant. */
 export async function alerteExploitant(sujet: string, html: string): Promise<boolean> {
-  return await sendMail(ADMIN_EMAIL, sujet, html);
+  return (await sendExploitant(sujet, html)).ok;
 }
 
 /** Comme alerteExploitant, avec l'identifiant Resend (suivi de livraison). */
 export async function alerteExploitantDetail(sujet: string, html: string) {
-  return await sendMailDetail(ADMIN_EMAIL, sujet, html);
+  return await sendExploitant(sujet, html);
 }
 
 /** Acheteur : aucun inspecteur n'a confirmé, l'autorisation est relâchée.
@@ -662,14 +680,13 @@ export async function alerteRapportEnRetard(
   refNum: number | null,
   creneau: string | null,
 ): Promise<boolean> {
-  return await sendMail(
-    ADMIN_EMAIL,
+  return (await sendExploitant(
     "Inspexo — rapport d'inspection non remis sous 24 h",
     `<p>Une inspection confirmée n'a pas de rapport plus de 24 heures après son créneau.</p>
      <p><strong>Inspection :</strong> ${inspectionId}${refNum ? ` (n° ${refNum})` : ""}<br>
      <strong>Créneau :</strong> ${creneau ?? "inconnu"}</p>
      <p>L'acheteur attend le rapport qu'il a payé. Relancez l'inspecteur depuis l'onglet Inspecteurs.</p>`,
-  );
+  )).ok;
 }
 
 /** Inspecteur : sa candidature est validée (ou refusée). */
