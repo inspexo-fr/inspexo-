@@ -1010,3 +1010,16 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
 - Preuve hors ligne (0 €) : les passages S7 du 26/11 à 39 et à 38, rejoués
   avec leurs faits enregistrés, donnent tous deux **38**. Aucun faux positif
   sur les 13 autres annonces d'éval. Attente d'éval S7 : 38 exactement.
+- **Fait (3 déc.)** : merges `pass-sans-date`, `plafond-mensuel`, `double-prix`
+  (conflits package.json / imports de score résolus, suite + essai 83/83 +
+  essai plafond 4/4 + build 189 pages), migration `20261206120000`, 10
+  fonctions déployées, main = production. Références (0,349 € / 0,40 €) :
+  308 orange 55, Mercedes vert 73, Clio orange 51 — **inchangées** ; **S7
+  rouge 39, PAS 38** : la CRITIQUE a supprimé l'incohérence serveur
+  (`claim_dropped` I1 : « Prix réel 33 490 € est le prix de vente annoncé, pas
+  une incohérence »). Les incohérences serveur échappaient au filtre
+  linguistique, pas à la critique — défaut qui touche aussi le compteur
+  contredit et le VIN discordant.
+- Correctif préparé (branche `critique-incoherences-serveur`, barème
+  **11.25**) : une incohérence posée par le serveur est conservée telle
+  quelle par la critique. Merge et passage S7 en attente d'Utku.

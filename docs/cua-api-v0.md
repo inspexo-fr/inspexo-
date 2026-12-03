@@ -275,6 +275,7 @@ articles 3 ou 4, après notification écrite.
 | `11.22` | une page **fiches-auto.fr ne confirme une panne que si une phrase de sa rédaction l'affirme** (jugé) ; les pages de témoignages n'en confirment plus aucune. Exception de déduplication DV5 (chaîne interne / poulie de pompe à eau) | **oui** pour BMW N13, Fiat TwinAir, déphaseurs 1.6 THP (atlas) |
 | `11.23` | l'**extension de garantie PureTech** prise en compte dans le verdict conditionnel passe de **175 000 à 180 000 km** (document officiel Stellantis du 11/05/2026) | **oui** pour les PureTech entre 175 000 et 180 000 km |
 | `11.24` | un **prix d'en-tête différent du prix de vente** écrit dans le corps de l'annonce est une incohérence **relevée d'office** par le serveur (motif fixe), au lieu de dépendre de la lecture du modèle | **oui** pour les annonces à double prix |
+| `11.25` | une **incohérence posée par le serveur** (double prix, compteur contredit par une photo, VIN discordant) ne peut plus être supprimée ni reformulée par la relecture automatique | **oui** pour les annonces concernées |
 
 
 La version `11.2` a existé brièvement et n'a jamais été servie à un client.

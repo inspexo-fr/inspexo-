@@ -2453,8 +2453,14 @@ serve(async (req: Request) => {
       raisons = raisons
         .map((r, i) => keepOrRephrase(`R${i + 1}`, r))
         .filter((r): r is string => r !== null);
+      // 3 déc. 2026 — une incohérence POSÉE PAR LE SERVEUR (double prix lu
+      // dans le texte, compteur contredit par une photo, VIN discordant) porte
+      // sa preuve ailleurs : la critique ne peut ni la supprimer ni la
+      // reformuler. Constaté sur la S7 : elle avait jugé le double prix « pas
+      // une incohérence » et l'avait effacé, rendant le verdict à nouveau
+      // dépendant de la lecture d'un modèle.
       incoherences = incoherences
-        .map((x, i) => keepOrRephrase(`I${i + 1}`, x))
+        .map((x, i) => (incoherencesServeur.includes(x) ? x : keepOrRephrase(`I${i + 1}`, x)))
         .filter((x): x is string => x !== null);
       questions = questions
         .map((q, i) => {
