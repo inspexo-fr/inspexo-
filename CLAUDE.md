@@ -195,6 +195,14 @@ production une seconde fois.
    --use-api` pour chaque fonction touchée, puis `git status` vide.
 5. Migrations : jamais annulées par édition — une migration inverse, après
    dump. Journal : ce qui a été annulé, pourquoi, et l'état vérifié.
+6. ⚠️ **Le contrôle `functions download` ÉCRIT dans le dépôt** (3 déc. 2026) :
+   lancé après un déploiement en échec (502 de l'API Supabase), il a remplacé
+   `_shared/quiPaie.ts` par l'ANCIENNE version de production. Un déploiement
+   relancé dans la foulée aurait renvoyé l'ancien code. Donc : déploiement en
+   échec ⇒ on ne télécharge pas ; et si un écart apparaît, `git checkout --
+   <fichier>` AVANT de relancer, puis on télécharge à nouveau pour vérifier.
+7. ⚠️ **zsh ne découpe pas une variable** : `deploy $LISTE` passe UN seul
+   argument (refusé : « Invalid Function name »). Écrire la liste en clair.
 
 ### Règle de coût des tests (OBLIGATOIRE)
 - **Pendant le développement** : ne rejouer que les cas concernés par la modification (`npm run eval -- <cas>`). L'éval complète ne tourne **qu'une fois, avant le merge**.

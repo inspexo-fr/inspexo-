@@ -967,3 +967,9 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
 - Réserve de tête (décision d'Utku) : mise en circulation avant 2019 ⇒
   « mise à jour probablement faite il y a plus de 24 mois : la mesure a de
   fortes chances d'être échue, demandez sa date ». Aucune promesse.
+- **Fait** : merge `1b58c94`, `alertes` et `qui-paie` déployées. Premier essai :
+  502 de l'API Supabase sur `qui-paie` ; le téléchargement de contrôle a alors
+  écrasé `_shared/quiPaie.ts` local par l'ancienne version de production
+  (restauré par git, puis redéployé après 60 s). main = production vérifié ;
+  en production, Golf VI 2011 + EGR ⇒ « probablement échue ». Leçon notée
+  dans CLAUDE.md (procédure de déploiement, points 6 et 7).
