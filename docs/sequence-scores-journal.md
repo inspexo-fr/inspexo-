@@ -989,3 +989,14 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   invalide gratuite, 10 contrôles puis `quota_atteint`. Coût : 0 €.
 - ⚠️ Premier prix affiché sur `/pro` (19 €/mois, décision d'Utku), pour une
   offre qui n'existe pas encore : le message après clic le dit.
+
+## 3 déc. 2026 — push GitHub rétabli, Vercel à jour
+- Identifiants git expirés depuis le 14/11. `gh` 2.105.0 installé dans
+  `~/outils-gh` (hors dépôt, sans droits admin, empreinte SHA-256 vérifiée
+  contre la publication GitHub), connexion par navigateur (code à usage
+  unique validé par Utku, compte `inspexo-fr`, jeton dans le trousseau
+  macOS), `gh auth setup-git` pour github.com.
+- `git push origin main` : `ed959c9..0f51dcf`, GitHub = local. Build Vercel
+  **success**. Vérifié sans JavaScript : `/qui-paie`, `/puretech`, `/adblue`,
+  `/bluehdi`, `/prise-en-charge` (+ puretech, ea189), `/pro` (h1 « Couvert ou
+  pas ? »), `/pro/api`, accueil — tous en 200, pré-rendus ; sitemap 116 URL.
