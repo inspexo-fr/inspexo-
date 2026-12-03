@@ -98,7 +98,9 @@ function ApercuWaitlist({ analysisId }) {
   ) : (
     <>
       <button type="button" className="btn" onClick={() => setCapture(true)}>Être prévenu du lancement</button>
-      <p className="pass-note">Sortie prévue en décembre 2026. Remboursé sans condition pendant 14 jours. Aucune reconduction automatique.</p>
+      {/* Décision d'Utku (3 déc. 2026) : aucune date de lancement nulle part sur
+          le site — une échéance annoncée puis manquée coûte plus que le silence. */}
+      <p className="pass-note">Remboursé sans condition pendant 14 jours. Aucune reconduction automatique.</p>
     </>
   )
 }
