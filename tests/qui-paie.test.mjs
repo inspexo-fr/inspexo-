@@ -81,7 +81,7 @@ const CAS = [
     variantes: [{ mec: '2018-06' }, { mec: '2021-06' }, { km: 200000 }] },
   { nom: '1.5 BlueHDi — Peugeot 2008 BlueHDi 130, 56 000 km, chaîne cassée en 11/2023, entretien en retard de 6 mois', source: 'https://www.quechoisir.org/actualite-moteur-diesel-1-5-bluehdi-de-stellantis-la-grogne-monte-n132914/',
     reel: 'refus (un entretien fait six mois en retard)', entree: { moteur: id('Peugeot 2008 1.5 BlueHDi 130'), mec: '2020-03', km: 56000, defaut: 'chaine' },
-    attendu: (r) => prog(r, 'bluehdi').a_confirmer.some((x) => /retard toléré de 3 mois/.test(x)),
+    attendu: (r) => prog(r, 'bluehdi').a_confirmer.some((x) => /3 mois \(ou 3 000 km\) de retard au plus/.test(x)),
     variantes: [{ mec: '2020-09' }, { mec: '2021-03' }] },
 ]
 console.log('\n| Cas | Issue réelle | Réponse de l’outil | Juste |')
@@ -100,5 +100,15 @@ for (const c of CAS) {
 }
 ok(justes === 6, `6 cas réels sur 6 justes (${justes})`)
 ok(RELEVE_LE === '2026-12-03', 'date du relevé affichée')
+{ // Décision du 3 déc. : AdBlue, 1re mise en circulation après août 2021.
+  const r = ev({ moteur: id('Peugeot 208 1.5 BlueHDi 100'), mec: '2021-09', km: 40000, defaut: 'adblue' })
+  const a = prog(r, 'adblue')
+  ok(a.statut === 'a_confirmer' && a.a_confirmer[0] === 'Date de fabrication probablement hors de la période publiée (janvier 2014 – août 2020), à confirmer avec le VIN.', 'AdBlue après août 2021 : « probablement hors de la période publiée… à confirmer avec le VIN », en tête')
+  ok(a.prise_en_charge === null && a.voie === null && r.courrier === null, 'AdBlue probablement hors période : ni prise en charge annoncée, ni courrier')
+  const b = prog(ev({ moteur: id('Peugeot 208 1.5 BlueHDi 100'), mec: '2021-08', km: 40000, defaut: 'adblue' }), 'adblue')
+  ok(!b.probablement_hors && b.a_confirmer.some((x) => /^Date de fabrication à confirmer avec le VIN/.test(x)), 'AdBlue en août 2021 : seulement « à confirmer avec le VIN »')
+  const c = prog(ev({ moteur: id('Peugeot 308 1.6 BlueHDi 120'), mec: '2013-11', km: 90000, defaut: 'adblue' }), 'adblue')
+  ok(c.statut === 'hors_conditions', 'AdBlue mis en circulation avant 2014 : hors période, sans réserve')
+}
 
 if (ko) { console.log(`\n${ko} échec(s)`); process.exit(1) } else console.log(`\nTous les tests passent (${ok_})`)

@@ -246,6 +246,8 @@ export type ResultatProgramme = {
   pieces: string[];
   demarche: string[];
   sources: Source[];
+  /** AdBlue : fabrication probablement hors période (MEC après août 2021). */
+  probablement_hors?: boolean;
 };
 export type Resultat =
   | { ok: false; erreur: string }
@@ -299,7 +301,7 @@ function evaluerPuretech(m: Moteur, mec: number, km: number, defaut: IdDefaut, r
     else if (dRep <= mois("2024-12")!) voie = "remboursement_plateforme";
     else voie = "reparation_reseau";
   } else if (rep !== "independant") voie = "reparation_reseau";
-  aConfirmer.push("Entretien conforme au plan du constructeur (3 dernières factures ou carnet tamponné ; retard toléré de 3 mois / 3 000 km).");
+  aConfirmer.push("Entretien fait selon le plan constructeur, 3 mois (ou 3 000 km) de retard au plus ; 3 dernières factures ou carnet tamponné.");
   const statut: Statut = hors ? "hors_conditions" : aConfirmer.length > 1 ? "a_confirmer" : "dans_les_conditions";
   return {
     programme: "puretech", nom: p.nom, statut, voie: hors ? null : voie,
@@ -315,7 +317,17 @@ function evaluerUree(m: Moteur, mec: number, km: number, defaut: IdDefaut, rep: 
   const motifs: string[] = [], aConfirmer: string[] = [];
   let hors = false;
   const prod = productionDans(mec, mois("2014-01")!, mois("2020-08")!);
-  if (prod === "non") { hors = true; motifs.push("Date de fabrication hors de la période publiée (janvier 2014 – août 2020)."); }
+  // Décision d'Utku (3 déc. 2026) : une 1re mise en circulation APRÈS août
+  // 2021 rend la fabrication PROBABLEMENT hors période — mais seul le VIN
+  // tranche (un véhicule de stock peut être immatriculé tard). On ne dit donc
+  // pas « hors conditions » : on le dit probable, sans annoncer de prise en
+  // charge ni proposer de courrier. Avant janvier 2014, en revanche, la
+  // fabrication est forcément antérieure : hors période, sans réserve.
+  let probableHors = false;
+  if (prod === "non" && mec > mois("2021-08")!) {
+    probableHors = true;
+    aConfirmer.push("Date de fabrication probablement hors de la période publiée (janvier 2014 – août 2020), à confirmer avec le VIN.");
+  } else if (prod === "non") { hors = true; motifs.push("Date de fabrication hors de la période publiée (janvier 2014 – août 2020)."); }
   else if (prod === "a_confirmer") aConfirmer.push("Date de fabrication à confirmer avec le VIN (période publiée : janvier 2014 – août 2020).");
   const tIncident = dRep ?? maintenant;
   const ageMois = tIncident - mec;
@@ -335,8 +347,9 @@ function evaluerUree(m: Moteur, mec: number, km: number, defaut: IdDefaut, rep: 
   } else if (rep !== "independant") voie = "reparation_reseau";
   const statut: Statut = hors ? "hors_conditions" : aConfirmer.length ? "a_confirmer" : "dans_les_conditions";
   return {
-    programme: "adblue", nom: p.nom, statut, voie: hors ? null : voie,
-    prise_en_charge: hors ? null : prise,
+    programme: "adblue", nom: p.nom, statut, voie: hors || probableHors ? null : voie,
+    prise_en_charge: hors || probableHors ? null : prise,
+    ...(probableHors ? { probablement_hors: true } : {}),
     motifs, a_confirmer: aConfirmer, conditions: avecMention(p), pieces: p.pieces, demarche: p.demarche, sources: p.sources,
   };
 }
@@ -360,7 +373,7 @@ function evaluerBluehdi(m: Moteur, mec: number, km: number, defaut: IdDefaut, re
     else if (dRep <= mois("2025-06")!) voie = "remboursement_plateforme";
     else voie = "reparation_reseau";
   } else if (rep !== "independant") voie = "reparation_reseau";
-  aConfirmer.push("Entretien conforme au plan du constructeur (3 dernières factures ou carnet ; retard toléré de 3 mois / 3 000 km).");
+  aConfirmer.push("Entretien fait selon le plan constructeur, 3 mois (ou 3 000 km) de retard au plus ; 3 dernières factures ou carnet tamponné.");
   const statut: Statut = hors ? "hors_conditions" : aConfirmer.length > 1 ? "a_confirmer" : "dans_les_conditions";
   return {
     programme: "bluehdi", nom: p.nom, statut, voie: hors ? null : voie,
@@ -415,7 +428,7 @@ export function evaluer(e: Entree): Resultat {
   const aucun = progs.length === 0
     ? `Aucun programme publié connu de notre base au ${dateFr} pour ce moteur et ce problème. Cela ne veut pas dire qu'il n'existe aucun recours : seulement que nous ne connaissons pas de programme constructeur publié qui le couvre.`
     : null;
-  const applicable = progs.find((p) => p.statut !== "hors_conditions");
+  const applicable = progs.find((p) => p.statut !== "hors_conditions" && !p.probablement_hors);
   return {
     ok: true, moteur: m, releve_le: RELEVE_LE, programmes: progs, aucun,
     mention: MENTION_INFORMATION,

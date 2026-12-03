@@ -36,6 +36,8 @@ const STYLE = `
 .qui-paie .pastille input{accent-color:currentColor}
 .qui-paie .programme{border-top:1px solid var(--filet, currentColor);padding-top:16px;margin-top:18px}
 .qui-paie .programme ul{margin:6px 0 0 18px;line-height:1.55}
+
+.qui-paie .tete{font-size:19px;line-height:1.45;font-weight:700;margin:0 0 8px}
 .qui-paie .selon{font-size:14px;color:var(--muted);margin-top:4px}
 .qui-paie details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 `
@@ -161,14 +163,19 @@ function Resultat({ res, reparation, setReparation, dateRep, setDateRep, affiner
       {res.aucun && <p style={{ fontSize: 16, lineHeight: 1.6, marginTop: 10 }}>{res.aucun}</p>}
       {res.programmes.map((pr) => (
         <article key={pr.programme} className="programme">
-          <p className={`statut ${STATUT[pr.statut].classe}`}><strong>{STATUT[pr.statut].libelle}</strong></p>
+          {/* Décision d'Utku (3 déc. 2026) : ce qui décide vient EN PREMIER, en
+              gros — les réserves (« À vérifier : … ») ou, hors conditions, les
+              motifs. Le reste (source, conditions complètes) suit. */}
+          {pr.statut === 'hors_conditions'
+            ? pr.motifs.map((m) => <p key={m} className="tete c-rouge">{m}</p>)
+            : pr.a_confirmer.map((m) => <p key={m} className="tete">À vérifier : {m.charAt(0).toLowerCase() + m.slice(1)}</p>)}
+          <p className={`statut ${STATUT[pr.statut].classe}`} style={{ marginTop: 10 }}><strong>{pr.probablement_hors ? 'Probablement hors des conditions publiées' : STATUT[pr.statut].libelle}{pr.statut !== 'hors_conditions' && pr.a_confirmer.length > 0 && !pr.probablement_hors ? ', sous réserve de ce qui précède' : ''}</strong></p>
           <h3 style={{ fontSize: 18, marginTop: 4 }}>{pr.nom}</h3>
           <p className="selon">Selon {pr.sources.map((s, i) => <span key={s.url}>{i ? ' et ' : ''}<a href={s.url} target="_blank" rel="noopener noreferrer" onClick={() => quiPaieMesure('clic', { quoi: 'source', src })}>{s.titre}</a> ({dateFr(s.date)})</span>)}, au {dateFr(res.releve_le)}.</p>
           {pr.prise_en_charge && <p><strong>Prise en charge publiée :</strong> {pr.prise_en_charge}.</p>}
-          {pr.motifs.length > 0 && <ul className="motifs">{pr.motifs.map((m) => <li key={m}>{m}</li>)}</ul>}
-          {pr.a_confirmer.length > 0 && (
+          {pr.statut === 'hors_conditions' && pr.a_confirmer.length > 0 && (
             <>
-              <p style={{ marginTop: 10 }}><strong>{pr.statut === 'hors_conditions' ? 'Autres conditions :' : 'Sous réserve de :'}</strong></p>
+              <p style={{ marginTop: 10 }}><strong>Autres conditions :</strong></p>
               <ul>{pr.a_confirmer.map((m) => <li key={m}>{m}</li>)}</ul>
             </>
           )}
@@ -178,7 +185,7 @@ function Resultat({ res, reparation, setReparation, dateRep, setDateRep, affiner
               <li key={c.id}>{c.texte}{c.mention && <> — <em>{c.mention}</em> (<a href={c.source} target="_blank" rel="noopener noreferrer">source</a>)</>}</li>
             ))}</ul>
           </details>
-          {pr.statut !== 'hors_conditions' && (
+          {pr.statut !== 'hors_conditions' && !pr.probablement_hors && (
             <>
               <details style={{ marginTop: 8 }}><summary>Pièces à réunir</summary><ul>{pr.pieces.map((x) => <li key={x}>{x}</li>)}</ul></details>
               <details style={{ marginTop: 8 }}><summary>Démarche</summary><ul>{pr.demarche.map((x) => <li key={x}>{x}</li>)}</ul></details>
