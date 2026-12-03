@@ -951,3 +951,10 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
 - `KNOWN_WARRANTY_PROGRAMS` : PureTech 10 ans / **180 000 km** (document
   officiel Stellantis du 11/05/2026, jugé), source officielle ajoutée en tête.
   `BAREME_VERSION` → **11.23**. Mur des 4 références : 0,40 €.
+- **Fait** : merge `aa440ae`, 27 fonctions déployées (⚠️ la liste passée en
+  variable n'était pas découpée par zsh : premier essai refusé avant tout
+  déploiement, relancé avec la liste en clair), main = production vérifié.
+  Références : **S7 rouge 39, 308 orange 55, Mercedes vert 73, Clio
+  orange 51** — inchangées, 0,359 € / 0,40 € (jouées en deux temps pour que
+  le coût maximal reste sous le mur). Test d'e-mail en attente du secret
+  `ADMIN_ALERT_EMAIL`.
