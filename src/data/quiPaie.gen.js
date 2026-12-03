@@ -426,7 +426,7 @@ function evaluerBluehdi(m, mec, km, defaut, rep, dRep, maintenant) {
         motifs, a_confirmer: aConfirmer, conditions: avecMention(p), pieces: p.pieces, demarche: p.demarche, sources: p.sources,
     };
 }
-function evaluerEa189(m, km, defaut, rep) {
+function evaluerEa189(m, mec, km, defaut, rep) {
     if (m.type !== "vag_ea189")
         return null;
     if (defaut !== "egr")
@@ -436,7 +436,13 @@ function evaluerEa189(m, km, defaut, rep) {
     let hors = false;
     // La couverture court 24 mois À PARTIR DE LA MISE À JOUR : le formulaire ne
     // connaît pas cette date, elle est donc toujours une réserve, en tête.
-    aConfirmer.push("Mise à jour EA189 (action de service 23R6) faite il y a moins de 24 mois : demandez sa date (facture ou carnet). Au-delà, la mesure ne s'applique plus.");
+    // Décision d'Utku (3 déc. 2026) : la plupart des mises à jour datent de
+    // 2016-2018. Mise en circulation avant 2019 ⇒ la couverture de 24 mois a de
+    // fortes chances d'être échue : on le dit, sans promesse dans un sens ni
+    // dans l'autre — seule la date de la mise à jour tranche.
+    aConfirmer.push(mec < mois("2019-01")
+        ? "Mise à jour EA189 probablement faite il y a plus de 24 mois : la mesure a de fortes chances d'être échue, demandez sa date (facture ou carnet)."
+        : "Mise à jour EA189 (action de service 23R6) faite il y a moins de 24 mois : demandez sa date (facture ou carnet). Au-delà, la mesure ne s'applique plus.");
     if (km >= 250000)
         aConfirmer.push("Moins de 250 000 km au moment de la mise à jour (le kilométrage actuel dépasse 250 000 km).");
     if (rep === "independant") {
@@ -496,7 +502,7 @@ export function evaluer(e) {
         evaluerPuretech(m, mec, km, e.defaut, e.reparation, dRep, maintenant),
         evaluerUree(m, mec, km, e.defaut, e.reparation, dRep, maintenant),
         evaluerBluehdi(m, mec, km, e.defaut, e.reparation, dRep, maintenant),
-        evaluerEa189(m, km, e.defaut, e.reparation),
+        evaluerEa189(m, mec, km, e.defaut, e.reparation),
     ].filter((x) => x !== null);
     const dateFr = RELEVE_LE.split("-").reverse().join("/");
     const aucun = progs.length === 0
