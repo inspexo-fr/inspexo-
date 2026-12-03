@@ -35,9 +35,17 @@ serve(async (req: Request) => {
     // deno-lint-ignore no-explicit-any
     const j: any = await res.json();
     // deno-lint-ignore no-explicit-any
-    const liste = (j.data ?? []).filter((e: any) => (e.to ?? []).includes("contact@inspexo.io"))
+    // Destinataires de l'exploitant : contact@ et, depuis le 3 déc. 2026, la
+    // boîte directe (secret ADMIN_ALERT_EMAIL) — jamais affichée, seulement
+    // étiquetée « directe ».
+    const directe = (Deno.env.get("ADMIN_ALERT_EMAIL") ?? "").trim().toLowerCase();
+    // deno-lint-ignore no-explicit-any
+    const dest = (e: any) => ((e.to ?? []) as string[]).map((x) => String(x).toLowerCase());
+    const liste = (j.data ?? [])
       // deno-lint-ignore no-explicit-any
-      .map((e: any) => ({ id: e.id, cree: e.created_at, sujet: String(e.subject ?? "").slice(0, 90), statut: e.last_event ?? null }));
+      .filter((e: any) => dest(e).includes("contact@inspexo.io") || (directe && dest(e).includes(directe)))
+      // deno-lint-ignore no-explicit-any
+      .map((e: any) => ({ id: e.id, cree: e.created_at, vers: dest(e).includes("contact@inspexo.io") ? "contact@" : "directe", sujet: String(e.subject ?? "").slice(0, 90), statut: e.last_event ?? null }));
     return new Response(JSON.stringify({ resend: liste }), { headers: { "Content-Type": "application/json" } });
   }
   // ?stripe=1 : régime de la clé Stripe posée (test ou live), rien d'autre.
