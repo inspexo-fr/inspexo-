@@ -892,3 +892,32 @@ après déploiement (mur 0,45 €). Déploiement à annoncer avec le merge :
   (envois à l'exploitant seulement). Migration `20261203120000`.
 - Limite dite : si Resend livre à ImprovMX et que le transfert vers Gmail
   échoue, Resend dit « delivered » — aucun outil de notre côté ne le voit.
+
+## 3 déc. 2026 — Sprint 25, chantier A « Qui paie cette panne ? » (branche `sprint25-qui-paie`, merge EN ATTENTE)
+- Conditions relevées MOT POUR MOT sur les documents officiels Stellantis
+  (PDF de conditions PureTech 11/05/2026, réservoir d'urée 11/06/2025,
+  1.5 BlueHDi 20/04/2026 ; communiqué DV5 du 03/07/2025 et page Commission
+  européenne) — `docs/qui-paie-verification.md`. Juge (2 votes, +1) :
+  **28/28 soutenues** (`docs/qui-paie-jugement.json`), **0,223 €** (murs
+  0,15 → 0,17 € accordé pour l'AdBlue, 0,14 € pour le BlueHDi). Non jugées,
+  donc affichées « condition à vérifier sur la source » : la grille AdBlue
+  (image du PDF) et les deux points de la page Commission (8 ans, récidive).
+- Tes deux dates PureTech : 18/03/2024 = début de l'extension ET ancienne fin
+  de la fenêtre de remboursement ; 31/12/2024 = fin actuelle. Kilométrage
+  passé de 175 000 à **180 000 km** dans toutes les sources de 2026.
+- Module pur `_shared/quiPaie.ts` (miroir `src/data/quiPaie.gen.js`),
+  186 libellés commerciaux, 5 défauts en mots simples, 4 champs ; statut
+  « dans les conditions publiées, sous réserve de… » (jamais « couvert ») ;
+  production jugée sur la mise en circulation, « à confirmer avec le VIN »
+  près d'une borne ; courrier déterministe sans argument juridique ;
+  « aucun programme publié connu de notre base au … ».
+- **6 cas réels** (Test-Achats ×5, Que Choisir ×1), 6/6 justes et robustes aux
+  données absentes : 2 hors réseau (PureTech 2008, DS 7 BlueHDi), 1 hors
+  période (AdBlue fabriqué en 2021), 1 réserve d'entretien (2008 BlueHDi).
+- Fonction `qui-paie` (sans IA, limite par IP avant le corps), page
+  `/qui-paie` + `/puretech` `/adblue` `/bluehdi` (pré-rendues), alerte
+  programme en double opt-in (`alertes_programme`, cron), bouton test
+  « Recevoir mon dossier complet », mesure par source (`?src=` ou
+  `utm_source=`) et par jour (`qui_paie_mesure`, onglet Parcours). La mesure
+  s'abstient dans un navigateur piloté (pré-rendu à chaque build).
+- `fix-bilan` fusionnée dans cette branche (conflit d'imports dans `alertes`).
