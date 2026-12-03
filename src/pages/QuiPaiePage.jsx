@@ -144,8 +144,8 @@ export default function QuiPaiePage({ preset = null }) {
               affiner={() => verifier(true)} testClique={testClique} setTestClique={setTestClique} copie={copie} setCopie={setCopie} moteur={moteur} />}
 
             <p style={{ fontSize: 14, marginTop: 28, color: 'var(--muted)' }}>
-              Nous ne recevons aucune rémunération du constructeur. Les conditions viennent des documents publiés par
-              Stellantis (liens sous chaque résultat). <Link to="/">Analyser une annonce d'occasion</Link>.
+              Nous ne recevons aucune rémunération des constructeurs. Les conditions proviennent des documents publiés
+              par les constructeurs, avec le lien sous chaque résultat. <Link to="/">Analyser une annonce d'occasion</Link>.
             </p>
           </div>
         </section>
