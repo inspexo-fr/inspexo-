@@ -28,6 +28,7 @@ import { dateDepart, finProgramme, paliersAlerte } from "../_shared/factureAPrev
 import { programmesPourFamille, type WarrantyProgram } from "../_shared/warrantyPrograms.ts";
 import { alerterUneFoisParHeure, bilanHtml, statutLivre, sujetAlerte, sujetBilan } from "../_shared/alerting.ts";
 import { moteurParId, programmesDuMoteur, signatureProgrammes } from "../_shared/quiPaie.ts";
+import { EVENTS_MESURE_TEST, mesureTest, mesureTestHtml, type MesureTest } from "../_shared/mesureTest.ts";
 import { alerteExploitant, alerteRapportEnRetard, emailAutorisationExpiree, emailNouveauRappel, emailRappelModele, emailFinPriseEnCharge, emailRetourSigne, empreinteEmail, empreinteJeton, signatureRetour, emailProgrammeModifie, alerteExploitantDetail, statutResend } from "../_shared/notify.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
@@ -327,14 +328,40 @@ async function passeAlertesModele(
 // est devenu, et un échec de livraison ALERTE (email + /api/sante, second
 // canal vu par le moniteur externe — un email qui n'arrive pas ne peut pas
 // annoncer lui-même qu'il n'arrive pas).
+// Chiffres du test (5 déc. 2026) : même fenêtre que `bilan_quotidien`
+// (p_jour::timestamptz, base en UTC). Une lecture en échec ne bloque pas le
+// bilan : il part, et dit que ces chiffres manquent.
+// deno-lint-ignore no-explicit-any
+async function lireMesureTest(admin: any, jourIso: string): Promise<MesureTest | null> {
+  const debut = `${jourIso}T00:00:00Z`;
+  const fin = new Date(Date.parse(debut) + 86_400_000).toISOString();
+  const lignes: Array<{ name: string; props_json: unknown }> = [];
+  try {
+    for (let de = 0; de < 50_000; de += 1000) {
+      const { data, error } = await admin.from("events").select("name, props_json")
+        .in("name", EVENTS_MESURE_TEST as unknown as string[])
+        .gte("created_at", debut).lt("created_at", fin)
+        .order("id", { ascending: true }).range(de, de + 999);
+      if (error) throw error;
+      lignes.push(...(data ?? []));
+      if (!data || data.length < 1000) break;
+    }
+    return mesureTest(lignes);
+  } catch (e) {
+    console.error("alertes mesure test:", (e as Error)?.message ?? e);
+    return null;
+  }
+}
+
 // deno-lint-ignore no-explicit-any
 async function envoyerBilan(admin: any, jourIso: string, mention = ""): Promise<{ ok: boolean; id: string | null }> {
   const { data: b, error } = await admin.rpc("bilan_quotidien", { p_jour: jourIso });
   if (error) throw error;
   const jourFr = jourIso.split("-").reverse().join("/");
+  const test = await lireMesureTest(admin, jourIso);
   const r = await alerteExploitantDetail(
     sujetBilan(jourFr) + mention,
-    bilanHtml(b) +
+    bilanHtml(b) + mesureTestHtml(test) +
       `<p style="color:#6B7280;font-size:12px">Envoyé à ${
         new Date().toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" })
       } (Paris). Le cron est planifié en UTC&nbsp;: 8 h l'hiver, 9 h l'été.</p>`,
@@ -418,7 +445,18 @@ serve(async (req: Request) => {
             erreurs: { total: 0, par_etape: {}, service_indisponible: 0 },
             cout_ia_eur: 1.23,
             analyses_eval: 3,
-          }),
+          }) +
+          mesureTestHtml(mesureTest([
+            { name: "qui_paie_vue", props_json: { src: "tiktok-01" } },
+            { name: "qui_paie_vue", props_json: { src: "tiktok-01" } },
+            { name: "qui_paie_verifie", props_json: { src: "tiktok-01" } },
+            { name: "qui_paie_clic", props_json: { src: "tiktok-01", quoi: "dossier_complet" } },
+            { name: "qui_paie_vue", props_json: {} },
+            { name: "pro_couvert_vue", props_json: { src: "linkedin-01" } },
+            { name: "pro_couvert_lien_demande", props_json: { src: "linkedin-01" } },
+            { name: "pro_couvert_verifie", props_json: { src: "linkedin-01" } },
+            { name: "qui_paie_vue", props_json: { src: "test-interne" } },
+          ])),
       );
       return new Response(JSON.stringify({ tache: "test", alerte, bilan }), {
         headers: { "Content-Type": "application/json" },
