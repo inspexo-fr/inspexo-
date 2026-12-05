@@ -26,4 +26,15 @@ for (const q of ['update config set valeur = valeur', 'delete from events', 'sel
   ok(refuse(q), `filtre : refusé — ${q}`)
 ok(/test-interne|SRC_EXCLUE/.test(s) && /mesureTest/.test(s), 'mêmes comptes que le bilan, « test-interne » exclu')
 
+
+// Tarif recopié de cout_ia_jour : il ne doit pas diverger de la base.
+const mig = readFileSync('supabase/migrations/20261117120000_sprint17_surveillance.sql', 'utf8')
+const coefs = (t) => [...t.matchAll(/'(input_tokens|output_tokens|cache_read_input_tokens|cache_creation_input_tokens)'\)::numeric, 0\) \* ([0-9.]+)/g)].map((x) => `${x[1]}=${x[2]}`).sort().join(',')
+const fnJour = mig.slice(mig.indexOf('function public.cout_ia_jour'), mig.indexOf('revoke all on function public.cout_ia_jour'))
+ok(coefs(fnJour).split(',').length === 4 && coefs(s) === coefs(fnJour), 'tarif IA identique à cout_ia_jour')
+ok(/\* 0\.92, 4\)/.test(fnJour) && /\* 0\.92, 4\)/.test(s), 'même conversion en euros (0,92)')
+ok(/LANCEMENT_TEST = '2026-12-03'/.test(s) && /if \(JUSQU >= LANCEMENT_TEST\)/.test(s), '/qui-paie et /pro seulement à partir du 03/12/2026')
+ok(/CLICS_PASS_INSPECTION_DEPUIS = '2026-11-03'/.test(s) && /n\.m\./.test(s), 'clics pass/inspection : « non mesuré » avant le 03/11/2026')
+ok(/--jusqu/.test(s) && /if \(JUSQU > aujourdhui\) JUSQU = aujourdhui/.test(s), 'option --jusqu, bornée à aujourd’hui')
+
 if (ko > 0) { console.log(`\n${ko} échec(s), ${ok_} réussite(s)`); process.exit(1) } else console.log(`\nTous les tests passent (${ok_}).`)
